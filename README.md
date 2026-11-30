@@ -2,11 +2,11 @@
 
 主要开发基于 BLE 的跨技术通信（cross technology communication, CTC），具体原理基于 [BlueBee](https://doi.org/10.1145/3131672.3131678)。
 
-当前研究主线是基于 BLE extended advertising 的双协议共包控制与同步：在同一个 secondary `AUX_ADV_IND` 中承载 BLE 与 BlueBee/IEEE 802.15.4 信息。v1 共包、多任务发送、两侧独立命令解析和时间模型原型已实现，已有 BLE 跨信道跟随观察；公平对照收益、独立同步精度及严格 AuxPtr 空口时序仍待验证。板端现有工作主要位于 `app_FreeRTOS/`。
+主工作树用于硕士课题《基于单一硬件底座的异构无线通信技术研究》。已有 UC1/C3 原型在一个 BLE 扩展广播 secondary `AUX_ADV_IND` 中承载 BLE 与经 BlueBee 映射的 IEEE 802.15.4 命令及共同时间信息。
 
 新代码按功能迭代提交，消息格式见[提交约定](CONTRIBUTING.md)。
 
-文档统一从[文档导航](doc/README.md)进入，当前优先级见[论文决策与实验清单](doc/paper/current_research_plan.md)。按“确定论文目标 → 完成必要实现与实验 → 冻结版本并重复 → 撰写论文”推进。协议字段见[v1 负载草案](doc/reference/control_sync_packet_v1_draft.md)，查新结论须结合[证据审查](doc/paper/novelty_ab_claims_review_20261118.md)阅读。
+从[文档导航](doc/README.md)查阅硕士研究、会议冻结证据和历史实验。当前研究范围与新增实验见[硕士论文大纲](doc/thesis/master_thesis_outline_20261130.md)，协议字段见 [UC1/C3 设计基准](doc/reference/unified_compact_protocol_proposal.md)。
 
 常用工作流有两类：
 
@@ -19,11 +19,9 @@
 
 ## 当前证据与下一阶段
 
-截至 2026-11-18，N1/N2 已有跨信道双端与分别发送对照记录；N3 有固定频点时间参考记录，2204 缺同期 IEEE 数据，需用新 Run ID 同轮补采；N4 已有[容量和两层公平对照首轮结果](doc/results/n4_two_layer_results.md)，等预算重发对照待完成。
+**会议基线。** UC1/C3 的 P2–P5 已冻结，涵盖原型初验、无线条件先导和 36 轮确认性对照。数值与结论边界见 [P5 冻结结果](doc/results/uc1_p5_frozen_results_20261124.md)。ITCA 返修在相邻工作树使用 `maint/conf-uc1`，原始基线由 `conf-itca-202611` 标记。见[工作流隔离记录](doc/paper/master_thesis_and_repo_organization_plan_20261130.md)。
 
-N5 已完成[2509–2517 独立重复](doc/results/n5_independent_repeat_results.md)和[任务规则回放消融](doc/results/n5_task_rule_ablation_results.md)。[2518–2520 均一 K 试采](doc/results/n5_uniform_k_pilot_results.md)跑通 K=5/3/1，尚不足以确认一般可靠性增益。最终论文范围与必要实验清单待确定；后续先完成所需软件功能并各做一次实测，再冻结版本开展参数化重复。具体方案与结果由[文档导航](doc/README.md)统一关联，早期阶段安排保留在[历史总计划](doc/archive/next_stage_plan.md)。
-
-已有 N1 跟随与 N5 固定频点在线机制属于分项证据，不能合称跟随模式下已验证完整在线时间机制。没有可审计的共同参考误差界时，结论限定为共包时间信息分发、相对时间保持及软件调度原型。主机回调时差、拟合残差及 DMA 软件代理计数不能直接代替实际空口或跨设备同步精度。成本计入全部 primary、secondary、时间更新和重发，失败任务保留在分母内。
+**硕士新增实验。** 规划比较纯 BlueBee、BLE 承载 BlueBee 与完整 UC1 的集成代价，并验证按任务需求选择封装和重发次数的固定发送前策略。新增采集从 Run 3001 起。
 
 ## 接收结果与实验归档
 

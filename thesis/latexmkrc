@@ -1,6 +1,7 @@
+use File::Basename;
 
 $pdf_mode = 1;
-$xelatex = "xelatex --shell-escape %O %S";
+$xelatex = "xelatex -no-pdf --shell-escape %O %S";
 $pdflatex = "xelatex --shell-escape %O %S";
 $bibtex_use = 1.5;
 $preview_mode = 0;
@@ -9,12 +10,12 @@ add_cus_dep('glo', 'gls', 0, 'run_makeglossaries');
 add_cus_dep('acn', 'acr', 0, 'run_makeglossaries');
 
 sub run_makeglossaries {
+  my ($base_name, $path) = fileparse( $_[0] );
+  my @args = ( "-d", $path, $base_name );
   if ( $silent ) {
-    system "makeglossaries -q $_[0]";
+    unshift @args, "-q";
   }
-  else {
-    system "makeglossaries $_[0]";
-  };
+  return system "makeglossaries", @args;
 }
 
 push @generated_exts, 'glo', 'gls', 'glg';

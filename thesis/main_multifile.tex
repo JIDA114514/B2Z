@@ -14,11 +14,21 @@
 \confidentiallevel{待确认}
 \setdate[confer]{待确认}
 
+\ifwindows
+  \setCJKmonofont{SimHei}
+\else
+  \ifmacosx
+    \setCJKmonofont{STHeiti}
+  \else
+    \setCJKmonofont{fzhei.ttf}
+  \fi
+\fi
 \newcommand{\usec}{\ensuremath{\mathrm{\mu s}}}
 
 \begin{document}
 \makecover
 
+% 正式提交时，在扉页之后、中文摘要之前插入签字版独创性声明和论文使用授权页。
 \input{misc/chinese_abstract}
 \input{misc/english_abstract}
 \thesistableofcontents
@@ -30,7 +40,7 @@
 \input{chapter/c5}
 \input{chapter/c6}
 
-% 致谢、独创性声明和攻读学位期间成果待确认后加入。
+% 致谢和攻读学位期间成果待确认后加入。
 \input{misc/appendix}
 \thesisbibliography{reference}
 \end{document}

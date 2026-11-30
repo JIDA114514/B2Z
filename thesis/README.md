@@ -1,0 +1,20 @@
+# 硕士论文 LaTeX 工程
+
+《基于单一硬件底座的异构无线通信技术研究》的编辑入口为 [main_multifile.tex](main_multifile.tex)。正文按章存放在 `chapter/`，双语摘要和实验溯源附录放在 `misc/`，参考文献维护在 `reference.bib`。章节安排及新增实验见[硕士论文大纲](../doc/thesis/master_thesis_outline_20261130.md)，实测结果见 [P5 冻结报告](../doc/results/uc1_p5_frozen_results_20261124.md)。
+
+## 编译
+
+需要 XeLaTeX、latexmk 和 BibTeX。本机以 TeX Live 2025 验证。在 Linux 上，从模板的[字体包](https://gitlab.com/Xmagus/fonts/-/archive/thesis/fonts-thesis.zip)取出 `fzsong.ttf`、`fzhei.ttf`、`times.ttf`、`timesbd.ttf`、`timesi.ttf` 和 `timesbi.ttf`，放在 `thesis/` 根目录。这些字体是本地编译依赖，由 Git 忽略。
+
+从仓库根目录运行以下命令。
+
+```bash
+cd thesis
+latexmk -outdir=build/draft -interaction=nonstopmode -halt-on-error main_multifile.tex
+```
+
+PDF 生成于 `thesis/build/draft/main_multifile.pdf`。封面暂用 `master`，学位类别及待确认字段按个人材料核对后填写。新增吞吐对照和发送前策略的实测结果随研究进度更新。
+
+## 模板来源
+
+本工程使用王稳维护的 [ThesisUESTC 0.9](https://github.com/x-magus/ThesisUESTC)。类文件与 BibTeX 样式保留上游版权和维护声明，采用 [LaTeX Project Public License 1.3 或后续版本](https://www.latex-project.org/lppl/)。

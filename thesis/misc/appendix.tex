@@ -1,0 +1,14 @@
+\thesisappendix
+
+\chapter{实验记录与结果溯源}
+\label{app:evidence}
+
+\section{原型和无线对照的归档}
+
+原型初验对应 Run 2701--2718。其中 Run 2704、2707、2718 用于同 IQ 位置核验，Run 2714 用于 C3 离线故障注入回放，Run 2715--2717 用于本地参考分析。无线条件先导为 Run 2719--2730，三个确认性区组为 Run 2731--2766。
+
+逐轮配置、两侧解析与板端统计保存在仓库的 \path{python/experiments/}。确认性实验的归档提交为 \texttt{82d56a5}。表~\ref{tab:p4-main} 的条件合并与逐轮明细来自 \path{python/experiments/p5_freeze_20261124/} 下的 \path{p5_p4_cells.csv} 和 \path{p5_p4_runs.csv}。配对区组差和置信区间见同目录的 \path{p5_p4_paired_blocks.csv}。
+
+\section{复用约定}
+
+学位论文的新采集从 Run 3001 起，以逐轮配置区分负载、调度和接收条件。复核冻结结果时单独保存本次输出。会议稿、协议和实验基线由 Git 标签 \path{conf-itca-202611} 标记。

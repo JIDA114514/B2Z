@@ -1,0 +1,951 @@
+{
+  "schema": "b2z_uc1_ch3_diagnostic_summary_v1",
+  "diagnostic_scope_note": "LC_CH3 transmits ch39-whitened ADV_NONCONN_IND C3 fragments on 2410 MHz (ch3) strictly as a controlled mechanism-isolation diagnostic; non-compliant with standard BLE advertising channels.",
+  "tasks_planned_per_mode": 300,
+  "modes": {
+    "JC": {
+      "ble_channel": 3,
+      "k": 3,
+      "blocks": [
+        100,
+        94,
+        100
+      ],
+      "pooled": 294,
+      "mean_pct": 98.0,
+      "sd_pct": 3.4641,
+      "submitted_waveform_us": 1670400,
+      "unit_cost_us": 5681.632653061224
+    },
+    "LC": {
+      "ble_channel": 39,
+      "k": 2,
+      "blocks": [
+        20,
+        51,
+        26
+      ],
+      "pooled": 97,
+      "mean_pct": 32.3333,
+      "sd_pct": 16.4418,
+      "submitted_waveform_us": 1742400,
+      "unit_cost_us": 17962.886597938144,
+      "conflicts": 0,
+      "plan_mismatches": 0,
+      "test_fill_failures": 0
+    },
+    "LC-X": {
+      "ble_channel": 39,
+      "k": 2,
+      "blocks": [
+        49,
+        77,
+        56
+      ],
+      "pooled": 182,
+      "mean_pct": 60.6667,
+      "sd_pct": 14.5717,
+      "submitted_waveform_us": 1742400,
+      "unit_cost_us": 9573.626373626374
+    },
+    "LC_CH3": {
+      "ble_channel": 3,
+      "ble_whitening_channel": 39,
+      "standards_compliant": false,
+      "k": 2,
+      "blocks": [
+        90,
+        76,
+        70
+      ],
+      "pooled": 236,
+      "mean_pct": 78.6667,
+      "sd_pct": 10.2632,
+      "submitted_waveform_us": 1742400,
+      "unit_cost_us": 7383.050847457627,
+      "conflicts": 0,
+      "plan_mismatches": 0,
+      "test_fill_failures": 0
+    },
+    "LC_CH3-X": {
+      "ble_channel": 3,
+      "ble_whitening_channel": 39,
+      "standards_compliant": false,
+      "k": 2,
+      "blocks": [
+        95,
+        89,
+        89
+      ],
+      "pooled": 273,
+      "mean_pct": 91.0,
+      "sd_pct": 3.4641,
+      "submitted_waveform_us": 1742400,
+      "unit_cost_us": 6382.417582417583
+    }
+  },
+  "first_attempt_slice": {
+    "JC": {
+      "blocks": [
+        93,
+        59,
+        87
+      ],
+      "pooled": 239,
+      "mean_pct": 79.6667,
+      "sd_pct": 18.1475
+    },
+    "LC": {
+      "blocks": [
+        12,
+        32,
+        15
+      ],
+      "pooled": 59,
+      "mean_pct": 19.6667,
+      "sd_pct": 10.7858
+    },
+    "LC_CH3": {
+      "blocks": [
+        69,
+        52,
+        43
+      ],
+      "pooled": 164,
+      "mean_pct": 54.6667,
+      "sd_pct": 13.2035
+    }
+  },
+  "paired_comparisons": {
+    "channel_effect_lc_ch3_minus_lc": {
+      "n_blocks": 3,
+      "df": 2,
+      "t_crit_95": 4.302652729911275,
+      "block_diffs_pp": [
+        70.0,
+        25.0,
+        44.0
+      ],
+      "mean_pp": 46.333333333333336,
+      "sd_pp": 22.5905584998099,
+      "se_pp": 13.042665031009236,
+      "min_pp": 25.0,
+      "max_pp": 70.0,
+      "ci95_low_pp": -9.78472496765687,
+      "ci95_high_pp": 102.45139163432354,
+      "crosses_zero": true,
+      "exceeds_plus_minus_100": true
+    },
+    "channel_effect_lc_ch3x_minus_lcx": {
+      "n_blocks": 3,
+      "df": 2,
+      "t_crit_95": 4.302652729911275,
+      "block_diffs_pp": [
+        46.0,
+        12.0,
+        33.0
+      ],
+      "mean_pp": 30.333333333333332,
+      "sd_pp": 17.15614564327703,
+      "se_pp": 9.905105305402419,
+      "min_pp": 12.0,
+      "max_pp": 46.0,
+      "ci95_low_pp": -12.284895049015038,
+      "ci95_high_pp": 72.9515617156817,
+      "crosses_zero": true,
+      "exceeds_plus_minus_100": false
+    },
+    "reassembly_effect_lcx_minus_lc_ch39": {
+      "n_blocks": 3,
+      "df": 2,
+      "t_crit_95": 4.302652729911275,
+      "block_diffs_pp": [
+        29.0,
+        26.0,
+        30.0
+      ],
+      "mean_pp": 28.333333333333332,
+      "sd_pp": 2.081665999466133,
+      "se_pp": 1.2018504251546633,
+      "min_pp": 26.0,
+      "max_pp": 30.0,
+      "ci95_low_pp": 23.162188320596595,
+      "ci95_high_pp": 33.50447834607007,
+      "crosses_zero": false,
+      "exceeds_plus_minus_100": false
+    },
+    "reassembly_effect_lc_ch3x_minus_lc_ch3": {
+      "n_blocks": 3,
+      "df": 2,
+      "t_crit_95": 4.302652729911275,
+      "block_diffs_pp": [
+        5.0,
+        13.0,
+        19.0
+      ],
+      "mean_pp": 12.333333333333334,
+      "sd_pp": 7.023769168568493,
+      "se_pp": 4.0551750201988135,
+      "min_pp": 5.0,
+      "max_pp": 19.0,
+      "ci95_low_pp": -5.1146765375931,
+      "ci95_high_pp": 29.78134320425977,
+      "crosses_zero": true,
+      "exceeds_plus_minus_100": false
+    },
+    "same_channel_jc_minus_lc_ch3": {
+      "n_blocks": 3,
+      "df": 2,
+      "t_crit_95": 4.302652729911275,
+      "block_diffs_pp": [
+        10.0,
+        18.0,
+        30.0
+      ],
+      "mean_pp": 19.333333333333332,
+      "sd_pp": 10.066445913694333,
+      "se_pp": 5.811865258054231,
+      "min_pp": 10.0,
+      "max_pp": 30.0,
+      "ci95_low_pp": -5.673104585110202,
+      "ci95_high_pp": 44.33977125177687,
+      "crosses_zero": true,
+      "exceeds_plus_minus_100": false
+    },
+    "same_channel_jc_minus_lc_ch3x": {
+      "n_blocks": 3,
+      "df": 2,
+      "t_crit_95": 4.302652729911275,
+      "block_diffs_pp": [
+        5.0,
+        5.0,
+        11.0
+      ],
+      "mean_pp": 7.0,
+      "sd_pp": 3.4641016151377544,
+      "se_pp": 2.0,
+      "min_pp": 5.0,
+      "max_pp": 11.0,
+      "ci95_low_pp": -1.6053054598225494,
+      "ci95_high_pp": 15.60530545982255,
+      "crosses_zero": true,
+      "exceeds_plus_minus_100": false
+    },
+    "baseline_jc_minus_lc_ch39": {
+      "n_blocks": 3,
+      "df": 2,
+      "t_crit_95": 4.302652729911275,
+      "block_diffs_pp": [
+        80.0,
+        43.0,
+        74.0
+      ],
+      "mean_pp": 65.66666666666667,
+      "sd_pp": 19.857828011475306,
+      "se_pp": 11.46492234794656,
+      "min_pp": 43.0,
+      "max_pp": 80.0,
+      "ci95_low_pp": 16.337087228053626,
+      "ci95_high_pp": 114.99624610527971,
+      "crosses_zero": false,
+      "exceeds_plus_minus_100": true
+    },
+    "baseline_jc_minus_lcx_ch39": {
+      "n_blocks": 3,
+      "df": 2,
+      "t_crit_95": 4.302652729911275,
+      "block_diffs_pp": [
+        51.0,
+        17.0,
+        44.0
+      ],
+      "mean_pp": 37.333333333333336,
+      "sd_pp": 17.95364401266031,
+      "se_pp": 10.365541203644144,
+      "min_pp": 17.0,
+      "max_pp": 51.0,
+      "ci95_low_pp": -7.26599082353394,
+      "ci95_high_pp": 81.93265749020061,
+      "crosses_zero": true,
+      "exceeds_plus_minus_100": false
+    },
+    "first_attempt_channel_lc_ch3_minus_lc": {
+      "n_blocks": 3,
+      "df": 2,
+      "t_crit_95": 4.302652729911275,
+      "block_diffs_pp": [
+        57.0,
+        20.0,
+        28.0
+      ],
+      "mean_pp": 35.0,
+      "sd_pp": 19.467922333931785,
+      "se_pp": 11.239810200058244,
+      "min_pp": 20.0,
+      "max_pp": 57.0,
+      "ci95_low_pp": -13.361000040965195,
+      "ci95_high_pp": 83.3610000409652,
+      "crosses_zero": true,
+      "exceeds_plus_minus_100": false
+    },
+    "first_attempt_same_channel_jc_minus_lc_ch3": {
+      "n_blocks": 3,
+      "df": 2,
+      "t_crit_95": 4.302652729911275,
+      "block_diffs_pp": [
+        24.0,
+        7.0,
+        44.0
+      ],
+      "mean_pp": 25.0,
+      "sd_pp": 18.520259177452136,
+      "se_pp": 10.692676621563628,
+      "min_pp": 7.0,
+      "max_pp": 44.0,
+      "ci95_low_pp": -21.00687425582921,
+      "ci95_high_pp": 71.00687425582922,
+      "crosses_zero": true,
+      "exceeds_plus_minus_100": false
+    },
+    "first_attempt_baseline_jc_minus_lc": {
+      "n_blocks": 3,
+      "df": 2,
+      "t_crit_95": 4.302652729911275,
+      "block_diffs_pp": [
+        81.0,
+        27.0,
+        72.0
+      ],
+      "mean_pp": 60.0,
+      "sd_pp": 28.930952282978865,
+      "se_pp": 16.703293088490067,
+      "min_pp": 27.0,
+      "max_pp": 81.0,
+      "ci95_low_pp": -11.868469605699914,
+      "ci95_high_pp": 131.86846960569991,
+      "crosses_zero": true,
+      "exceeds_plus_minus_100": true
+    }
+  },
+  "jc_runs": [
+    {
+      "run_id": 2801,
+      "block": 1,
+      "point": "B",
+      "mode": "JC",
+      "strategy": "q6000",
+      "k": 3,
+      "ble_channel": 3,
+      "ieee_channel": 12,
+      "tasks_planned": 100,
+      "first_attempt_joint_tasks": 93,
+      "first_attempt_quadrants": {
+        "both": 93,
+        "ble_only": 2,
+        "zigbee_only": 4,
+        "neither": 1
+      },
+      "joint_tasks": 100,
+      "quadrants": {
+        "both": 100,
+        "ble_only": 0,
+        "zigbee_only": 0,
+        "neither": 0
+      },
+      "submitted_waveform_us": 556800,
+      "unused_budget_total_us": 43200,
+      "summary_path": "python/experiments/20261201_run2801/analyses/uc1_jc_core/uc1.summary.json",
+      "summary_sha256": "1e7d54026f3a6cb63990b4463a266790069405bfede5cc335229153402ce7225"
+    },
+    {
+      "run_id": 2806,
+      "block": 2,
+      "point": "B",
+      "mode": "JC",
+      "strategy": "q6000",
+      "k": 3,
+      "ble_channel": 3,
+      "ieee_channel": 12,
+      "tasks_planned": 100,
+      "first_attempt_joint_tasks": 59,
+      "first_attempt_quadrants": {
+        "both": 59,
+        "ble_only": 0,
+        "zigbee_only": 41,
+        "neither": 0
+      },
+      "joint_tasks": 94,
+      "quadrants": {
+        "both": 94,
+        "ble_only": 0,
+        "zigbee_only": 6,
+        "neither": 0
+      },
+      "submitted_waveform_us": 556800,
+      "unused_budget_total_us": 43200,
+      "summary_path": "python/experiments/20261201_run2806/analyses/uc1_jc_core/uc1.summary.json",
+      "summary_sha256": "08bf834cd49d8072288782c8fe0b4471ebd2decef6dce450ecbc27e7a8433542"
+    },
+    {
+      "run_id": 2808,
+      "block": 3,
+      "point": "B",
+      "mode": "JC",
+      "strategy": "q6000",
+      "k": 3,
+      "ble_channel": 3,
+      "ieee_channel": 12,
+      "tasks_planned": 100,
+      "first_attempt_joint_tasks": 87,
+      "first_attempt_quadrants": {
+        "both": 87,
+        "ble_only": 2,
+        "zigbee_only": 11,
+        "neither": 0
+      },
+      "joint_tasks": 100,
+      "quadrants": {
+        "both": 100,
+        "ble_only": 0,
+        "zigbee_only": 0,
+        "neither": 0
+      },
+      "submitted_waveform_us": 556800,
+      "unused_budget_total_us": 43200,
+      "summary_path": "python/experiments/20261201_run2808/analyses/uc1_jc_core/uc1.summary.json",
+      "summary_sha256": "d19254975215038093774f60b7121542614320a76520ef81ee8d401fcae13179"
+    }
+  ],
+  "lc_runs": [
+    {
+      "run_id": 2802,
+      "experiment_dir": "20261201_run2802",
+      "block": 1,
+      "point": "B",
+      "mode": "LC",
+      "policy": "budget",
+      "strategy": "q6000",
+      "k": 2,
+      "ble_channel": 39,
+      "ieee_channel": 12,
+      "tasks_planned": 100,
+      "admitted_c3_fragments": 632,
+      "metadata_mismatch_c3_fragments": 0,
+      "admission_counts": {
+        "admitted_c3_fragments": 632
+      },
+      "c3_senders_observed": [
+        "C1:A2:A3:A4:A5:A6"
+      ],
+      "orig_matches_p5_tasks_csv": true,
+      "ieee_valid_tasks": 100,
+      "orig_ble_tasks": 20,
+      "index_union_ble_tasks": 49,
+      "raw_invariant_ble_tasks": 33,
+      "lcx_ble_tasks": 49,
+      "orig_joint_tasks": 20,
+      "first_attempt_joint_tasks": 12,
+      "first_attempt_quadrants": {
+        "both": 12,
+        "ble_only": 0,
+        "zigbee_only": 87,
+        "neither": 1
+      },
+      "index_union_joint_tasks": 49,
+      "raw_invariant_joint_tasks": 33,
+      "lcx_joint_tasks": 49,
+      "lcx_gain_ble_tasks": 29,
+      "lcx_gain_joint_tasks": 29,
+      "orig_quadrants": {
+        "both": 20,
+        "ble_only": 0,
+        "zigbee_only": 80,
+        "neither": 0
+      },
+      "index_union_quadrants": {
+        "both": 49,
+        "ble_only": 0,
+        "zigbee_only": 51,
+        "neither": 0
+      },
+      "raw_invariant_quadrants": {
+        "both": 33,
+        "ble_only": 0,
+        "zigbee_only": 67,
+        "neither": 0
+      },
+      "lcx_quadrants": {
+        "both": 49,
+        "ble_only": 0,
+        "zigbee_only": 51,
+        "neither": 0
+      },
+      "conflicts": {
+        "crc_failure_after_projection": 0,
+        "metadata_conflict": 0,
+        "multi_sender_conflict": 0,
+        "projected_content_conflict": 0,
+        "same_slot_duplicate_conflict": 0
+      },
+      "tasks_with_any_conflict": 0,
+      "lcx_plan_mismatch_tasks": 0,
+      "lcx_test_fill_failures": 0,
+      "submitted_waveform_us": 580800,
+      "unused_budget_total_us": 19200,
+      "orig_unit_cost_us": 29040.0,
+      "lcx_unit_cost_us": 11853.061224489797,
+      "provenance": {
+        "config_path": "python/experiments/20261201_run2802/analyses/uc1_lc_core/uc1.config.json",
+        "config_sha256": "a152a257803d9c02520b4c4087cc417f111ed90b24807a8747299295b1017e77",
+        "summary_path": "python/experiments/20261201_run2802/analyses/uc1_lc_core/uc1.summary.json",
+        "summary_sha256": "447058fc3db36fc8a3de3359d3fd088b476ecf96a1b67ae579c58c1855354dac",
+        "tasks_path": "python/experiments/20261201_run2802/analyses/uc1_lc_core/uc1.tasks.csv",
+        "tasks_sha256": "1eb2785481e975878debfe84839a533e75c68e7527c293bc057f8ddbb2d705d3",
+        "ble_packets_path": "python/experiments/20261201_run2802/captures/ble/rx.packets.jsonl",
+        "ble_packets_sha256": "7c00f90ba352f472ec1cab4f05c134d5e809f693f0e96f2b4bdc67f4b8683b4a"
+      }
+    },
+    {
+      "run_id": 2804,
+      "experiment_dir": "20261201_run2804",
+      "block": 2,
+      "point": "B",
+      "mode": "LC",
+      "policy": "budget",
+      "strategy": "q6000",
+      "k": 2,
+      "ble_channel": 39,
+      "ieee_channel": 12,
+      "tasks_planned": 100,
+      "admitted_c3_fragments": 766,
+      "metadata_mismatch_c3_fragments": 0,
+      "admission_counts": {
+        "admitted_c3_fragments": 766
+      },
+      "c3_senders_observed": [
+        "C1:A2:A3:A4:A5:A6"
+      ],
+      "orig_matches_p5_tasks_csv": true,
+      "ieee_valid_tasks": 100,
+      "orig_ble_tasks": 51,
+      "index_union_ble_tasks": 77,
+      "raw_invariant_ble_tasks": 63,
+      "lcx_ble_tasks": 77,
+      "orig_joint_tasks": 51,
+      "first_attempt_joint_tasks": 32,
+      "first_attempt_quadrants": {
+        "both": 32,
+        "ble_only": 0,
+        "zigbee_only": 67,
+        "neither": 1
+      },
+      "index_union_joint_tasks": 77,
+      "raw_invariant_joint_tasks": 63,
+      "lcx_joint_tasks": 77,
+      "lcx_gain_ble_tasks": 26,
+      "lcx_gain_joint_tasks": 26,
+      "orig_quadrants": {
+        "both": 51,
+        "ble_only": 0,
+        "zigbee_only": 49,
+        "neither": 0
+      },
+      "index_union_quadrants": {
+        "both": 77,
+        "ble_only": 0,
+        "zigbee_only": 23,
+        "neither": 0
+      },
+      "raw_invariant_quadrants": {
+        "both": 63,
+        "ble_only": 0,
+        "zigbee_only": 37,
+        "neither": 0
+      },
+      "lcx_quadrants": {
+        "both": 77,
+        "ble_only": 0,
+        "zigbee_only": 23,
+        "neither": 0
+      },
+      "conflicts": {
+        "crc_failure_after_projection": 0,
+        "metadata_conflict": 0,
+        "multi_sender_conflict": 0,
+        "projected_content_conflict": 0,
+        "same_slot_duplicate_conflict": 0
+      },
+      "tasks_with_any_conflict": 0,
+      "lcx_plan_mismatch_tasks": 0,
+      "lcx_test_fill_failures": 0,
+      "submitted_waveform_us": 580800,
+      "unused_budget_total_us": 19200,
+      "orig_unit_cost_us": 11388.235294117647,
+      "lcx_unit_cost_us": 7542.857142857143,
+      "provenance": {
+        "config_path": "python/experiments/20261201_run2804/analyses/uc1_lc_core/uc1.config.json",
+        "config_sha256": "e1431c4d6328e7f186d6dd4329957c28fa0542b3a2038a55adf905ab70f00da5",
+        "summary_path": "python/experiments/20261201_run2804/analyses/uc1_lc_core/uc1.summary.json",
+        "summary_sha256": "043550fe729ce82c010df3d4e2fd97723ba01861709faca7ec17d42ac8603a24",
+        "tasks_path": "python/experiments/20261201_run2804/analyses/uc1_lc_core/uc1.tasks.csv",
+        "tasks_sha256": "8246b7731479958419459af612d0737f6726f37ccbcae4e37f837cc330e26ee2",
+        "ble_packets_path": "python/experiments/20261201_run2804/captures/ble/rx.packets.jsonl",
+        "ble_packets_sha256": "7667a22aebe314f315b8517e654cbb7447c9dfd98cb0ff145e84e16006321734"
+      }
+    },
+    {
+      "run_id": 2809,
+      "experiment_dir": "20261201_run2809",
+      "block": 3,
+      "point": "B",
+      "mode": "LC",
+      "policy": "budget",
+      "strategy": "q6000",
+      "k": 2,
+      "ble_channel": 39,
+      "ieee_channel": 12,
+      "tasks_planned": 100,
+      "admitted_c3_fragments": 651,
+      "metadata_mismatch_c3_fragments": 0,
+      "admission_counts": {
+        "admitted_c3_fragments": 651
+      },
+      "c3_senders_observed": [
+        "C1:A2:A3:A4:A5:A6"
+      ],
+      "orig_matches_p5_tasks_csv": true,
+      "ieee_valid_tasks": 100,
+      "orig_ble_tasks": 26,
+      "index_union_ble_tasks": 56,
+      "raw_invariant_ble_tasks": 40,
+      "lcx_ble_tasks": 56,
+      "orig_joint_tasks": 26,
+      "first_attempt_joint_tasks": 15,
+      "first_attempt_quadrants": {
+        "both": 15,
+        "ble_only": 0,
+        "zigbee_only": 85,
+        "neither": 0
+      },
+      "index_union_joint_tasks": 56,
+      "raw_invariant_joint_tasks": 40,
+      "lcx_joint_tasks": 56,
+      "lcx_gain_ble_tasks": 30,
+      "lcx_gain_joint_tasks": 30,
+      "orig_quadrants": {
+        "both": 26,
+        "ble_only": 0,
+        "zigbee_only": 74,
+        "neither": 0
+      },
+      "index_union_quadrants": {
+        "both": 56,
+        "ble_only": 0,
+        "zigbee_only": 44,
+        "neither": 0
+      },
+      "raw_invariant_quadrants": {
+        "both": 40,
+        "ble_only": 0,
+        "zigbee_only": 60,
+        "neither": 0
+      },
+      "lcx_quadrants": {
+        "both": 56,
+        "ble_only": 0,
+        "zigbee_only": 44,
+        "neither": 0
+      },
+      "conflicts": {
+        "crc_failure_after_projection": 0,
+        "metadata_conflict": 0,
+        "multi_sender_conflict": 0,
+        "projected_content_conflict": 0,
+        "same_slot_duplicate_conflict": 0
+      },
+      "tasks_with_any_conflict": 0,
+      "lcx_plan_mismatch_tasks": 0,
+      "lcx_test_fill_failures": 0,
+      "submitted_waveform_us": 580800,
+      "unused_budget_total_us": 19200,
+      "orig_unit_cost_us": 22338.46153846154,
+      "lcx_unit_cost_us": 10371.42857142857,
+      "provenance": {
+        "config_path": "python/experiments/20261201_run2809/analyses/uc1_lc_core/uc1.config.json",
+        "config_sha256": "fc3ca848a422f85723fa22d36bb3f514857218e9140a49f449d170c2c5c0360a",
+        "summary_path": "python/experiments/20261201_run2809/analyses/uc1_lc_core/uc1.summary.json",
+        "summary_sha256": "d89d96e3a569e51a7277ed55009e7e0ee98e02b95fe4d284e851ae3d59cc79f4",
+        "tasks_path": "python/experiments/20261201_run2809/analyses/uc1_lc_core/uc1.tasks.csv",
+        "tasks_sha256": "984a0b51cfea78d734761339f96a9a4a721f39bd1850232047aa66fc7fa71f9b",
+        "ble_packets_path": "python/experiments/20261201_run2809/captures/ble/rx.packets.jsonl",
+        "ble_packets_sha256": "20fa0e5281af9f990858d861cfe625f998be46db6548ad73b997de0e3c019396"
+      }
+    }
+  ],
+  "lc_ch3_runs": [
+    {
+      "run_id": 2803,
+      "experiment_dir": "20261201_run2803",
+      "block": 1,
+      "point": "B",
+      "mode": "LC_CH3",
+      "policy": "budget",
+      "strategy": "q6000",
+      "k": 2,
+      "ble_channel": 3,
+      "ieee_channel": 12,
+      "tasks_planned": 100,
+      "admitted_c3_fragments": 908,
+      "metadata_mismatch_c3_fragments": 0,
+      "admission_counts": {
+        "admitted_c3_fragments": 908
+      },
+      "c3_senders_observed": [
+        "C1:A2:A3:A4:A5:A6"
+      ],
+      "orig_matches_p5_tasks_csv": true,
+      "ieee_valid_tasks": 100,
+      "orig_ble_tasks": 90,
+      "index_union_ble_tasks": 95,
+      "raw_invariant_ble_tasks": 92,
+      "lcx_ble_tasks": 95,
+      "orig_joint_tasks": 90,
+      "first_attempt_joint_tasks": 69,
+      "first_attempt_quadrants": {
+        "both": 69,
+        "ble_only": 0,
+        "zigbee_only": 30,
+        "neither": 1
+      },
+      "index_union_joint_tasks": 95,
+      "raw_invariant_joint_tasks": 92,
+      "lcx_joint_tasks": 95,
+      "lcx_gain_ble_tasks": 5,
+      "lcx_gain_joint_tasks": 5,
+      "orig_quadrants": {
+        "both": 90,
+        "ble_only": 0,
+        "zigbee_only": 10,
+        "neither": 0
+      },
+      "index_union_quadrants": {
+        "both": 95,
+        "ble_only": 0,
+        "zigbee_only": 5,
+        "neither": 0
+      },
+      "raw_invariant_quadrants": {
+        "both": 92,
+        "ble_only": 0,
+        "zigbee_only": 8,
+        "neither": 0
+      },
+      "lcx_quadrants": {
+        "both": 95,
+        "ble_only": 0,
+        "zigbee_only": 5,
+        "neither": 0
+      },
+      "conflicts": {
+        "crc_failure_after_projection": 0,
+        "metadata_conflict": 0,
+        "multi_sender_conflict": 0,
+        "projected_content_conflict": 0,
+        "same_slot_duplicate_conflict": 0
+      },
+      "tasks_with_any_conflict": 0,
+      "lcx_plan_mismatch_tasks": 0,
+      "lcx_test_fill_failures": 0,
+      "submitted_waveform_us": 580800,
+      "unused_budget_total_us": 19200,
+      "orig_unit_cost_us": 6453.333333333333,
+      "lcx_unit_cost_us": 6113.684210526316,
+      "provenance": {
+        "config_path": "python/experiments/20261201_run2803/analyses/uc1_lc_ch3_core/uc1.config.json",
+        "config_sha256": "c32c32af870b12d3747386eeeef0fcaba071852f4801b9b145450640fcf08164",
+        "summary_path": "python/experiments/20261201_run2803/analyses/uc1_lc_ch3_core/uc1.summary.json",
+        "summary_sha256": "f4a248d202a94b5b35ae306952b220d79d3bcfbaf91248040c37f372915b64cb",
+        "tasks_path": "python/experiments/20261201_run2803/analyses/uc1_lc_ch3_core/uc1.tasks.csv",
+        "tasks_sha256": "e0fe5b0f78a323b225a11ed901a9c1aac86fb1b6e6dbb7873c9bbead34d0774b",
+        "ble_packets_path": "python/experiments/20261201_run2803/captures/ble/rx.packets.jsonl",
+        "ble_packets_sha256": "779251676125dae7626dbb97431def5782ad86e56775fe37bb1ba2f435aa0bcd"
+      }
+    },
+    {
+      "run_id": 2805,
+      "experiment_dir": "20261201_run2805",
+      "block": 2,
+      "point": "B",
+      "mode": "LC_CH3",
+      "policy": "budget",
+      "strategy": "q6000",
+      "k": 2,
+      "ble_channel": 3,
+      "ieee_channel": 12,
+      "tasks_planned": 100,
+      "admitted_c3_fragments": 868,
+      "metadata_mismatch_c3_fragments": 0,
+      "admission_counts": {
+        "admitted_c3_fragments": 868
+      },
+      "c3_senders_observed": [
+        "C1:A2:A3:A4:A5:A6"
+      ],
+      "orig_matches_p5_tasks_csv": true,
+      "ieee_valid_tasks": 100,
+      "orig_ble_tasks": 76,
+      "index_union_ble_tasks": 89,
+      "raw_invariant_ble_tasks": 86,
+      "lcx_ble_tasks": 89,
+      "orig_joint_tasks": 76,
+      "first_attempt_joint_tasks": 52,
+      "first_attempt_quadrants": {
+        "both": 52,
+        "ble_only": 0,
+        "zigbee_only": 48,
+        "neither": 0
+      },
+      "index_union_joint_tasks": 89,
+      "raw_invariant_joint_tasks": 86,
+      "lcx_joint_tasks": 89,
+      "lcx_gain_ble_tasks": 13,
+      "lcx_gain_joint_tasks": 13,
+      "orig_quadrants": {
+        "both": 76,
+        "ble_only": 0,
+        "zigbee_only": 24,
+        "neither": 0
+      },
+      "index_union_quadrants": {
+        "both": 89,
+        "ble_only": 0,
+        "zigbee_only": 11,
+        "neither": 0
+      },
+      "raw_invariant_quadrants": {
+        "both": 86,
+        "ble_only": 0,
+        "zigbee_only": 14,
+        "neither": 0
+      },
+      "lcx_quadrants": {
+        "both": 89,
+        "ble_only": 0,
+        "zigbee_only": 11,
+        "neither": 0
+      },
+      "conflicts": {
+        "crc_failure_after_projection": 0,
+        "metadata_conflict": 0,
+        "multi_sender_conflict": 0,
+        "projected_content_conflict": 0,
+        "same_slot_duplicate_conflict": 0
+      },
+      "tasks_with_any_conflict": 0,
+      "lcx_plan_mismatch_tasks": 0,
+      "lcx_test_fill_failures": 0,
+      "submitted_waveform_us": 580800,
+      "unused_budget_total_us": 19200,
+      "orig_unit_cost_us": 7642.105263157895,
+      "lcx_unit_cost_us": 6525.842696629214,
+      "provenance": {
+        "config_path": "python/experiments/20261201_run2805/analyses/uc1_lc_ch3_core/uc1.config.json",
+        "config_sha256": "2ee1d983297ff8efc214864a3f8d634260dd4288029e35b9aa982d6530e19633",
+        "summary_path": "python/experiments/20261201_run2805/analyses/uc1_lc_ch3_core/uc1.summary.json",
+        "summary_sha256": "3015e0abda569a068db40dfc469dbe851edae7ec2d67fae76bbcbd8a7a50513f",
+        "tasks_path": "python/experiments/20261201_run2805/analyses/uc1_lc_ch3_core/uc1.tasks.csv",
+        "tasks_sha256": "592489c46991afc78c2b3c7c46b240b3e9f3b5b8403b65d7aa698658ace00f5b",
+        "ble_packets_path": "python/experiments/20261201_run2805/captures/ble/rx.packets.jsonl",
+        "ble_packets_sha256": "9e2318ef49c09dd6a6f8f01cbae189dfb292be97387ec0a3c1d6f8451a360163"
+      }
+    },
+    {
+      "run_id": 2807,
+      "experiment_dir": "20261201_run2807",
+      "block": 3,
+      "point": "B",
+      "mode": "LC_CH3",
+      "policy": "budget",
+      "strategy": "q6000",
+      "k": 2,
+      "ble_channel": 3,
+      "ieee_channel": 12,
+      "tasks_planned": 100,
+      "admitted_c3_fragments": 859,
+      "metadata_mismatch_c3_fragments": 0,
+      "admission_counts": {
+        "admitted_c3_fragments": 859
+      },
+      "c3_senders_observed": [
+        "C1:A2:A3:A4:A5:A6"
+      ],
+      "orig_matches_p5_tasks_csv": true,
+      "ieee_valid_tasks": 100,
+      "orig_ble_tasks": 70,
+      "index_union_ble_tasks": 89,
+      "raw_invariant_ble_tasks": 83,
+      "lcx_ble_tasks": 89,
+      "orig_joint_tasks": 70,
+      "first_attempt_joint_tasks": 43,
+      "first_attempt_quadrants": {
+        "both": 43,
+        "ble_only": 0,
+        "zigbee_only": 57,
+        "neither": 0
+      },
+      "index_union_joint_tasks": 89,
+      "raw_invariant_joint_tasks": 83,
+      "lcx_joint_tasks": 89,
+      "lcx_gain_ble_tasks": 19,
+      "lcx_gain_joint_tasks": 19,
+      "orig_quadrants": {
+        "both": 70,
+        "ble_only": 0,
+        "zigbee_only": 30,
+        "neither": 0
+      },
+      "index_union_quadrants": {
+        "both": 89,
+        "ble_only": 0,
+        "zigbee_only": 11,
+        "neither": 0
+      },
+      "raw_invariant_quadrants": {
+        "both": 83,
+        "ble_only": 0,
+        "zigbee_only": 17,
+        "neither": 0
+      },
+      "lcx_quadrants": {
+        "both": 89,
+        "ble_only": 0,
+        "zigbee_only": 11,
+        "neither": 0
+      },
+      "conflicts": {
+        "crc_failure_after_projection": 0,
+        "metadata_conflict": 0,
+        "multi_sender_conflict": 0,
+        "projected_content_conflict": 0,
+        "same_slot_duplicate_conflict": 0
+      },
+      "tasks_with_any_conflict": 0,
+      "lcx_plan_mismatch_tasks": 0,
+      "lcx_test_fill_failures": 0,
+      "submitted_waveform_us": 580800,
+      "unused_budget_total_us": 19200,
+      "orig_unit_cost_us": 8297.142857142857,
+      "lcx_unit_cost_us": 6525.842696629214,
+      "provenance": {
+        "config_path": "python/experiments/20261201_run2807/analyses/uc1_lc_ch3_core/uc1.config.json",
+        "config_sha256": "3b087686b570449f7a71e5d4f6c8b4bc43c48ce7e7f35ed1def41cea75f23d32",
+        "summary_path": "python/experiments/20261201_run2807/analyses/uc1_lc_ch3_core/uc1.summary.json",
+        "summary_sha256": "ad6ddbd6654643a826ee1013a8a69fd70b546c14556ca701f9829bd3c227fb47",
+        "tasks_path": "python/experiments/20261201_run2807/analyses/uc1_lc_ch3_core/uc1.tasks.csv",
+        "tasks_sha256": "2e86d8f715c89fac4dcdbaeeb947c31dd77d4c9127e3759d749e0ef0237f8051",
+        "ble_packets_path": "python/experiments/20261201_run2807/captures/ble/rx.packets.jsonl",
+        "ble_packets_sha256": "bf39ffbbecc6bae119b65ac92d12f69b9f2bc1dab2b6b272a1c7850539fe50a1"
+      }
+    }
+  ]
+}

@@ -935,6 +935,8 @@ def replay_run_lcx(
         "raw_invariant_ble_tasks": ble_counts["raw_invariant_only"],
         "lcx_ble_tasks": ble_counts["lcx"],
         "orig_joint_tasks": q_orig["both"],
+        "first_attempt_joint_tasks": int(summary["first_attempt"]["quadrants"]["both"]),
+        "first_attempt_quadrants": {k: int(summary["first_attempt"]["quadrants"][k]) for k in ("both", "ble_only", "zigbee_only", "neither")},
         "index_union_joint_tasks": q_union["both"],
         "raw_invariant_joint_tasks": q_raw_inv["both"],
         "lcx_joint_tasks": q_lcx["both"],
@@ -982,6 +984,8 @@ def _load_jc_reference(run_id: int, exp_root: Path = EXP_ROOT) -> dict:
         "ble_channel": int(d["layout"]["ble_channel"]),
         "ieee_channel": int(d["layout"]["ieee_channel"]),
         "tasks_planned": int(wp["joint"]["denominator"]),
+        "first_attempt_joint_tasks": int(d["first_attempt"]["quadrants"]["both"]),
+        "first_attempt_quadrants": {k: int(d["first_attempt"]["quadrants"][k]) for k in ("both", "ble_only", "zigbee_only", "neither")},
         "joint_tasks": int(wp["quadrants"]["both"]),
         "quadrants": {k: int(wp["quadrants"][k]) for k in ("both", "ble_only", "zigbee_only", "neither")},
         "submitted_waveform_us": int(wc["submitted_waveform_us"]),
@@ -1498,6 +1502,10 @@ def run_ch3_diagnostic_replay(
     dr_orig_blocks = [r["orig_joint_tasks"] for r in dr_sums]
     drx_blocks = [r["lcx_joint_tasks"] for r in dr_sums]
 
+    jc_k1_blocks = [r["first_attempt_joint_tasks"] for r in jc_refs]
+    lc_k1_blocks = [r["first_attempt_joint_tasks"] for r in lc_sums]
+    dr_k1_blocks = [r["first_attempt_joint_tasks"] for r in dr_sums]
+
     def _pcts(blocks: list[int], refs: list[dict]) -> list[float]:
         return [100.0 * b / r["tasks_planned"] for b, r in zip(blocks, refs)]
 
@@ -1506,6 +1514,13 @@ def run_ch3_diagnostic_replay(
     lcx_pcts = _pcts(lcx_blocks, lc_sums)
     dr_pcts = _pcts(dr_orig_blocks, dr_sums)
     drx_pcts = _pcts(drx_blocks, dr_sums)
+
+    jc_k1_pcts = _pcts(jc_k1_blocks, jc_refs)
+    lc_k1_pcts = _pcts(lc_k1_blocks, lc_sums)
+    dr_k1_pcts = _pcts(dr_k1_blocks, dr_sums)
+    jc_k1_mean, jc_k1_sd = _mean_sd_pct(jc_k1_pcts)
+    lc_k1_mean, lc_k1_sd = _mean_sd_pct(lc_k1_pcts)
+    dr_k1_mean, dr_k1_sd = _mean_sd_pct(dr_k1_pcts)
 
     jc_mean, jc_sd = _mean_sd_pct(jc_pcts)
     lc_mean, lc_sd = _mean_sd_pct(lc_pcts)
@@ -1526,6 +1541,9 @@ def run_ch3_diagnostic_replay(
         "same_channel_jc_minus_lc_ch3x": _paired_t_ci_df2([a - b for a, b in zip(jc_pcts, drx_pcts)]),
         "baseline_jc_minus_lc_ch39": _paired_t_ci_df2([a - b for a, b in zip(jc_pcts, lc_pcts)]),
         "baseline_jc_minus_lcx_ch39": _paired_t_ci_df2([a - b for a, b in zip(jc_pcts, lcx_pcts)]),
+        "first_attempt_channel_lc_ch3_minus_lc": _paired_t_ci_df2([a - b for a, b in zip(dr_k1_pcts, lc_k1_pcts)]),
+        "first_attempt_same_channel_jc_minus_lc_ch3": _paired_t_ci_df2([a - b for a, b in zip(jc_k1_pcts, dr_k1_pcts)]),
+        "first_attempt_baseline_jc_minus_lc": _paired_t_ci_df2([a - b for a, b in zip(jc_k1_pcts, lc_k1_pcts)]),
     }
 
     paired_rows = []
@@ -1617,6 +1635,11 @@ def run_ch3_diagnostic_replay(
                 "unit_cost_us": _unit_cost(dr_sub, sum(drx_blocks)),
             },
         },
+        "first_attempt_slice": {
+            "JC": {"blocks": jc_k1_blocks, "pooled": sum(jc_k1_blocks), "mean_pct": round(jc_k1_mean, 4), "sd_pct": round(jc_k1_sd, 4)},
+            "LC": {"blocks": lc_k1_blocks, "pooled": sum(lc_k1_blocks), "mean_pct": round(lc_k1_mean, 4), "sd_pct": round(lc_k1_sd, 4)},
+            "LC_CH3": {"blocks": dr_k1_blocks, "pooled": sum(dr_k1_blocks), "mean_pct": round(dr_k1_mean, 4), "sd_pct": round(dr_k1_sd, 4)},
+        },
         "paired_comparisons": comparisons,
         "jc_runs": jc_refs,
         "lc_runs": lc_sums,
@@ -1662,7 +1685,10 @@ def run_ch3_diagnostic_replay(
         ("reassembly_effect_lc_ch3x_minus_lc_ch3", "`LC_CH3-X − LC_CH3` (X-attempt on ch3)"),
         ("same_channel_jc_minus_lc_ch3", "`JC − LC_CH3` (same 2410 MHz: co-packaged K=3 vs C3 K=2)"),
         ("same_channel_jc_minus_lc_ch3x", "`JC − LC_CH3-X` (same 2410 MHz after X-attempt)"),
-        ("baseline_jc_minus_lc_ch39", "`JC − LC` (overall baseline gap)"),
+        ("baseline_jc_minus_lc_ch39", "`JC − LC` (overall Q=6000 baseline gap)"),
+        ("first_attempt_channel_lc_ch3_minus_lc", "First-attempt (`K=1` slice) `LC_CH3 − LC` (carrier)"),
+        ("first_attempt_same_channel_jc_minus_lc_ch3", "First-attempt (`K=1` slice) `JC − LC_CH3` (1 PDU vs 5 frags on ch3)"),
+        ("first_attempt_baseline_jc_minus_lc", "First-attempt (`K=1` slice) `JC − LC` (overall)"),
     ):
         p = comparisons[key]
         d_str = " / ".join(f"{x:+.1f}" for x in p["block_diffs_pp"])

@@ -1,0 +1,45 @@
+B2Z control RX ch12 freq=2410MHz Fs=4Msps run=2810 cmd=None output=python/experiments/20261201_run2810/captures/zigbee/rx
+status samples=19857408 fcs_ok=0 control_unique=0 duplicate=0 invalid=0 queue=1
+#1 FCS=OK unique run=2810 cmd=1 slot=10 ref=5000ms target=2 opcode=1 arg=2 sample=31351843.000 t=7.837960750s
+#2 FCS=OK unique run=2810 cmd=1 slot=11 ref=5500ms target=2 opcode=1 arg=2 sample=33352091.000 t=8.338022750s
+status samples=39976960 fcs_ok=2 control_unique=2 duplicate=0 invalid=0 queue=0
+#3 FCS=OK unique run=2810 cmd=2 slot=16 ref=8000ms target=2 opcode=1 arg=3 sample=43352006.000 t=10.838001500s
+#4 FCS=OK unique run=2810 cmd=2 slot=17 ref=8500ms target=2 opcode=1 arg=3 sample=45351963.000 t=11.337990750s
+#5 FCS=OK unique run=2810 cmd=3 slot=22 ref=11000ms target=2 opcode=1 arg=4 sample=55351794.000 t=13.837948500s
+#6 FCS=OK unique run=2810 cmd=3 slot=23 ref=11500ms target=2 opcode=1 arg=4 sample=57351730.000 t=14.337932500s
+status samples=59965440 fcs_ok=6 control_unique=6 duplicate=0 invalid=0 queue=1
+#7 FCS=OK unique run=2810 cmd=4 slot=28 ref=14000ms target=2 opcode=1 arg=5 sample=67351682.000 t=16.837920500s
+#8 FCS=OK unique run=2810 cmd=4 slot=29 ref=14500ms target=2 opcode=1 arg=5 sample=69351639.000 t=17.337909750s
+#9 FCS=OK unique run=2810 cmd=5 slot=34 ref=17000ms target=2 opcode=1 arg=6 sample=79351411.000 t=19.837852750s
+status samples=80019456 fcs_ok=9 control_unique=9 duplicate=0 invalid=0 queue=1
+#10 FCS=OK unique run=2810 cmd=5 slot=35 ref=17500ms target=2 opcode=1 arg=6 sample=81351401.000 t=20.337850250s
+#11 FCS=OK unique run=2810 cmd=6 slot=40 ref=20000ms target=2 opcode=1 arg=7 sample=91351141.000 t=22.837785250s
+#12 FCS=OK unique run=2810 cmd=6 slot=41 ref=20500ms target=2 opcode=1 arg=7 sample=93351177.000 t=23.337794250s
+status samples=100073472 fcs_ok=12 control_unique=12 duplicate=0 invalid=0 queue=1
+#13 FCS=OK unique run=2810 cmd=7 slot=46 ref=23000ms target=2 opcode=1 arg=8 sample=103351012.000 t=25.837753000s
+#14 FCS=OK unique run=2810 cmd=7 slot=47 ref=23500ms target=2 opcode=1 arg=8 sample=105350931.000 t=26.337732750s
+#15 FCS=OK unique run=2810 cmd=8 slot=52 ref=26000ms target=2 opcode=1 arg=9 sample=115350770.000 t=28.837692500s
+#16 FCS=OK unique run=2810 cmd=8 slot=53 ref=26500ms target=2 opcode=1 arg=9 sample=117350756.000 t=29.337689000s
+status samples=120127488 fcs_ok=16 control_unique=16 duplicate=0 invalid=0 queue=1
+#17 FCS=OK unique run=2810 cmd=9 slot=59 ref=29500ms target=2 opcode=1 arg=10 sample=129350540.000 t=32.337635000s
+#18 FCS=OK unique run=2810 cmd=10 slot=64 ref=32000ms target=2 opcode=1 arg=11 sample=139350341.000 t=34.837585250s
+status samples=140181504 fcs_ok=18 control_unique=18 duplicate=0 invalid=0 queue=1
+#19 FCS=OK unique run=2810 cmd=10 slot=65 ref=32500ms target=2 opcode=1 arg=11 sample=141350257.000 t=35.337564250s
+status samples=160235520 fcs_ok=19 control_unique=19 duplicate=0 invalid=0 queue=1
+status samples=180289536 fcs_ok=19 control_unique=19 duplicate=0 invalid=0 queue=1
+status samples=200343552 fcs_ok=19 control_unique=19 duplicate=0 invalid=0 queue=1
+status samples=220397568 fcs_ok=19 control_unique=19 duplicate=0 invalid=0 queue=1
+接收链：IEEE 802.15.4 / B2Z 控制
+实验 Run ID：2810（解码后控制记录过滤条件）
+模式：实时采集
+运行状态：正常结束（仅表示程序状态）
+有效包：19（PHY FCS有效）
+IQ观察时长：60.000000 s（全部已处理采样，含实验前后余量）
+Command ID：N/A
+控制记录候选：19；记录有效：19
+有效唯一时隙：19；重复：0；乱序：0
+最长连续缺失：1（consecutive planned active attempts; includes board and receive losses）
+有效解码 / DMA 完成：N/A（分子 19；分母 N/A；matching final CONTROL_STATS and full-run coverage required）
+采集队列：溢出 0；高水位 2
+时间基准：相对 IQ 标称采样时间；独立采集未经校准不能直接相减。
+详细报告：python/experiments/20261201_run2810/captures/zigbee/rx.report.md

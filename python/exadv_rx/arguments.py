@@ -6,7 +6,10 @@ from pathlib import Path
 
 from experiment_tools.receiver_defaults import apply_defaults, resolve_input_defaults
 from experiment_tools.reporting import add_output_arguments, validate_output_arguments
-from protocol import channel_frequency
+try:
+    from .protocol import channel_frequency
+except ImportError:
+    from protocol import channel_frequency
 
 
 def parse_args(argv=None):
@@ -37,6 +40,8 @@ def parse_args(argv=None):
                         help="separate same-channel debug pairing counter; does not relax strict pairs")
     parser.add_argument("--diagnostic-pair-window-us", type=float,
                         help="maximum absolute error from advertised offset for diagnostic pairs, default 2000us")
+    parser.add_argument("--diagnostic-legacy-on-secondary", action="store_true",
+                        help="explicit SDR diagnostic mode allowing legacy ADV_NONCONN_IND parsing on RF channels < 37")
     parser.add_argument("--save-iq", action=argparse.BooleanOptionalAction, help="auto: save live IQ, do not copy offline input")
     add_output_arguments(parser)
     parser.add_argument("--quiet", action=argparse.BooleanOptionalAction, help="only periodic status and final summary")
@@ -97,15 +102,26 @@ def parse_args(argv=None):
                 raise ValueError("N5 requires control-target-id and an unknown reference bound")
             if args.control_target_id != [1] or args.control_layout != "joint":
                 raise ValueError("N5 preset requires its registered side target and joint layout")
+        if args.diagnostic_legacy_on_secondary and any(ch >= 37 for ch in args.channels):
+            raise ValueError("--diagnostic-legacy-on-secondary requires secondary RF channels in 0..36")
         if getattr(args, "uc1_config", None):
             from control_match.uc1_config import load as load_uc1
             if args.run_id is None or not 1 <= args.run_id <= 65535:
                 raise ValueError("UC1 requires --run-id 1..65535")
             uc1 = load_uc1(args.uc1_config, args.run_id)
-            expected_ch = [uc1["layout"]["ble_channel"]]
+            layout = uc1["layout"]
+            expected_ch = [layout["ble_channel"]]
+            expected_white = [layout.get("ble_whitening_channel", layout["ble_channel"])]
+            expected_diag = bool(layout.get("diagnostic_nonstandard_rf"))
             expected_layout = "joint" if uc1["mode"] == "JC" else "separate"
-            if args.channels != expected_ch or args.whitening_channels != expected_ch:
-                raise ValueError(f"UC1 {uc1['mode']} requires BLE channel {expected_ch}")
+            if args.channels != expected_ch or args.whitening_channels != expected_white:
+                raise ValueError(
+                    f"UC1 {uc1['mode']} requires BLE channel {expected_ch} and whitening {expected_white}"
+                )
+            if bool(args.diagnostic_legacy_on_secondary) != expected_diag:
+                if expected_diag:
+                    raise ValueError(f"UC1 {uc1['mode']} requires explicit --diagnostic-legacy-on-secondary")
+                raise ValueError(f"UC1 {uc1['mode']} forbids --diagnostic-legacy-on-secondary")
             if args.control_layout != expected_layout:
                 raise ValueError(f"UC1 {uc1['mode']} requires --control-layout {expected_layout}")
             if uc1["profile"] == "time":

@@ -83,15 +83,26 @@ def read_side(
             except (KeyError, TypeError, ValueError) as exc:
                 if str(exc) == "fragment_conflict":
                     raise ValueError(f"conflicting BLE fragments at row {line_no}") from exc
-                reason = str(exc) if str(exc).startswith("c3_") or str(exc) == "fragment_time_order" else f"packet:{type(exc).__name__}"
+                reason = (
+                    str(exc)
+                    if str(exc).startswith("c3_")
+                    or str(exc).startswith("diagnostic_legacy_")
+                    or str(exc) in ("fragment_time_order", "unexpected_diagnostic_legacy_packet")
+                    else f"packet:{type(exc).__name__}"
+                )
                 counts["invalid"][reason] = counts["invalid"].get(reason, 0) + 1
                 continue
             if data is None:
                 continue
             counts["control_candidates"] += 1
+            is_legacy_kind = packet.get("kind") in ("legacy", "secondary_channel_legacy_diagnostic")
             try:
+                if packet.get("kind") == "secondary_channel_legacy_diagnostic" and not (
+                    layout and layout.get("diagnostic_nonstandard_rf")
+                ):
+                    raise ValueError("unexpected_diagnostic_legacy_packet")
                 record = control_record(data, side, layout=layout)
-                if side == "ble" and packet.get("kind") != "legacy" and packet.get("extended", {}).get("adi", {}).get("did") != (record["slot_index"] & 0xfff):
+                if side == "ble" and not is_legacy_kind and packet.get("extended", {}).get("adi", {}).get("did") != (record["slot_index"] & 0xfff):
                     raise ValueError("adi_slot")
             except ValueError as exc:
                 reason = str(exc)
@@ -105,7 +116,15 @@ def read_side(
             event = {"record": record, "packet_no": packet.get("packet_no"),
                      "sample_start": packet.get("sample_start"),
                      "available_sample": packet.get("available_sample"),
-                     "wire_format": ("legacy" if packet.get("kind") == "legacy" else "ble-only" if packet.get("pdu_length") == 17 + len(data) else "joint") if side == "ble" else None,
+                     "wire_format": (
+                         "legacy_diagnostic"
+                         if packet.get("kind") == "secondary_channel_legacy_diagnostic"
+                         else "legacy"
+                         if packet.get("kind") == "legacy"
+                         else "ble-only"
+                         if packet.get("pdu_length") == 17 + len(data)
+                         else "joint"
+                     ) if side == "ble" else None,
                      "sample_time_s": packet.get("sample_time_s"), "line_no": line_no,
                      "compact_reassembly": packet.get("compact_reassembly")}
             if slot in by_slot:

@@ -286,6 +286,51 @@ class IQTests(unittest.TestCase):
             summary = json.loads((root / "rx.summary.json").read_text())
             self.assertIn("truncated IQ", summary["error"])
 
+    def test_secondary_channel_legacy_diagnostic_gated_by_explicit_flag(self):
+        import json
+        legacy_pdu = bytes([0x42, 6 + 4]) + bytes.fromhex("a6a5a4a3a2c1") + bytes([3, 0xFF, 0xFF, 0xFF])
+        with self.assertRaises(ValueError):
+            parse_pdu(legacy_pdu, 3)
+        parsed = parse_pdu(legacy_pdu, 3, allow_diagnostic_legacy=True)
+        self.assertEqual(parsed["kind"], "secondary_channel_legacy_diagnostic")
+        self.assertFalse(parsed["standards_compliant"])
+
+        iq = waveform(legacy_pdu, channel=39, fs=4000000, noise=.005) * .6
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            values = np.column_stack([iq.real, iq.imag])
+            np.clip(np.round(values * 127), -128, 127).astype(np.int8).tofile(root / "diag.ci8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_std = main(["--iq-file", str(root / "diag.ci8"), "--sample-rate", "4000000",
+                               "--channels", "3", "--whitening-channels", "39",
+                               "--center-hz", "2410000000", "--duration", "0",
+                               "--output", str(root / "std_rx"), "--quiet"])
+                rc_diag = main(["--iq-file", str(root / "diag.ci8"), "--sample-rate", "4000000",
+                                "--channels", "3", "--whitening-channels", "39",
+                                "--diagnostic-legacy-on-secondary",
+                                "--center-hz", "2410000000", "--duration", "0",
+                                "--output", str(root / "diag_rx"), "--quiet"])
+            self.assertEqual(rc_std, 0)
+            self.assertEqual(rc_diag, 0)
+            std_sum = json.loads((root / "std_rx.summary.json").read_text())
+            diag_sum = json.loads((root / "diag_rx.summary.json").read_text())
+            self.assertEqual(std_sum["counts"].get("packets", 0), 0)
+            self.assertEqual(
+                std_sum["channels"]["3"].get("rejected_candidates", 0)
+                + std_sum["channels"]["3"].get("crc_failure_candidates", 0),
+                1,
+            )
+            self.assertGreaterEqual(std_sum["channels"]["3"]["malformed_crc_valid"], 1)
+            self.assertIsNone(std_sum["diagnostic_mode"])
+            self.assertEqual(diag_sum["counts"]["packets"], 1)
+            self.assertEqual(diag_sum["counts"]["secondary_channel_legacy_diagnostic"], 1)
+            self.assertEqual(diag_sum["diagnostic_mode"], "legacy_pdu_on_secondary_channel")
+            pkt_row = json.loads((root / "diag_rx.packets.jsonl").read_text().splitlines()[0])
+            self.assertEqual(pkt_row["channel"], 3)
+            self.assertEqual(pkt_row["whitening_channel"], 39)
+            self.assertEqual(pkt_row["kind"], "secondary_channel_legacy_diagnostic")
+            self.assertFalse(pkt_row["standards_compliant"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -122,7 +122,7 @@ struct bluebee_perf_config {
 	uint8_t control_rf_mode;
 	uint8_t plan_count;
 	uint8_t capacity;
-	uint8_t uc1, uc1_profile, uc1_k;
+	uint8_t uc1, uc1_profile, uc1_k, uc1_diag_lc_ch3;
 	uint16_t uc1_tasks;
 	uint32_t uc1_budget;
 	uint8_t ble_extra, ieee_extra;
@@ -579,17 +579,25 @@ static void b2z_print_trace(const struct bluebee_perf_runtime *snapshot)
 		(long)snapshot->config.run_id, (long)snapshot->config.expected_packets, (long)g_n3_overflow);
 }
 
+static const char *b2z_config_rf_mode_name(const struct bluebee_perf_config *c)
+{
+	if (c->capacity == 3u)
+		return c->uc1_diag_lc_ch3 ? "diagnostic_legacy_ch3_w39" : "legacy_separate_ch39";
+	return b2z_rf_mode_name(c->control_rf_mode);
+}
+
 static void b2z_uc1_print_config(const struct bluebee_perf_config *c)
 {
  if(!c->uc1)return;
- uint32_t mode=c->capacity==3u ? 3u : c->control_rf_mode;
- uint32_t cost=(uint32_t)b2z_uc1_cost(c->ble_extra,c->ieee_extra,mode);
+ uint32_t mode=c->capacity==3u ? (c->uc1_diag_lc_ch3 ? 4u : 3u) : c->control_rf_mode;
+ uint32_t base_mode=c->capacity==3u ? 3u : c->control_rf_mode;
+ uint32_t cost=(uint32_t)b2z_uc1_cost(c->ble_extra,c->ieee_extra,base_mode);
  console_print("UC1_CONFIG run_id=%d version=1 mode=%d profile=%d tasks=%d slots=%d k=%d budget_us=%d cost_per_attempt_us=%d unused_per_task_us=%d ble_extra=%d ieee_extra=%d period_ms=%d marker_offset_us=%d marker_offset_valid=%d reference_epoch_offset_us=%d fill=lcg_uc1_command_seed reference=planned_not_rf\r\n",
   (long)c->run_id,(long)mode,(long)c->uc1_profile,(long)c->uc1_tasks,
   (long)c->expected_packets,(long)c->uc1_k,(long)c->uc1_budget,(long)cost,
   (long)(c->uc1_budget-c->uc1_k*cost),(long)c->ble_extra,(long)c->ieee_extra,
   (long)c->control.period_ms,(long)(mode==1u ? 400u+8u*c->ble_extra : 0u),
-  (long)(mode==1u),(long)(mode==3u ? 0u : B2Z_CONTROL_STANDARD_AUX_OFFSET_US));
+  (long)(mode==1u),(long)(c->capacity==3u ? 0u : B2Z_CONTROL_STANDARD_AUX_OFFSET_US));
 }
 
 static void b2z_plan_print_stats(const struct bluebee_perf_runtime *snapshot,
@@ -632,7 +640,7 @@ static void b2z_plan_print_stats(const struct bluebee_perf_runtime *snapshot,
 			(snapshot->counters.secondary_dma_late_sum_us /
 			 snapshot->counters.secondary_dma_late_samples) : 0u),
 		      (char *)(snapshot->config.capacity == 3u ? "planned_legacy_slot_start" : "planned_secondary_start"),
-		      (char *)(snapshot->config.capacity == 3u ? "legacy_separate_ch39" : b2z_rf_mode_name(snapshot->config.control_rf_mode)),
+		      (char *)b2z_config_rf_mode_name(&snapshot->config),
 		      (long)(snapshot->config.capacity == 3u ? 0u : b2z_aux_offset_us(snapshot->config.control_rf_mode)),
 		      (long)snapshot->counters.auxptr_dma_window_miss,
 		      (long)snapshot->counters.auxptr_dma_delta_samples,
@@ -652,7 +660,7 @@ static void b2z_plan_print_stats(const struct bluebee_perf_runtime *snapshot,
 			(long)snapshot->config.ieee_extra, (long)(36u + snapshot->config.ble_extra),
 			(long)(36u + snapshot->config.ieee_extra), (long)(176u + 4u * snapshot->config.ieee_extra),
 			(long)b2z_capacity_pdu_budget(snapshot->config.ble_extra, snapshot->config.ieee_extra, snapshot->config.control_rf_mode),
-			(char *)(snapshot->config.capacity == 3u ? "legacy_separate_ch39" : b2z_rf_mode_name(snapshot->config.control_rf_mode)));
+			(char *)b2z_config_rf_mode_name(&snapshot->config));
 	if (snapshot->config.capacity >= 2u && !snapshot->config.uc1)
 		console_print("COMPACT_CONFIG run_id=%d format=C1 mode=%s ble_extra=%d ieee_extra=%d ble_record_bytes=%d ieee_record_bytes=%d k=1 period_ms=%d valid_lead_ms=2000 execute_lead_ms=3000 legacy_channel=39 ieee_channel=12\r\n",
 		 (long)snapshot->config.run_id, snapshot->config.capacity==3u ? "LC" : "JC",
@@ -870,7 +878,7 @@ static void bluebee_perf_print_stats(uint8_t final)
 			      (long)(snapshot.counters.secondary_dma_late_samples ?
 				(snapshot.counters.secondary_dma_late_sum_us /
 			 snapshot.counters.secondary_dma_late_samples) : 0u),
-			      (char *)(snapshot.config.capacity == 3u ? "legacy_separate_ch39" : b2z_rf_mode_name(snapshot.config.control_rf_mode)),
+			      (char *)b2z_config_rf_mode_name(&snapshot.config),
 			      (long)(snapshot.config.capacity == 3u ? 0u : b2z_aux_offset_us(snapshot.config.control_rf_mode)),
 			      (long)snapshot.counters.auxptr_dma_window_miss,
 			      (long)snapshot.counters.auxptr_dma_delta_samples,
@@ -1208,7 +1216,7 @@ int32_t b2z_control_start_cmdline(const char *args)
 		      (long)packet->ble_arg, (long)packet->zigbee_target,
 		      (long)packet->zigbee_opcode,
 		      (long)packet->zigbee_arg,
-		      (char *)(config.capacity == 3u ? "legacy_separate_ch39" : b2z_rf_mode_name(config.control_rf_mode)),
+		      (char *)b2z_config_rf_mode_name(&config),
 		      (long)(config.capacity == 3u ? 0u : b2z_aux_offset_us(config.control_rf_mode)),
 		      (long)(config.control_rf_mode !=
 			B2Z_CONTROL_RF_SAME_CHANNEL ? 2410u : 2480u));
@@ -1355,7 +1363,7 @@ static int32_t b2z_plan_start_internal(const char *args, uint8_t capacity)
 
 	if (bluebee_perf_parse_args(args, values, &count) < 0 ||
 	    (capacity == 4u ? count != 9u : capacity ? (capacity == 2u ? count != 6u : (count != 5u && count != 6u)) : (count != 2u && count != 3u))) {
-		if (capacity == 4u) { console_print("Usage: b2z_uc1_start? <run> <period_ms> <tasks> <b> <z> <mode:1=JC,2=SC,3=LC> <policy:0=K,1=budget_us> <value> <profile:0=core,1=time>\r\n"); return -1; }
+		if (capacity == 4u) { console_print("Usage: b2z_uc1_start? <run> <period_ms> <tasks> <b> <z> <mode:1=JC,2=SC,3=LC,4=LC_CH3> <policy:0=K,1=budget_us> <value> <profile:0=core,1=time>\r\n"); return -1; }
 		if (capacity == 2u) { console_print("Usage: b2z_compact_start? <run_id> <period_ms> <attempts> <ble_extra_len> <ieee_extra_len> <mode:1=JC,2=LC>\r\n"); return -1; }
 		if (capacity) { console_print("Usage: b2z_capacity_start? <run_id> <period_ms> <attempts> <ble_extra_len> <ieee_extra_len> [rf_mode:1=joint,2=separate]\r\n"); return -1; }
 		console_print("Usage: b2z_plan_start? <run_id> <period_ms> "
@@ -1399,7 +1407,9 @@ static int32_t b2z_plan_start_internal(const char *args, uint8_t capacity)
 	}
 
     if(capacity==4u) {
-        int32_t cost=b2z_uc1_cost(values[3],values[4],values[5]<=3u ? (uint8_t)values[5] : 0u);
+        uint8_t is_lc=(values[5]==3u || values[5]==4u);
+        uint8_t base_mode=is_lc ? 3u : (values[5]<=2u ? (uint8_t)values[5] : 0u);
+        int32_t cost=b2z_uc1_cost(values[3],values[4],base_mode);
         uint32_t k=0;
         if(cost>0 && values[6]<=1u) k=values[6] ? values[7]/(uint32_t)cost : values[7];
         uint64_t total_slots=values[8] ? 300u : 10ULL+6ULL*values[2];
@@ -1411,7 +1421,8 @@ static int32_t b2z_plan_start_internal(const char *args, uint8_t capacity)
         }
         config.uc1=1;config.uc1_profile=values[8];config.uc1_tasks=values[2];
         config.uc1_k=k;config.uc1_budget=values[6] ? values[7] : k*(uint32_t)cost;
-        config.capacity=values[5]==3u ? 3u : 2u;
+        config.capacity=is_lc ? 3u : 2u;
+        config.uc1_diag_lc_ch3=(values[5]==4u);
         config.control_rf_mode=values[5]==1u ? 1u : 2u;
         config.payload_len=26u+values[4];config.expected_packets=(uint32_t)total_slots;
     }
@@ -1477,12 +1488,13 @@ static int32_t b2z_plan_start_internal(const char *args, uint8_t capacity)
 	console_print("CONTROL_PLAN_START state=armed run_id=%d period_ms=%d "
 		      "tasks=%d slots=%d duration_s=%d "
 		      "rf_mode=%s aux_channel=3 aux_offset_us=%d "
-		      "primary_mhz=2480 secondary_mhz=%d\r\n",
+		      "primary_mhz=%d secondary_mhz=%d\r\n",
 		      (long)config.run_id, (long)values[1],
 		      (long)b2z_task_count(&config), (long)slots,
 		      (long)config.duration_s,
-		      (char *)(config.capacity == 3u ? "legacy_separate_ch39" : b2z_rf_mode_name(config.control_rf_mode)),
+		      (char *)b2z_config_rf_mode_name(&config),
 		      (long)(config.capacity == 3u ? 0u : b2z_aux_offset_us(config.control_rf_mode)),
+		      (long)(config.uc1_diag_lc_ch3 ? 2410u : 2480u),
 		      (long)(config.control_rf_mode !=
 			B2Z_CONTROL_RF_SAME_CHANNEL ? 2410u : 2480u));
 	b2z_uc1_print_config(&config);
@@ -1491,7 +1503,7 @@ static int32_t b2z_plan_start_internal(const char *args, uint8_t capacity)
 			"pdu_payload_bytes=%d attempts=%d k=1 command_rule=slot_plus_one rf_mode=%s\r\n",
 			(long)config.run_id, (long)config.ble_extra, (long)config.ieee_extra,
 			(long)b2z_capacity_pdu_budget(config.ble_extra, config.ieee_extra, config.control_rf_mode), (long)slots,
-			(char *)(config.capacity == 3u ? "legacy_separate_ch39" : b2z_rf_mode_name(config.control_rf_mode)));
+			(char *)b2z_config_rf_mode_name(&config));
 	for (uint32_t i = 0u; i < b2z_task_count(&config); i++) {
 		struct b2z_plan_entry scratch;
 		const struct b2z_plan_entry *entry = b2z_entry_at(&config, i, &scratch);
@@ -2174,13 +2186,16 @@ static int32_t b2z_send_compact_legacy(const struct bluebee_perf_config *c, uint
  g_capacity_slots[slot]=(struct b2z_capacity_observation){26u+c->ble_extra,26u+c->ieee_extra,m->bluebee_byte_count,0u};
  bluebee_perf_count(&g_perf.counters.generated);b2z_plan_slot_flag(slot,B2Z_SLOT_GENERATED);
  int32_t result=-1;
+ if(c->uc1_diag_lc_ch3 && ad9361_set_tx_lo_freq(ad9361_phy,B2Z_CONTROL_SECONDARY_CH3_TX_LO_HZ)<0) {
+  bluebee_perf_count(&g_perf.counters.retune_failure);goto restore;
+ }
  for(uint32_t k=0;k<=lc->ble_count;k++) {
   if(bluebee_perf_stop_requested())goto restore;
   if(k) {
    XTime now;XTime_GetTime(&now);
    if(bluebee_perf_wait_until(now+bluebee_perf_ticks_from_us(B2Z_CONTROL_SEPARATE_GAP_US),1u)<0)goto restore;
   }
-  if(k==lc->ble_count && ad9361_set_tx_lo_freq(ad9361_phy,B2Z_CONTROL_SECONDARY_CH3_TX_LO_HZ)<0) {
+  if(!c->uc1_diag_lc_ch3 && k==lc->ble_count && ad9361_set_tx_lo_freq(ad9361_phy,B2Z_CONTROL_SECONDARY_CH3_TX_LO_HZ)<0) {
    bluebee_perf_count(&g_perf.counters.retune_failure);goto restore;
   }
   const uint32_t *iq=k<lc->ble_count ? lc->iq[k] : m->ieee_iq_words;

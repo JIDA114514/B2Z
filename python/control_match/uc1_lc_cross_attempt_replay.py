@@ -54,6 +54,11 @@ P4_POINT_B_RUNS = {
 }
 
 
+def _rel_or_str(path: Path) -> str:
+    resolved = path.resolve()
+    return str(resolved.relative_to(REPO_ROOT)) if resolved.is_relative_to(REPO_ROOT) else str(path)
+
+
 def _sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as handle:
@@ -733,7 +738,12 @@ def replay_run_lcx(
         cid: tuple(range(int(t["first_slot"]), int(t["first_slot"]) + int(t["attempts"])))
         for cid, t in task_manifest.items()
     }
-    allowed_kinds = ("legacy", "legacy_diagnostic") if allow_diagnostic_legacy else ("legacy",)
+    use_diag = bool(allow_diagnostic_legacy or layout.get("diagnostic_nonstandard_rf"))
+    allowed_kinds = (
+        ("legacy", "secondary_channel_legacy_diagnostic")
+        if use_diag
+        else ("legacy",)
+    )
 
     # Read original per-task IEEE and BLE outcomes from uc1.tasks.csv
     orig_tasks: dict[int, dict] = {}
@@ -943,13 +953,13 @@ def replay_run_lcx(
         "orig_unit_cost_us": _unit_cost(submitted_us, q_orig["both"]),
         "lcx_unit_cost_us": _unit_cost(submitted_us, q_lcx["both"]),
         "provenance": {
-            "config_path": str(cfg_path.relative_to(REPO_ROOT)),
+            "config_path": _rel_or_str(cfg_path),
             "config_sha256": _sha256(cfg_path),
-            "summary_path": str(summary_path.relative_to(REPO_ROOT)),
+            "summary_path": _rel_or_str(summary_path),
             "summary_sha256": _sha256(summary_path),
-            "tasks_path": str(tasks_path.relative_to(REPO_ROOT)),
+            "tasks_path": _rel_or_str(tasks_path),
             "tasks_sha256": _sha256(tasks_path),
-            "ble_packets_path": str(pkt_path.relative_to(REPO_ROOT)),
+            "ble_packets_path": _rel_or_str(pkt_path),
             "ble_packets_sha256": _sha256(pkt_path),
         },
     }
@@ -976,7 +986,7 @@ def _load_jc_reference(run_id: int, exp_root: Path = EXP_ROOT) -> dict:
         "quadrants": {k: int(wp["quadrants"][k]) for k in ("both", "ble_only", "zigbee_only", "neither")},
         "submitted_waveform_us": int(wc["submitted_waveform_us"]),
         "unused_budget_total_us": int(wc["unused_budget_total_us"]),
-        "summary_path": str(sp.relative_to(REPO_ROOT)),
+        "summary_path": _rel_or_str(sp),
         "summary_sha256": _sha256(sp),
     }
 
@@ -1451,6 +1461,248 @@ def _render_markdown(payload: dict) -> str:
     return "\n".join(lines)
 
 
+def run_ch3_diagnostic_replay(
+    output_dir: Path,
+    triplets: list[tuple[int, int, int, int]],
+    exp_root: Path = EXP_ROOT,
+) -> dict:
+    """Summarize 3-block Point B Q=6000 {JC, LC, LC-X, LC_CH3, LC_CH3-X} mechanism decomposition."""
+    if len(triplets) != 3:
+        raise ValueError("expected exactly 3 counterbalanced diagnostic blocks (df=2)")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    triplets_sorted = sorted(triplets, key=lambda t: t[0])
+
+    jc_refs = []
+    lc_results = []
+    lc_ch3_results = []
+    for block_idx, jc_rid, lc_rid, lc_ch3_rid in triplets_sorted:
+        jr = _load_jc_reference(jc_rid, exp_root=exp_root)
+        lr = replay_run_lcx(_exp_dir(lc_rid, exp_root=exp_root))
+        dr = replay_run_lcx(_exp_dir(lc_ch3_rid, exp_root=exp_root), allow_diagnostic_legacy=True)
+        if jr["mode"] != "JC" or lr["summary"]["mode"] != "LC" or dr["summary"]["mode"] != "LC_CH3":
+            raise ValueError(f"block {block_idx} mode mismatch: expected JC/LC/LC_CH3")
+        jc_refs.append(jr)
+        lc_results.append(lr)
+        lc_ch3_results.append(dr)
+
+    lc_sums = [r["summary"] for r in lc_results]
+    dr_sums = [r["summary"] for r in lc_ch3_results]
+    all_tasks = []
+    for r in lc_results + lc_ch3_results:
+        all_tasks.extend(r["tasks"])
+
+    denom = sum(r["tasks_planned"] for r in jc_refs)
+    jc_blocks = [r["joint_tasks"] for r in jc_refs]
+    lc_orig_blocks = [r["orig_joint_tasks"] for r in lc_sums]
+    lcx_blocks = [r["lcx_joint_tasks"] for r in lc_sums]
+    dr_orig_blocks = [r["orig_joint_tasks"] for r in dr_sums]
+    drx_blocks = [r["lcx_joint_tasks"] for r in dr_sums]
+
+    def _pcts(blocks: list[int], refs: list[dict]) -> list[float]:
+        return [100.0 * b / r["tasks_planned"] for b, r in zip(blocks, refs)]
+
+    jc_pcts = _pcts(jc_blocks, jc_refs)
+    lc_pcts = _pcts(lc_orig_blocks, lc_sums)
+    lcx_pcts = _pcts(lcx_blocks, lc_sums)
+    dr_pcts = _pcts(dr_orig_blocks, dr_sums)
+    drx_pcts = _pcts(drx_blocks, dr_sums)
+
+    jc_mean, jc_sd = _mean_sd_pct(jc_pcts)
+    lc_mean, lc_sd = _mean_sd_pct(lc_pcts)
+    lcx_mean, lcx_sd = _mean_sd_pct(lcx_pcts)
+    dr_mean, dr_sd = _mean_sd_pct(dr_pcts)
+    drx_mean, drx_sd = _mean_sd_pct(drx_pcts)
+
+    jc_sub = sum(r["submitted_waveform_us"] for r in jc_refs)
+    lc_sub = sum(r["submitted_waveform_us"] for r in lc_sums)
+    dr_sub = sum(r["submitted_waveform_us"] for r in dr_sums)
+
+    comparisons = {
+        "channel_effect_lc_ch3_minus_lc": _paired_t_ci_df2([a - b for a, b in zip(dr_pcts, lc_pcts)]),
+        "channel_effect_lc_ch3x_minus_lcx": _paired_t_ci_df2([a - b for a, b in zip(drx_pcts, lcx_pcts)]),
+        "reassembly_effect_lcx_minus_lc_ch39": _paired_t_ci_df2([a - b for a, b in zip(lcx_pcts, lc_pcts)]),
+        "reassembly_effect_lc_ch3x_minus_lc_ch3": _paired_t_ci_df2([a - b for a, b in zip(drx_pcts, dr_pcts)]),
+        "same_channel_jc_minus_lc_ch3": _paired_t_ci_df2([a - b for a, b in zip(jc_pcts, dr_pcts)]),
+        "same_channel_jc_minus_lc_ch3x": _paired_t_ci_df2([a - b for a, b in zip(jc_pcts, drx_pcts)]),
+        "baseline_jc_minus_lc_ch39": _paired_t_ci_df2([a - b for a, b in zip(jc_pcts, lc_pcts)]),
+        "baseline_jc_minus_lcx_ch39": _paired_t_ci_df2([a - b for a, b in zip(jc_pcts, lcx_pcts)]),
+    }
+
+    paired_rows = []
+    for idx, (block_idx, _, _, _) in enumerate(triplets_sorted):
+        paired_rows.append(
+            {
+                "block": block_idx,
+                "jc_run_id": jc_refs[idx]["run_id"],
+                "lc_run_id": lc_sums[idx]["run_id"],
+                "lc_ch3_run_id": dr_sums[idx]["run_id"],
+                "jc_joint": jc_blocks[idx],
+                "lc_orig_joint": lc_orig_blocks[idx],
+                "lcx_joint": lcx_blocks[idx],
+                "lc_ch3_orig_joint": dr_orig_blocks[idx],
+                "lc_ch3x_joint": drx_blocks[idx],
+                "diff_lc_ch3_minus_lc_pp": round(dr_pcts[idx] - lc_pcts[idx], 4),
+                "diff_lc_ch3x_minus_lc_ch3_pp": round(drx_pcts[idx] - dr_pcts[idx], 4),
+                "diff_jc_minus_lc_ch3_pp": round(jc_pcts[idx] - dr_pcts[idx], 4),
+                "diff_jc_minus_lc_ch3x_pp": round(jc_pcts[idx] - drx_pcts[idx], 4),
+            }
+        )
+
+    payload = {
+        "schema": "b2z_uc1_ch3_diagnostic_summary_v1",
+        "diagnostic_scope_note": (
+            "LC_CH3 transmits ch39-whitened ADV_NONCONN_IND C3 fragments on 2410 MHz (ch3) strictly as a "
+            "controlled mechanism-isolation diagnostic; non-compliant with standard BLE advertising channels."
+        ),
+        "tasks_planned_per_mode": denom,
+        "modes": {
+            "JC": {
+                "ble_channel": 3,
+                "k": jc_refs[0]["k"],
+                "blocks": jc_blocks,
+                "pooled": sum(jc_blocks),
+                "mean_pct": round(jc_mean, 4),
+                "sd_pct": round(jc_sd, 4),
+                "submitted_waveform_us": jc_sub,
+                "unit_cost_us": _unit_cost(jc_sub, sum(jc_blocks)),
+            },
+            "LC": {
+                "ble_channel": 39,
+                "k": lc_sums[0]["k"],
+                "blocks": lc_orig_blocks,
+                "pooled": sum(lc_orig_blocks),
+                "mean_pct": round(lc_mean, 4),
+                "sd_pct": round(lc_sd, 4),
+                "submitted_waveform_us": lc_sub,
+                "unit_cost_us": _unit_cost(lc_sub, sum(lc_orig_blocks)),
+                "conflicts": sum(r["tasks_with_any_conflict"] for r in lc_sums),
+                "plan_mismatches": sum(r["lcx_plan_mismatch_tasks"] for r in lc_sums),
+                "test_fill_failures": sum(r["lcx_test_fill_failures"] for r in lc_sums),
+            },
+            "LC-X": {
+                "ble_channel": 39,
+                "k": lc_sums[0]["k"],
+                "blocks": lcx_blocks,
+                "pooled": sum(lcx_blocks),
+                "mean_pct": round(lcx_mean, 4),
+                "sd_pct": round(lcx_sd, 4),
+                "submitted_waveform_us": lc_sub,
+                "unit_cost_us": _unit_cost(lc_sub, sum(lcx_blocks)),
+            },
+            "LC_CH3": {
+                "ble_channel": 3,
+                "ble_whitening_channel": 39,
+                "standards_compliant": False,
+                "k": dr_sums[0]["k"],
+                "blocks": dr_orig_blocks,
+                "pooled": sum(dr_orig_blocks),
+                "mean_pct": round(dr_mean, 4),
+                "sd_pct": round(dr_sd, 4),
+                "submitted_waveform_us": dr_sub,
+                "unit_cost_us": _unit_cost(dr_sub, sum(dr_orig_blocks)),
+                "conflicts": sum(r["tasks_with_any_conflict"] for r in dr_sums),
+                "plan_mismatches": sum(r["lcx_plan_mismatch_tasks"] for r in dr_sums),
+                "test_fill_failures": sum(r["lcx_test_fill_failures"] for r in dr_sums),
+            },
+            "LC_CH3-X": {
+                "ble_channel": 3,
+                "ble_whitening_channel": 39,
+                "standards_compliant": False,
+                "k": dr_sums[0]["k"],
+                "blocks": drx_blocks,
+                "pooled": sum(drx_blocks),
+                "mean_pct": round(drx_mean, 4),
+                "sd_pct": round(drx_sd, 4),
+                "submitted_waveform_us": dr_sub,
+                "unit_cost_us": _unit_cost(dr_sub, sum(drx_blocks)),
+            },
+        },
+        "paired_comparisons": comparisons,
+        "jc_runs": jc_refs,
+        "lc_runs": lc_sums,
+        "lc_ch3_runs": dr_sums,
+    }
+
+    md_lines = [
+        "# Point B (`b=26, z=0`, `Q=6000 µs`) 2410 MHz Diagnostic Mechanism Decomposition",
+        "",
+        f"> Scope: {payload['diagnostic_scope_note']}",
+        "",
+        "## 1. Mode Summary (`3 blocks × 100 tasks = 300 tasks/mode`)",
+        "",
+        "| Mode | Carrier / Whitening | K | Blocks (`/100`) | Pooled (`/" + str(denom) + "`) | Mean ± SD (%) | Unit Cost (µs/task) |",
+        "| --- | --- | :-: | --- | ---: | ---: | ---: |",
+    ]
+    for label, carrier in (
+        ("JC", "2410 MHz (ch3 / w3, standard)"),
+        ("LC", "2480 MHz (ch39 / w39, standard)"),
+        ("LC-X", "2480 MHz (ch39 / w39, offline X-attempt)"),
+        ("LC_CH3", "2410 MHz (ch3 / w39, diagnostic)"),
+        ("LC_CH3-X", "2410 MHz (ch3 / w39, diagnostic + X-attempt)"),
+    ):
+        m = payload["modes"][label]
+        b_str = "/".join(str(x) for x in m["blocks"])
+        md_lines.append(
+            f"| {label} | {carrier} | {m['k']} | {b_str} | {m['pooled']}/{denom} | "
+            f"{m['mean_pct']:.1f} ± {m['sd_pct']:.1f} | {_fmt_cost(m['unit_cost_us'])} |"
+        )
+    md_lines.extend(
+        [
+            "",
+            "## 2. Paired Mechanism Contrasts (`df=2`, $t_{0.975,2}=4.303$)",
+            "",
+            "| Contrast | Block Diffs (pp) | Mean (pp) | 95% t-CI (pp) | Direction / CI Check |",
+            "| --- | --- | ---: | --- | --- |",
+        ]
+    )
+    for key, title in (
+        ("channel_effect_lc_ch3_minus_lc", "`LC_CH3 − LC` (2410 vs 2480 MHz carrier)"),
+        ("channel_effect_lc_ch3x_minus_lcx", "`LC_CH3-X − LC-X` (carrier after X-attempt)"),
+        ("reassembly_effect_lcx_minus_lc_ch39", "`LC-X − LC` (X-attempt on ch39)"),
+        ("reassembly_effect_lc_ch3x_minus_lc_ch3", "`LC_CH3-X − LC_CH3` (X-attempt on ch3)"),
+        ("same_channel_jc_minus_lc_ch3", "`JC − LC_CH3` (same 2410 MHz: co-packaged K=3 vs C3 K=2)"),
+        ("same_channel_jc_minus_lc_ch3x", "`JC − LC_CH3-X` (same 2410 MHz after X-attempt)"),
+        ("baseline_jc_minus_lc_ch39", "`JC − LC` (overall baseline gap)"),
+    ):
+        p = comparisons[key]
+        d_str = " / ".join(f"{x:+.1f}" for x in p["block_diffs_pp"])
+        md_lines.append(
+            f"| {title} | {d_str} | {p['mean_pp']:+.2f} | [{p['ci95_low_pp']:+.2f}, {p['ci95_high_pp']:+.2f}] | {_describe_ci(p)} |"
+        )
+    md_lines.append("")
+
+    (output_dir / "ch3_diag_summary.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    (output_dir / "ch3_diag_report.md").write_text("\n".join(md_lines), encoding="utf-8")
+    _write_csv(output_dir / "ch3_diag_paired_blocks.csv", paired_rows)
+    _write_csv(output_dir / "ch3_diag_tasks.csv", all_tasks)
+    run_csv_rows = []
+    for r in lc_sums + dr_sums:
+        run_csv_rows.append(
+            {
+                "run_id": r["run_id"],
+                "block": r["block"],
+                "mode": r["mode"],
+                "ble_channel": r["ble_channel"],
+                "k": r["k"],
+                "tasks_planned": r["tasks_planned"],
+                "admitted_c3_fragments": r["admitted_c3_fragments"],
+                "orig_joint_tasks": r["orig_joint_tasks"],
+                "raw_invariant_joint_tasks": r["raw_invariant_joint_tasks"],
+                "lcx_joint_tasks": r["lcx_joint_tasks"],
+                "tasks_with_any_conflict": r["tasks_with_any_conflict"],
+                "lcx_plan_mismatch_tasks": r["lcx_plan_mismatch_tasks"],
+                "lcx_test_fill_failures": r["lcx_test_fill_failures"],
+                "submitted_waveform_us": r["submitted_waveform_us"],
+                "orig_unit_cost_us": r["orig_unit_cost_us"],
+                "lcx_unit_cost_us": r["lcx_unit_cost_us"],
+            }
+        )
+    _write_csv(output_dir / "ch3_diag_runs.csv", run_csv_rows)
+    return payload
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -1476,7 +1728,26 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Skip cross-checking against frozen p5_p4_runs.csv",
     )
+    parser.add_argument(
+        "--ch3-diagnostic-triplet",
+        nargs=4,
+        type=int,
+        action="append",
+        metavar=("BLOCK", "JC_RUN", "LC_RUN", "LC_CH3_RUN"),
+        help="Evaluate 3-block {JC, LC, LC_CH3} mechanism-isolation matrix instead of P4 Point B",
+    )
     args = parser.parse_args(argv)
+    if args.ch3_diagnostic_triplet:
+        triplets = [(b, j, l, d) for b, j, l, d in args.ch3_diagnostic_triplet]
+        payload = run_ch3_diagnostic_replay(args.output_dir, triplets, exp_root=args.exp_root)
+        print(f"Wrote 2410 MHz diagnostic replay artifacts to {args.output_dir}")
+        for mode_name in ("JC", "LC", "LC-X", "LC_CH3", "LC_CH3-X"):
+            m = payload["modes"][mode_name]
+            print(
+                f"  {mode_name:8s}: {m['pooled']}/{payload['tasks_planned_per_mode']} "
+                f"({m['mean_pct']:.1f} ± {m['sd_pct']:.1f}%, unit_cost={_fmt_cost(m['unit_cost_us'])} us)"
+            )
+        return 0
     p5_csv = None if args.no_p5_check else args.p5_runs_csv
     payload = run_p4_point_b_replay(args.output_dir, exp_root=args.exp_root, p5_runs_csv=p5_csv)
     print(f"Wrote LC-X replay artifacts to {args.output_dir}")

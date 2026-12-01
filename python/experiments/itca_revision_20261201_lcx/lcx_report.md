@@ -1,8 +1,8 @@
 # UC1 Point B Cross-Attempt Fragment Recovery Replay (LC-X)
 
-- **Generated UTC**: `2026-12-01T05:11:57.868620+00:00`
-- **Git HEAD**: `db85f9f`
-- **Script**: `python/control_match/uc1_lc_cross_attempt_replay.py` (SHA-256 `ff5ae9b0febca4a8bdb0bae9898a047484d2ced7a9fdda94ea57aaa88340fd99`)
+- **Generated UTC**: `2026-12-01T07:01:27.398470+00:00`
+- **Git HEAD**: `47babc0`
+- **Script**: `python/control_match/uc1_lc_cross_attempt_replay.py` (SHA-256 `522ddd1319d9e5cfb93e68485a425dd95aea79d695a3fd143fb4350b1406d9a1`)
 - **Evidence Type**: `offline_cross_attempt_fragment_replay_on_archived_p4_captures`
 - **P5 Cross-Check**: P5 frozen-table cross-check (`python/experiments/p5_freeze_20261124/p5_p4_runs.csv`): `all_matched=True` across `12` runs (`6` LC + `6` JC: original 4 quadrants, submitted/unused waveform durations, and C3 fragment counts).
 

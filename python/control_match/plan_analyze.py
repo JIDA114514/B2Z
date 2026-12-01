@@ -67,7 +67,7 @@ def _read_uc1_plan(matching, stats: dict, run_id: int, *, allow_incomplete: bool
     period_ms = int(uc1["period_ms"])
     if (
         uc1.get("version") != "1"
-        or mode_code not in (1, 2, 3)
+        or mode_code not in (1, 2, 3, 4)
         or profile_code not in (0, 1)
         or not 0 <= b <= 26
         or not 0 <= z <= 6
@@ -81,7 +81,7 @@ def _read_uc1_plan(matching, stats: dict, run_id: int, *, allow_incomplete: bool
     expected_slots = 300 if profile_code == 1 else 10 + 6 * tasks_count
     expected_marker_valid = 1 if mode_code == 1 else 0
     expected_marker_offset = (400 + 8 * b) if mode_code == 1 else 0
-    expected_epoch_offset = 0 if mode_code == 3 else 300000
+    expected_epoch_offset = 0 if mode_code in (3, 4) else 300000
     if (
         int(uc1["cost_per_attempt_us"]) != expected_cost
         or int(uc1["unused_per_task_us"]) != budget_us - k * expected_cost
@@ -407,7 +407,15 @@ def summarize(plan: dict, ble: dict, zigbee: dict) -> tuple[dict, list[dict], li
         for side, event in events.items():
             if side == "ble" and event and event.get("wire_format") is not None:
                 if uc1:
-                    expected = "legacy" if uc1["mode_name"] == "LC" else "ble-only" if uc1["mode_name"] == "SC" else "joint"
+                    expected = (
+                        "legacy_diagnostic"
+                        if uc1["mode_name"] == "LC_CH3"
+                        else "legacy"
+                        if uc1["mode_name"] == "LC"
+                        else "ble-only"
+                        if uc1["mode_name"] == "SC"
+                        else "joint"
+                    )
                 else:
                     expected = "legacy" if (plan.get("compact") or {}).get("mode") == "LC" else "ble-only" if plan["stats"].get("rf_mode") == "separate_secondary_ch3" else "joint"
                 if event["wire_format"] != expected:

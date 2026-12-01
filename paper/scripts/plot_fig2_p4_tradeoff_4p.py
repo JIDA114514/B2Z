@@ -101,7 +101,7 @@ def main() -> None:
 
     x_2743 = x_groups[3] + offsets[2]
     ax1.annotate(
-        "Run 2743: 0/100 joint\n210 fragments, 0 complete",
+        "LC, block 2: 0/100 joint\n210 fragments, 0 complete",
         xy=(x_2743, 1.8), xytext=(x_2743 - 1.15, 27.5),
         ha="center", va="center", fontsize=8.0, color="#7F1D1D",
         bbox=dict(boxstyle="round,pad=0.20", fc="#FEF2F2", ec="#B91C1C", lw=0.7, alpha=0.96),
@@ -126,9 +126,9 @@ def main() -> None:
         Patch(fc=c_ble,  ec="white", label="BLE-only"),
         Patch(fc=c_ieee, ec="white", label="IEEE-only"),
         Patch(fc=c_none, ec="white", label="Neither"),
-        Line2D([0], [0], marker="o", color="none", mfc="white", mec="#111111", ms=3.8, label="B1"),
-        Line2D([0], [0], marker="s", color="none", mfc="white", mec="#111111", ms=3.6, label="B2"),
-        Line2D([0], [0], marker="^", color="none", mfc="white", mec="#111111", ms=4.0, label="B3"),
+        Line2D([0], [0], marker="o", color="none", mfc="white", mec="#111111", ms=3.8, label="Block 1"),
+        Line2D([0], [0], marker="s", color="none", mfc="white", mec="#111111", ms=3.6, label="Block 2"),
+        Line2D([0], [0], marker="^", color="none", mfc="white", mec="#111111", ms=4.0, label="Block 3"),
     ]
     ax1.legend(
         handles=leg_a, loc="upper center", bbox_to_anchor=(0.50, 1.25),
@@ -185,7 +185,7 @@ def main() -> None:
 
     ax2.text(
         2.78, 43000,
-        "Run 2743 (B2):\nN/A (0/100)",
+        "LC, block 2:\nN/A (0/100)",
         ha="center", va="center", fontsize=7.8, fontweight="bold", color="#9B2C2C", zorder=6
     )
 

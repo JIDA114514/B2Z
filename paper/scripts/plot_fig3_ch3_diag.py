@@ -96,9 +96,9 @@ def main() -> None:
     ax1.spines["right"].set_visible(False)
 
     leg_a = [
-        Line2D([0], [0], marker="o", color="none", mfc="white", mec="#111111", ms=4.0, label="B1"),
-        Line2D([0], [0], marker="s", color="none", mfc="white", mec="#111111", ms=3.8, label="B2"),
-        Line2D([0], [0], marker="^", color="none", mfc="white", mec="#111111", ms=4.2, label="B3"),
+        Line2D([0], [0], marker="o", color="none", mfc="white", mec="#111111", ms=4.0, label="Block 1"),
+        Line2D([0], [0], marker="s", color="none", mfc="white", mec="#111111", ms=3.8, label="Block 2"),
+        Line2D([0], [0], marker="^", color="none", mfc="white", mec="#111111", ms=4.2, label="Block 3"),
         Line2D([0], [0], marker="D", color="none", mfc="#111111", mec="white", ms=4.2, label="1st-att. mean"),
     ]
     ax1.legend(

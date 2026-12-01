@@ -23,3 +23,8 @@
 \input{tables/tab-budget}
 
 \emph{确定性偏移、重发语义与分片重组：}在 \modejc{} 中，每包的时隙时间戳（$\texttt{slot\_index}\times\SI{500}{ms}$）指代次信道 \ble{} 前导码的计划起始时刻。由于共有 $50{+}b$ 字节（含 \SI{7}{B} PHY/PDU 开销、\SI{17}{B} 扩展/AD 头以及 $(26{+}b)$\,B 的 \ble{} 记录）位于 BlueBee 映射区之前，\stdfour{} 起点在 \SI{1}{Mbps} 下相对前导码固定延后 $\Delta t_{\text{marker}}(b){=}400{+}8b\,\si{\micro\second}$。为避免增大 \stdfour{} 记录头，\stdfour{} 链直接从轮前共享配置读取 $b$；若配置缺失或检测到布局失配，则禁用时间补偿，但仍继续记录合法的本侧命令。在任务的 $K$ 次开环尝试中，命令净荷及绝对有效与执行时刻（$V < E$）保持不变，每次重发仅递增 \texttt{slot\_index}、按新槽位缩短相对时间偏移并刷新 CRC；一旦出现参数或目标时刻冲突，即永久取消挂起执行。等长 \texttt{0x10} 纯时间更新保持 $\Delta t_{\text{marker}}(b)$ 不变，计入提交成本但不增加计划任务数。对于启用分片的 \modelc{}（$b\ge 2$），\fragproto{} 按 $(\texttt{AdvA},\allowbreak\texttt{run\_id},\allowbreak\texttt{slot\_index},\allowbreak\texttt{command\_id})$ 索引分片并对已关闭尝试保留墓碑记录而不做淘汰，从而防止不同尝试的分片相互混拼。
+
+\emph{诊断载频与离线分片恢复。}
+传统 \texttt{ADV\_NONCONN\_IND} 使用主广播信道 37--39，\texttt{AUX\_ADV\_IND} 使用次信道 0--36~\cite{bluetooth_core51}。为匹配 \modejc{} 的次信道载频，SDR 诊断配置（\modelcd{}）在 \SI{2410}{MHz} 发送原 ch39 白化的 \fragproto{} 波形，诊断解码器显式接受次信道上的这种传统 PDU。五片与独立 \stdfour{} 突发均位于 \SI{2410}{MHz}。原 \modelc{} 在 ch39 分片与 ch12 \stdfour{} 突发之间调谐。
+
+原接收规则先校验完整记录，再进行任务匹配。以零为起始片号，在 \SI{52}{B} 记录中，重发会更新第 0 片的槽号、第 1 片的相对时间偏移和第 4 片的记录 CRC。即使集齐五种索引，直接混拼也可能组合出不兼容的字段。内容相同的第 2、3 片可原样跨尝试补齐。扩展离线恢复规则（后缀 \texttt{-X}）按发送方和任务归集计划时隙内通过 BLE CRC 的分片，核验重复片与跨槽内容的一致性，并将槽号和相对偏移转换至实收末片所在时隙，保持绝对 $V$、$E$。重组记录使用实收末片携带的 CRC 校验，再核对任务计划。应用字节来自 BLE 实采，校验通过的 BLE 记录按原规则与独立解码的 \stdfour{} 结果匹配。

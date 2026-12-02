@@ -5,10 +5,10 @@
 
 \section{原型和无线对照的归档}
 
-原型初验对应 Run 2701--2718。其中 Run 2704、2707、2718 用于同 IQ 位置核验，Run 2714 用于 C3 离线故障注入回放，Run 2715--2717 用于本地参考分析。无线条件先导为 Run 2719--2730，三个确认性区组为 Run 2731--2766。
+原型初验对应 Run 2701--2718。其中 Run 2704、2707、2718 用于同 IQ 位置核验，Run 2714 与 Run 2715 用于 C3 及时间状态机离线故障注入回放，Run 2715--2717 用于本地参考分析。无线条件先导为 Run 2719--2730，主确认性实验的三个区组为 Run 2731--2766。B 点 6000 微秒上限下的 2410~MHz 同载频诊断批次对应 Run 2801--2809（Run 2800 与 Run 2810 为正式采集前后的 10 任务连通性检查，不计入 900 项计划任务分母）。
 
-逐轮配置、两侧解析与板端统计保存在仓库的 \path{python/experiments/}。确认性实验的归档提交为 \texttt{82d56a5}。表~\ref{tab:p4-main} 的条件合并与逐轮明细来自 \path{python/experiments/p5_freeze_20261124/} 下的 \path{p5_p4_cells.csv} 和 \path{p5_p4_runs.csv}。配对区组差和置信区间见同目录的 \path{p5_p4_paired_blocks.csv}。
+逐轮配置、两侧解析与板端统计保存在仓库的 \path{python/experiments/}。主确认性实验的原始归档提交为 \texttt{82d56a5}，表~\ref{tab:p4-main} 的条件合并与逐轮明细来自 \path{python/experiments/p5_freeze_20261124/} 下的 \path{p5_p4_cells.csv}、\path{p5_p4_runs.csv} 和 \path{p5_p4_paired_blocks.csv}，跨尝试离线恢复（LC-X）核验结果保存在 \path{python/experiments/itca_revision_20261201_lcx/}。表~\ref{tab:ch3-diag} 的九轮同载频诊断与五模式分解结果保存在 \path{python/experiments/itca_revision_20261201_ch3_diag/}。
 
 \section{复用约定}
 
-学位论文的新采集从 Run 3001 起，以逐轮配置区分负载、调度和接收条件。复核冻结结果时单独保存本次输出。会议稿、协议和实验基线由 Git 标签 \path{conf-itca-202611} 标记。
+学位论文的新采集从 Run 3001 起，以逐轮配置区分负载、调度和接收条件。复核已归档结果时单独保存本次输出，不覆盖既有冻结目录。会议初稿基线由 Git 标签 \path{conf-itca-202611} 标记，返修补充实验使用 2800--2999 号段。

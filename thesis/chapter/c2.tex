@@ -3,9 +3,9 @@
 
 \section{BLE 广播与主次信道结构}
 
-传统 BLE 广播可在主广播信道 37、38 和 39 发送。本文的传统广播对照使用单个 Manufacturer AD 结构，其长度、类型和 Company ID 占 4 字节。按传统广播 31 字节的广告数据上限，完整记录可直接占用的空间为 27 字节。
+按 BLE~5.1 规范，传统广播帧（如 \texttt{ADV\_NONCONN\_IND}）仅在主广播信道 37、38 和 39 发送，而扩展广播次信道帧 \texttt{AUX\_ADV\_IND} 使用次信道 0--36，两类合规广播的信道集合互不交集\citing{bluetooth_core51}。本文的标准传统广播对照在主广播信道 39（2480~MHz）上使用单个 Manufacturer AD 结构，其长度、类型和 Company ID 占 4 字节。按传统广播 31 字节的广告数据上限，完整记录可直接占用的空间为 27 字节。
 
-扩展广播允许主信道上的 \texttt{ADV\_EXT\_IND} 通过 \texttt{AuxPtr} 指向后续的次信道 PDU\citing{bluetooth_core51}。本文将双侧记录放入一个 \texttt{AUX\_ADV\_IND}，在构造字节预算时将次信道 PDU 载荷上限取为 255 字节。主信道提示和重发波形另作计数。现有无线主结果采用固定次信道接收。
+扩展广播允许主信道上的 \texttt{ADV\_EXT\_IND} 通过 \texttt{AuxPtr} 指向后续的次信道 PDU\citing{bluetooth_core51}。本文将双侧记录放入次信道 3（2410~MHz）上的一个 \texttt{AUX\_ADV\_IND}，在构造字节预算时将次信道 PDU 载荷上限取为 255 字节。主信道提示和重发波形另作计数。现有无线主结果采用固定次信道接收；为剥离主广播信道 39 与次信道 3 的载频差异，本文还利用 SDR 可编程能力构造了在 2410~MHz 发射传统分片波形的非标准同载频诊断配置。
 
 \section{IEEE 802.15.4 接收与 BlueBee 映射}
 

@@ -3,7 +3,7 @@
 英文投稿主稿见 [main.tex](main.tex)，中文伴生稿见 [main_zh.tex](zh/main_zh.tex)。返修增加了图 3 及配套方法、结果与讨论，按原规则与跨尝试离线恢复分别报告 2410 MHz 诊断结果。提交前的四页版本可从归档源码包回查。当前稿按审稿意见组织，篇幅以实际编译产物为准。
 
 - [英文返修 PDF](build/main.pdf) · [中文审阅 PDF](build/zh/main_zh.pdf)
-- [英文返修 LaTeX 源码包](build/ITCA-LaTeX-revision.zip)
+- [英文返修 LaTeX 源码包](ITCA-LaTeX-source.zip)
 - [返修方案](../doc/paper/itca_revision_plan_20261201.md) · [P5 冻结结果](../doc/results/uc1_p5_frozen_results_20261124.md) · [原批次分片回放](../python/experiments/itca_revision_20261201_lcx/lcx_report.md) · [补充诊断批次](../python/experiments/itca_revision_20261201_ch3_diag/ch3_diag_report.md)
 
 ## 双语项目组织原则（单点维护、互不污染）

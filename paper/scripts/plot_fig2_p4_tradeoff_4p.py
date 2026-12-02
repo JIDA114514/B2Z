@@ -176,21 +176,23 @@ def main() -> None:
     ax2.annotate(
         "Point A, Q=6 ms:\nJC costs 14.8% less than LC",
         xy=(x_groups[1] + offsets[0], 5450),
-        xytext=(0.58, 30000),
-        ha="center", va="center", fontsize=8.0, color="#1E3A5F",
+        xytext=(0.56, 36000),
+        ha="center", va="center", fontsize=7.8, color="#1E3A5F",
         bbox=dict(boxstyle="round,pad=0.20", fc="#EFF6FF", ec="#2563EB", lw=0.65),
         arrowprops=dict(arrowstyle="->", color="#2563EB", lw=0.8, connectionstyle="arc3,rad=-0.12"),
         zorder=6
     )
 
     ax2.text(
-        2.78, 43000,
+        2.62, 79000,
         "LC, block 2:\nN/A (0/100)",
-        ha="center", va="center", fontsize=7.8, fontweight="bold", color="#9B2C2C", zorder=6
+        ha="center", va="center", fontsize=7.6, fontweight="bold", color="#9B2C2C",
+        bbox=dict(boxstyle="round,pad=0.18", fc="#FEF2F2", ec="#B91C1C", lw=0.65, alpha=0.95),
+        zorder=7
     )
 
     ax2.set_yscale("log")
-    ax2.set_ylim(1200, 82000)
+    ax2.set_ylim(1200, 135000)
     ax2.set_xlim(-0.52, 3.55)
     ax2.set_xticks(x_groups)
     ax2.set_xticklabels([c[2] for c in CONDS], fontsize=8.0)

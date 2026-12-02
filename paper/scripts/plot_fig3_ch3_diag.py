@@ -50,9 +50,9 @@ def main() -> None:
     )
 
     x = np.arange(len(order))
-    bar_w = 0.54
+    bar_w = 0.56
     block_markers = {0: "o", 1: "s", 2: "^"}
-    block_jitters = {0: -0.13, 1: 0.0, 2: 0.13}
+    block_jitters = {0: -0.17, 1: 0.0, 2: 0.17}
 
     # --- Panel (a): Joint resolution within Q=6 ms (bars + per-block markers) & K=1 slice (diamonds) ---
     for i, (key, _lbl, color, hatch) in enumerate(order):

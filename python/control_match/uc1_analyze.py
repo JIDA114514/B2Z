@@ -578,7 +578,9 @@ def run_analysis(
         "analysis_sources": {p.name: sha256(p) for p in sorted(Path(__file__).parent.glob("*.py"))},
         "limitations": ([
             "Board budget reconstructed from serial log; capture manifest remains explicit-K and the original policy command is unproven. Do not treat this as a strictly matched confirmatory budget run."
-        ] if reconciliation else []) + [
+        ] if reconciliation else []) + ([
+            "LC_CH3 is a non-standard SDR diagnostic RF configuration (legacy ADV_NONCONN_IND whitened for ch39 transmitted on BLE ch3 = 2410 MHz); do not claim Bluetooth standard compliance."
+        ] if layout.get("diagnostic_nonstandard_rf") else []) + [
             "Waveform budgets and DMA completions are transmit proxies, not measured RF airtime or energy.",
             "Independent BLE/IEEE HackRF IQ origins are uncalibrated; decoded tasks without a calibrated reference bound are marked deadline=unknown.",
             "Software processing events are not physical actuator execution.",
@@ -690,7 +692,7 @@ def compare_uc1(summaries: dict[str, dict], conditions: dict | None = None) -> d
             a = (jc.get("receiver_configs") or {}).get(side) or {}
             b = (other.get("receiver_configs") or {}).get(side) or {}
             keys = ["sample_rate", "lna", "vga", "amp", "duration"]
-            if side == "zigbee" or other_mode == "SC":
+            if side == "zigbee" or other_mode in ("SC", "LC_CH3"):
                 keys += ["center_hz"]
             for k_name in keys:
                 if a.get(k_name) is None or b.get(k_name) is None:
@@ -720,6 +722,7 @@ def compare_uc1(summaries: dict[str, dict], conditions: dict | None = None) -> d
             "missing_evidence": missing,
             "differences": diffs,
             "channel_confound": other_mode == "LC",
+            "nonstandard_diagnostic_rf": other_mode == "LC_CH3",
             "reliability_protocol_effect_identifiable": other_mode == "SC" and not diffs and not missing,
             "jc_minus_other_within_planned_rate": (r_jc - r_ot) if (r_jc is not None and r_ot is not None) else None,
             "jc_minus_other_first_attempt_rate": (f_jc - f_ot) if (f_jc is not None and f_ot is not None) else None,
@@ -773,6 +776,7 @@ def main(argv=None) -> int:
     p.add_argument("--compare-jc", type=Path, help="uc1.summary.json for JC")
     p.add_argument("--compare-sc", type=Path, help="uc1.summary.json for SC")
     p.add_argument("--compare-lc", type=Path, help="uc1.summary.json for LC")
+    p.add_argument("--compare-lc-ch3", type=Path, help="uc1.summary.json for diagnostic LC_CH3")
     p.add_argument("--conditions", type=Path, help="Physical conditions JSON; omitted evidence leaves comparison fairness unknown")
     p.add_argument("--output-dir", type=Path, help="Output directory for --compare-* mode")
     a = p.parse_args(argv)
@@ -787,6 +791,8 @@ def main(argv=None) -> int:
             summaries["SC"] = json.loads(a.compare_sc.read_text(encoding="utf-8"))
         if a.compare_lc:
             summaries["LC"] = json.loads(a.compare_lc.read_text(encoding="utf-8"))
+        if a.compare_lc_ch3:
+            summaries["LC_CH3"] = json.loads(a.compare_lc_ch3.read_text(encoding="utf-8"))
         conds = json.loads(a.conditions.read_text(encoding="utf-8")) if a.conditions else None
         comp = compare_uc1(summaries, conds)
         a.output_dir.mkdir(parents=True)

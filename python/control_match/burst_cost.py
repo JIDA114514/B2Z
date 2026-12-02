@@ -18,7 +18,7 @@ def read_bursts(
         totals = matching("COMPACT_COST_STATS" if compact else "CONTROL_COST_STATS")
     uc1_mode = int(uc1["mode"]) if uc1 is not None else None
     separate = (uc1_mode == 2) if uc1 is not None else (stats.get("rf_mode") == "separate_secondary_ch3")
-    legacy = (uc1_mode == 3) if uc1 is not None else (compact is not None and compact["mode"] == "LC")
+    legacy = (uc1_mode in (3, 4)) if uc1 is not None else (compact is not None and compact["mode"] == "LC")
     if not rows and not totals and not separate and compact is None and uc1 is None:
         return None  # Historical logs cannot support measured submission costs.
     if len(totals) != 1:

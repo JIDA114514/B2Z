@@ -228,6 +228,7 @@ class BLEControlExtractor:
         allowed_run_id: int | None = None,
         allowed_senders: set[str] | frozenset[str] | None = None,
         layout: dict | None = None,
+        allow_diagnostic_legacy: bool = False,
     ):
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("fragment timeout must be finite and positive")
@@ -248,6 +249,9 @@ class BLEControlExtractor:
         self.allowed_run_id = allowed_run_id
         self.allowed_senders = frozenset(allowed_senders) if allowed_senders is not None else None
         self.layout = layout
+        self.allow_diagnostic_legacy = bool(
+            allow_diagnostic_legacy or (layout and layout.get("diagnostic_nonstandard_rf"))
+        )
         self.pending: OrderedDict = OrderedDict()
         self.closed: OrderedDict = OrderedDict()
         self.counts: Counter = Counter()
@@ -260,6 +264,7 @@ class BLEControlExtractor:
         allowed_run_id: int | None = None,
         allowed_senders: set[str] | frozenset[str] | None = None,
         layout: dict | None = None,
+        allow_diagnostic_legacy: bool = False,
     ) -> None:
         """Controlled run switch: explicitly clear queues and update allowed scope."""
         if allowed_run_id is not None and (type(allowed_run_id) is not int or not 1 <= allowed_run_id <= 65535):
@@ -267,6 +272,9 @@ class BLEControlExtractor:
         self.allowed_run_id = allowed_run_id
         self.allowed_senders = frozenset(allowed_senders) if allowed_senders is not None else None
         self.layout = layout
+        self.allow_diagnostic_legacy = bool(
+            allow_diagnostic_legacy or (layout and layout.get("diagnostic_nonstandard_rf"))
+        )
         self.pending.clear()
         self.closed.clear()
         self.counts.clear()
@@ -492,7 +500,19 @@ class BLEControlExtractor:
             from .analyze import extract_ble
         except ImportError:
             from analyze import extract_ble
-        if packet.get("kind") != "legacy":
+        kind = packet.get("kind")
+        if kind == "secondary_channel_legacy_diagnostic":
+            if not self.allow_diagnostic_legacy:
+                raise ValueError("unexpected_diagnostic_legacy_packet")
+            if self.layout is not None:
+                exp_ch = self.layout.get("ble_channel")
+                exp_white = self.layout.get("ble_whitening_channel")
+                if exp_ch is not None and packet.get("channel") != exp_ch:
+                    raise ValueError("diagnostic_legacy_channel_mismatch")
+                if exp_white is not None and packet.get("whitening_channel") != exp_white:
+                    raise ValueError("diagnostic_legacy_whitening_mismatch")
+            self.counts["diagnostic_legacy_packets"] += 1
+        elif kind != "legacy":
             return extract_ble(packet)
         if not packet.get("crc_ok"):
             return None

@@ -21,8 +21,9 @@ except ImportError:
     from control_match.compact import MAX_PENDING_LIMIT, MAX_CLOSED_LIMIT
 
 SCHEMA = "b2z_uc1_config_v1"
-MODE_TO_CODE = {"JC": 1, "SC": 2, "LC": 3}
-CODE_TO_MODE = {1: "JC", 2: "SC", 3: "LC"}
+MODE_TO_CODE = {"JC": 1, "SC": 2, "LC": 3, "LC_CH3": 4}
+CODE_TO_MODE = {1: "JC", 2: "SC", 3: "LC", 4: "LC_CH3"}
+LEGACY_MODES = ("LC", "LC_CH3")
 POLICY_TO_CODE = {"k": 0, "budget": 1}
 CODE_TO_POLICY = {0: "k", 1: "budget"}
 PROFILE_TO_CODE = {"core": 0, "time": 1}
@@ -33,6 +34,7 @@ RF_MODE_NAMES = {
     "JC": "standard_secondary_ch3",
     "SC": "separate_secondary_ch3",
     "LC": "legacy_separate_ch39",
+    "LC_CH3": "diagnostic_legacy_ch3_w39",
 }
 
 
@@ -253,7 +255,8 @@ def generate(
     capture_duration_s = board_duration_s + (30 if prof == "time" else 25)
     marker_valid = m == "JC"
     marker_offset_us = 400 + 8 * ble_extra if marker_valid else None
-    ble_fragments = 1 if (m != "LC" or ble_extra <= 1) else (26 + ble_extra + 11) // 12
+    is_legacy = m in LEGACY_MODES
+    ble_fragments = 1 if (not is_legacy or ble_extra <= 1) else (26 + ble_extra + 11) // 12
 
     layout = dict(
         wire_format="UC1",
@@ -274,16 +277,19 @@ def generate(
             if m == "SC"
             else 0
         ),
-        ble_fragments_per_attempt=ble_fragments if m == "LC" else 1,
+        ble_fragments_per_attempt=ble_fragments if is_legacy else 1,
         ble_channel=39 if m == "LC" else 3,
         ieee_channel=12,
         phy="LE_1M",
-        reference_point="planned_legacy_slot_start" if m == "LC" else "planned_secondary_start",
-        reference_epoch_offset_us=0 if m == "LC" else 300000,
+        reference_point="planned_legacy_slot_start" if is_legacy else "planned_secondary_start",
+        reference_epoch_offset_us=0 if is_legacy else 300000,
         marker_offset_us=marker_offset_us,
         marker_offset_valid=marker_valid,
         fill="lcg_uc1_command_seed",
     )
+    if m == "LC_CH3":
+        layout["ble_whitening_channel"] = 39
+        layout["diagnostic_nonstandard_rf"] = True
 
     cfg = dict(
         schema=SCHEMA,
@@ -506,11 +512,16 @@ def export_commands(
     control_ble = " --control-target-id 1" if cfg["profile"] == "time" else ""
     control_zig = " --control-target-id 2" if cfg["profile"] == "time" else ""
     ble_layout = "joint" if cfg["mode"] == "JC" else "separate"
+    diag_ble_flags = (
+        f" --whitening-channels {layout['ble_whitening_channel']} --diagnostic-legacy-on-secondary"
+        if layout.get("diagnostic_nonstandard_rf")
+        else ""
+    )
 
     ble_cmd = (
         f"python3 python/exadv_rx/receive.py --run-id {run_id}"
         f" --uc1-config {cfg_str}"
-        f" --channels {layout['ble_channel']} --control-layout {ble_layout}"
+        f" --channels {layout['ble_channel']}{diag_ble_flags} --control-layout {ble_layout}"
         f" --sample-rate {dev['sample_rate']} --lna {dev['lna']} --vga {dev['vga']}{amp_flag}"
         f" --duration {dur} {iq_flag}{control_ble}{exp_arg}"
     )
@@ -583,7 +594,7 @@ def main(argv=None) -> int:
     p.add_argument("--dry-run-table", action="store_true", help="print UC1 A/B1/B/C cost table and exit")
     p.add_argument("--budget-preview-us", type=int, default=6000)
     p.add_argument("--run-id", type=int)
-    p.add_argument("--mode", choices=("JC", "SC", "LC"), default="JC")
+    p.add_argument("--mode", choices=("JC", "SC", "LC", "LC_CH3"), default="JC")
     p.add_argument("--profile", choices=("core", "time"), default="core")
     p.add_argument("--ble-extra", type=int, default=0)
     p.add_argument("--ieee-extra", type=int, default=0)

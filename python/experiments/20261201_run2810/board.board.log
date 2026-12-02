@@ -1,0 +1,587 @@
+CONTROL_PLAN_START state=armed run_id=2810 period_ms=500 tasks=10 slots=70 duration_s=35 rf_mode=diagnostic_legacy_ch3_w39 aux_channel=3 aux_offset_us=0 primary_mhz=2410 secondary_mhz=2410
+UC1_CONFIG run_id=2810 version=1 mode=4 profile=0 tasks=10 slots=70 k=2 budget_us=6000 cost_per_attempt_us=2904 unused_per_task_us=192 ble_extra=26 ieee_extra=0 period_ms=500 marker_offset_us=0 marker_offset_valid=0 reference_epoch_offset_us=0 fill=lcg_uc1_command_seed reference=planned_not_rf
+CONTROL_PLAN_ENTRY run_id=2810 entry=0 command_id=1 first_slot=10 repeats=2 execute_at_ms=8000 valid_until_ms=7500 ble_target=1 ble_opcode=1 ble_arg=1 zigbee_target=2 zigbee_opcode=1 zigbee_arg=2
+CONTROL_PLAN_ENTRY run_id=2810 entry=1 command_id=2 first_slot=16 repeats=2 execute_at_ms=11000 valid_until_ms=10500 ble_target=1 ble_opcode=1 ble_arg=2 zigbee_target=2 zigbee_opcode=1 zigbee_arg=3
+CONTROL_PLAN_ENTRY run_id=2810 entry=2 command_id=3 first_slot=22 repeats=2 execute_at_ms=14000 valid_until_ms=13500 ble_target=1 ble_opcode=1 ble_arg=3 zigbee_target=2 zigbee_opcode=1 zigbee_arg=4
+CONTROL_PLAN_ENTRY run_id=2810 entry=3 command_id=4 first_slot=28 repeats=2 execute_at_ms=17000 valid_until_ms=16500 ble_target=1 ble_opcode=1 ble_arg=4 zigbee_target=2 zigbee_opcode=1 zigbee_arg=5
+CONTROL_PLAN_ENTRY run_id=2810 entry=4 command_id=5 first_slot=34 repeats=2 execute_at_ms=20000 valid_until_ms=19500 ble_target=1 ble_opcode=1 ble_arg=5 zigbee_target=2 zigbee_opcode=1 zigbee_arg=6
+CONTROL_PLAN_ENTRY run_id=2810 entry=5 command_id=6 first_slot=40 repeats=2 execute_at_ms=23000 valid_until_ms=22500 ble_target=1 ble_opcode=1 ble_arg=6 zigbee_target=2 zigbee_opcode=1 zigbee_arg=7
+CONTROL_PLAN_ENTRY run_id=2810 entry=6 command_id=7 first_slot=46 repeats=2 execute_at_ms=26000 valid_until_ms=25500 ble_target=1 ble_opcode=1 ble_arg=7 zigbee_target=2 zigbee_opcode=1 zigbee_arg=8
+CONTROL_PLAN_ENTRY run_id=2810 entry=7 command_id=8 first_slot=52 repeats=2 execute_at_ms=29000 valid_until_ms=28500 ble_target=1 ble_opcode=1 ble_arg=8 zigbee_target=2 zigbee_opcode=1 zigbee_arg=9
+CONTROL_PLAN_ENTRY run_id=2810 entry=8 command_id=9 first_slot=58 repeats=2 execute_at_ms=32000 valid_until_ms=31500 ble_target=1 ble_opcode=1 ble_arg=9 zigbee_target=2 zigbee_opcode=1 zigbee_arg=10
+CONTROL_PLAN_ENTRY run_id=2810 entry=9 command_id=10 first_slot=64 repeats=2 execute_at_ms=35000 valid_until_ms=34500 ble_target=1 ble_opcode=1 ble_arg=10 zigbee_target=2 zigbee_opcode=1 zigbee_arg=11
+CONTROL_PLAN_STATS final=1 state=complete run_id=2810 period_ms=500 tasks=10 planned_slots=70 reached_slots=70 elapsed_us=35000005 generated=20 primary_started=0 primary_completed=0 tx_started=20 tx_completed=20 deadline_miss=0 dma_timeout=0 secondary_dma_late_samples=0 secondary_dma_late_max_us=0 secondary_dma_late_avg_us=0 time_reference=planned_legacy_slot_start rf_mode=diagnostic_legacy_ch3_w39 aux_channel=3 aux_offset_us=0 auxptr_dma_window_miss=0 auxptr_dma_delta_samples=0 auxptr_dma_delta_min_us=0 auxptr_dma_delta_max_us=0 auxptr_dma_delta_avg_us=0 retune_failure=0 retune_secondary_max_us=0
+UC1_CONFIG run_id=2810 version=1 mode=4 profile=0 tasks=10 slots=70 k=2 budget_us=6000 cost_per_attempt_us=2904 unused_per_task_us=192 ble_extra=26 ieee_extra=0 period_ms=500 marker_offset_us=0 marker_offset_valid=0 reference_epoch_offset_us=0 fill=lcg_uc1_command_seed reference=planned_not_rf
+UC1_STATS final=1 run_id=2810 planned_attempts=20 processed_attempts=20 completed_attempts=20 failed_attempts=0 planned_silent_slots=50 planned_air_us=58080 completion=dma_all_bursts_and_restore
+CONTROL_PLAN_TASK run_id=2810 entry=0 command_id=1 first_slot=10 repeats=2 reached=2 generated=2 execute_at_ms=8000 valid_until_ms=7500 ble_target=1 ble_opcode=1 ble_arg=1 zigbee_target=2 zigbee_opcode=1 zigbee_arg=2 primary_started=0 primary_completed=0 tx_started=2 tx_completed=2 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=2810 entry=1 command_id=2 first_slot=16 repeats=2 reached=2 generated=2 execute_at_ms=11000 valid_until_ms=10500 ble_target=1 ble_opcode=1 ble_arg=2 zigbee_target=2 zigbee_opcode=1 zigbee_arg=3 primary_started=0 primary_completed=0 tx_started=2 tx_completed=2 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=2810 entry=2 command_id=3 first_slot=22 repeats=2 reached=2 generated=2 execute_at_ms=14000 valid_until_ms=13500 ble_target=1 ble_opcode=1 ble_arg=3 zigbee_target=2 zigbee_opcode=1 zigbee_arg=4 primary_started=0 primary_completed=0 tx_started=2 tx_completed=2 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=2810 entry=3 command_id=4 first_slot=28 repeats=2 reached=2 generated=2 execute_at_ms=17000 valid_until_ms=16500 ble_target=1 ble_opcode=1 ble_arg=4 zigbee_target=2 zigbee_opcode=1 zigbee_arg=5 primary_started=0 primary_completed=0 tx_started=2 tx_completed=2 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=2810 entry=4 command_id=5 first_slot=34 repeats=2 reached=2 generated=2 execute_at_ms=20000 valid_until_ms=19500 ble_target=1 ble_opcode=1 ble_arg=5 zigbee_target=2 zigbee_opcode=1 zigbee_arg=6 primary_started=0 primary_completed=0 tx_started=2 tx_completed=2 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=2810 entry=5 command_id=6 first_slot=40 repeats=2 reached=2 generated=2 execute_at_ms=23000 valid_until_ms=22500 ble_target=1 ble_opcode=1 ble_arg=6 zigbee_target=2 zigbee_opcode=1 zigbee_arg=7 primary_started=0 primary_completed=0 tx_started=2 tx_completed=2 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=2810 entry=6 command_id=7 first_slot=46 repeats=2 reached=2 generated=2 execute_at_ms=26000 valid_until_ms=25500 ble_target=1 ble_opcode=1 ble_arg=7 zigbee_target=2 zigbee_opcode=1 zigbee_arg=8 primary_started=0 primary_completed=0 tx_started=2 tx_completed=2 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=2810 entry=7 command_id=8 first_slot=52 repeats=2 reached=2 generated=2 execute_at_ms=29000 valid_until_ms=28500 ble_target=1 ble_opcode=1 ble_arg=8 zigbee_target=2 zigbee_opcode=1 zigbee_arg=9 primary_started=0 primary_completed=0 tx_started=2 tx_completed=2 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=2810 entry=8 command_id=9 first_slot=58 repeats=2 reached=2 generated=2 execute_at_ms=32000 valid_until_ms=31500 ble_target=1 ble_opcode=1 ble_arg=9 zigbee_target=2 zigbee_opcode=1 zigbee_arg=10 primary_started=0 primary_completed=0 tx_started=2 tx_completed=2 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=2810 entry=9 command_id=10 first_slot=64 repeats=2 reached=2 generated=2 execute_at_ms=35000 valid_until_ms=34500 ble_target=1 ble_opcode=1 ble_arg=10 zigbee_target=2 zigbee_opcode=1 zigbee_arg=11 primary_started=0 primary_completed=0 tx_started=2 tx_completed=2 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+COMPACT_SLOT run_id=2810 slot=0 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=1 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=2 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=3 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=4 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=5 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=6 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=7 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=8 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=9 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=10 command_id=1 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=11 command_id=1 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=12 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=13 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=14 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=15 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=16 command_id=2 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=17 command_id=2 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=18 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=19 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=20 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=21 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=22 command_id=3 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=23 command_id=3 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=24 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=25 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=26 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=27 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=28 command_id=4 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=29 command_id=4 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=30 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=31 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=32 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=33 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=34 command_id=5 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=35 command_id=5 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=36 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=37 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=38 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=39 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=40 command_id=6 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=41 command_id=6 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=42 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=43 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=44 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=45 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=46 command_id=7 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=47 command_id=7 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=48 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=49 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=50 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=51 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=52 command_id=8 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=53 command_id=8 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=54 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=55 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=56 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=57 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=58 command_id=9 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=59 command_id=9 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=60 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=61 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=62 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=63 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=64 command_id=10 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=65 command_id=10 built=1 ble_record_bytes=52 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=66 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=67 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=68 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=2810 slot=69 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+CONTROL_PLAN_SLOT run_id=2810 slot=0 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=1 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=2 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=3 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=4 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=5 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=6 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=7 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=8 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=9 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=10 entry=10 command_id=1 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=11 entry=11 command_id=1 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=12 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=13 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=14 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=15 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=16 entry=16 command_id=2 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=17 entry=17 command_id=2 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=18 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=19 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=20 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=21 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=22 entry=22 command_id=3 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=23 entry=23 command_id=3 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=24 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=25 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=26 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=27 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=28 entry=28 command_id=4 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=29 entry=29 command_id=4 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=30 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=31 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=32 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=33 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=34 entry=34 command_id=5 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=35 entry=35 command_id=5 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=36 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=37 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=38 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=39 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=40 entry=40 command_id=6 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=41 entry=41 command_id=6 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=42 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=43 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=44 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=45 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=46 entry=46 command_id=7 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=47 entry=47 command_id=7 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=48 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=49 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=50 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=51 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=52 entry=52 command_id=8 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=53 entry=53 command_id=8 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=54 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=55 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=56 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=57 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=58 entry=58 command_id=9 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=59 entry=59 command_id=9 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=60 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=61 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=62 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=63 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=64 entry=64 command_id=10 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=65 entry=65 command_id=10 flags=25 generated=1 primary_started=0 primary_completed=0 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=0 auxptr_dma_delta_us=0 retune_secondary_us=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_SLOT run_id=2810 slot=66 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=67 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=68 silent=1 invalid_plan=0
+CONTROL_PLAN_SLOT run_id=2810 slot=69 silent=1 invalid_plan=0
+UC1_BURST run_id=2810 slot=0 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=0 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=0 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=0 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=0 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=0 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=1 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=1 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=1 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=1 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=1 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=1 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=2 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=2 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=2 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=2 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=2 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=2 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=3 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=3 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=3 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=3 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=3 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=3 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=4 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=4 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=4 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=4 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=4 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=4 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=5 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=5 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=5 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=5 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=5 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=5 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=6 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=6 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=6 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=6 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=6 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=6 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=7 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=7 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=7 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=7 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=7 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=7 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=8 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=8 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=8 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=8 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=8 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=8 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=9 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=9 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=9 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=9 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=9 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=9 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=10 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=5114266 submit_before_us=5115118 submit_after_us=5115263 finish_us=5115895
+UC1_BURST run_id=2810 slot=10 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=5114267 submit_before_us=5116898 submit_after_us=5117052 finish_us=5117894
+UC1_BURST run_id=2810 slot=10 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=5114268 submit_before_us=5118897 submit_after_us=5119080 finish_us=5119894
+UC1_BURST run_id=2810 slot=10 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=5114269 submit_before_us=5120897 submit_after_us=5121107 finish_us=5121900
+UC1_BURST run_id=2810 slot=10 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=5114270 submit_before_us=5122903 submit_after_us=5123091 finish_us=5123894
+UC1_BURST run_id=2810 slot=10 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=5114270 submit_before_us=5124898 submit_after_us=5125238 finish_us=5126894
+UC1_BURST run_id=2810 slot=11 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=5614199 submit_before_us=5615048 submit_after_us=5615199 finish_us=5615896
+UC1_BURST run_id=2810 slot=11 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=5614201 submit_before_us=5616899 submit_after_us=5617065 finish_us=5617895
+UC1_BURST run_id=2810 slot=11 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=5614202 submit_before_us=5618897 submit_after_us=5619077 finish_us=5619895
+UC1_BURST run_id=2810 slot=11 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=5614203 submit_before_us=5620898 submit_after_us=5621096 finish_us=5621895
+UC1_BURST run_id=2810 slot=11 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=5614203 submit_before_us=5622898 submit_after_us=5623089 finish_us=5623899
+UC1_BURST run_id=2810 slot=11 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=5614204 submit_before_us=5624903 submit_after_us=5625310 finish_us=5626895
+UC1_BURST run_id=2810 slot=12 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=12 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=12 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=12 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=12 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=12 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=13 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=13 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=13 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=13 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=13 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=13 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=14 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=14 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=14 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=14 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=14 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=14 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=15 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=15 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=15 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=15 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=15 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=15 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=16 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=8114309 submit_before_us=8115150 submit_after_us=8115310 finish_us=8115906
+UC1_BURST run_id=2810 slot=16 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=8114311 submit_before_us=8116909 submit_after_us=8117067 finish_us=8117900
+UC1_BURST run_id=2810 slot=16 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=8114312 submit_before_us=8118902 submit_after_us=8119083 finish_us=8119900
+UC1_BURST run_id=2810 slot=16 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=8114312 submit_before_us=8120902 submit_after_us=8121097 finish_us=8121900
+UC1_BURST run_id=2810 slot=16 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=8114313 submit_before_us=8122902 submit_after_us=8123092 finish_us=8123900
+UC1_BURST run_id=2810 slot=16 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=8114314 submit_before_us=8124904 submit_after_us=8125337 finish_us=8126900
+UC1_BURST run_id=2810 slot=17 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=8614426 submit_before_us=8615270 submit_after_us=8615428 finish_us=8615902
+UC1_BURST run_id=2810 slot=17 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=8614427 submit_before_us=8616905 submit_after_us=8617059 finish_us=8617906
+UC1_BURST run_id=2810 slot=17 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=8614428 submit_before_us=8618909 submit_after_us=8619093 finish_us=8619901
+UC1_BURST run_id=2810 slot=17 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=8614429 submit_before_us=8620904 submit_after_us=8621109 finish_us=8621901
+UC1_BURST run_id=2810 slot=17 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=8614429 submit_before_us=8622904 submit_after_us=8623096 finish_us=8623901
+UC1_BURST run_id=2810 slot=17 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=8614430 submit_before_us=8624905 submit_after_us=8625337 finish_us=8626901
+UC1_BURST run_id=2810 slot=18 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=18 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=18 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=18 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=18 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=18 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=19 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=19 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=19 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=19 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=19 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=19 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=20 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=20 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=20 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=20 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=20 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=20 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=21 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=21 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=21 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=21 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=21 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=21 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=22 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=11114204 submit_before_us=11115046 submit_after_us=11115206 finish_us=11115907
+UC1_BURST run_id=2810 slot=22 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=11114205 submit_before_us=11116910 submit_after_us=11117071 finish_us=11117906
+UC1_BURST run_id=2810 slot=22 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=11114206 submit_before_us=11118908 submit_after_us=11119095 finish_us=11119911
+UC1_BURST run_id=2810 slot=22 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=11114207 submit_before_us=11120913 submit_after_us=11121115 finish_us=11121906
+UC1_BURST run_id=2810 slot=22 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=11114208 submit_before_us=11122908 submit_after_us=11123098 finish_us=11123905
+UC1_BURST run_id=2810 slot=22 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=11114209 submit_before_us=11124909 submit_after_us=11125344 finish_us=11126905
+UC1_BURST run_id=2810 slot=23 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=11614355 submit_before_us=11615197 submit_after_us=11615368 finish_us=11615908
+UC1_BURST run_id=2810 slot=23 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=11614357 submit_before_us=11616911 submit_after_us=11617069 finish_us=11617907
+UC1_BURST run_id=2810 slot=23 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=11614358 submit_before_us=11618909 submit_after_us=11619089 finish_us=11619906
+UC1_BURST run_id=2810 slot=23 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=11614359 submit_before_us=11620909 submit_after_us=11621118 finish_us=11621912
+UC1_BURST run_id=2810 slot=23 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=11614359 submit_before_us=11622914 submit_after_us=11623106 finish_us=11623906
+UC1_BURST run_id=2810 slot=23 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=11614360 submit_before_us=11624911 submit_after_us=11625337 finish_us=11626906
+UC1_BURST run_id=2810 slot=24 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=24 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=24 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=24 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=24 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=24 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=25 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=25 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=25 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=25 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=25 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=25 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=26 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=26 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=26 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=26 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=26 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=26 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=27 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=27 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=27 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=27 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=27 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=27 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=28 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=14114262 submit_before_us=14115108 submit_after_us=14115273 finish_us=14115912
+UC1_BURST run_id=2810 slot=28 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=14114263 submit_before_us=14116915 submit_after_us=14117070 finish_us=14117912
+UC1_BURST run_id=2810 slot=28 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=14114264 submit_before_us=14118914 submit_after_us=14119097 finish_us=14119912
+UC1_BURST run_id=2810 slot=28 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=14114265 submit_before_us=14120914 submit_after_us=14121106 finish_us=14121911
+UC1_BURST run_id=2810 slot=28 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=14114266 submit_before_us=14122914 submit_after_us=14123103 finish_us=14123916
+UC1_BURST run_id=2810 slot=28 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=14114267 submit_before_us=14124919 submit_after_us=14125374 finish_us=14126911
+UC1_BURST run_id=2810 slot=29 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=14614447 submit_before_us=14615294 submit_after_us=14615452 finish_us=14615919
+UC1_BURST run_id=2810 slot=29 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=14614448 submit_before_us=14616923 submit_after_us=14617082 finish_us=14617913
+UC1_BURST run_id=2810 slot=29 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=14614449 submit_before_us=14618915 submit_after_us=14619092 finish_us=14619913
+UC1_BURST run_id=2810 slot=29 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=14614450 submit_before_us=14620916 submit_after_us=14621114 finish_us=14621913
+UC1_BURST run_id=2810 slot=29 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=14614451 submit_before_us=14622915 submit_after_us=14623106 finish_us=14623912
+UC1_BURST run_id=2810 slot=29 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=14614451 submit_before_us=14624917 submit_after_us=14625374 finish_us=14626913
+UC1_BURST run_id=2810 slot=30 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=30 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=30 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=30 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=30 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=30 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=31 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=31 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=31 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=31 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=31 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=31 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=32 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=32 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=32 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=32 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=32 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=32 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=33 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=33 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=33 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=33 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=33 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=33 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=34 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=17114359 submit_before_us=17115206 submit_after_us=17115359 finish_us=17115919
+UC1_BURST run_id=2810 slot=34 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=17114360 submit_before_us=17116922 submit_after_us=17117079 finish_us=17117923
+UC1_BURST run_id=2810 slot=34 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=17114361 submit_before_us=17118926 submit_after_us=17119101 finish_us=17119917
+UC1_BURST run_id=2810 slot=34 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=17114362 submit_before_us=17120920 submit_after_us=17121134 finish_us=17121917
+UC1_BURST run_id=2810 slot=34 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=17114363 submit_before_us=17122921 submit_after_us=17123115 finish_us=17123917
+UC1_BURST run_id=2810 slot=34 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=17114364 submit_before_us=17124922 submit_after_us=17125366 finish_us=17126917
+UC1_BURST run_id=2810 slot=35 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=17614219 submit_before_us=17615061 submit_after_us=17615229 finish_us=17615919
+UC1_BURST run_id=2810 slot=35 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=17614220 submit_before_us=17616923 submit_after_us=17617077 finish_us=17617918
+UC1_BURST run_id=2810 slot=35 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=17614221 submit_before_us=17618921 submit_after_us=17619095 finish_us=17619924
+UC1_BURST run_id=2810 slot=35 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=17614222 submit_before_us=17620927 submit_after_us=17621126 finish_us=17621918
+UC1_BURST run_id=2810 slot=35 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=17614223 submit_before_us=17622921 submit_after_us=17623111 finish_us=17623918
+UC1_BURST run_id=2810 slot=35 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=17614224 submit_before_us=17624922 submit_after_us=17625374 finish_us=17626918
+UC1_BURST run_id=2810 slot=36 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=36 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=36 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=36 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=36 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=36 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=37 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=37 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=37 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=37 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=37 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=37 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=38 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=38 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=38 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=38 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=38 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=38 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=39 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=39 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=39 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=39 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=39 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=39 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=40 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=20114314 submit_before_us=20115159 submit_after_us=20115321 finish_us=20115924
+UC1_BURST run_id=2810 slot=40 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=20114315 submit_before_us=20116927 submit_after_us=20117091 finish_us=20117923
+UC1_BURST run_id=2810 slot=40 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=20114316 submit_before_us=20118927 submit_after_us=20119110 finish_us=20119923
+UC1_BURST run_id=2810 slot=40 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=20114317 submit_before_us=20120926 submit_after_us=20121132 finish_us=20121929
+UC1_BURST run_id=2810 slot=40 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=20114317 submit_before_us=20122932 submit_after_us=20123125 finish_us=20123923
+UC1_BURST run_id=2810 slot=40 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=20114318 submit_before_us=20124927 submit_after_us=20125358 finish_us=20126923
+UC1_BURST run_id=2810 slot=41 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=20614150 submit_before_us=20614993 submit_after_us=20615149 finish_us=20615925
+UC1_BURST run_id=2810 slot=41 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=20614151 submit_before_us=20616928 submit_after_us=20617096 finish_us=20617924
+UC1_BURST run_id=2810 slot=41 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=20614152 submit_before_us=20618927 submit_after_us=20619118 finish_us=20619924
+UC1_BURST run_id=2810 slot=41 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=20614153 submit_before_us=20620927 submit_after_us=20621118 finish_us=20621924
+UC1_BURST run_id=2810 slot=41 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=20614154 submit_before_us=20622928 submit_after_us=20623116 finish_us=20623928
+UC1_BURST run_id=2810 slot=41 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=20614154 submit_before_us=20624933 submit_after_us=20625376 finish_us=20626924
+UC1_BURST run_id=2810 slot=42 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=42 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=42 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=42 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=42 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=42 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=43 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=43 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=43 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=43 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=43 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=43 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=44 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=44 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=44 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=44 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=44 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=44 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=45 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=45 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=45 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=45 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=45 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=45 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=46 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=23114373 submit_before_us=23115220 submit_after_us=23115385 finish_us=23115935
+UC1_BURST run_id=2810 slot=46 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=23114374 submit_before_us=23116938 submit_after_us=23117095 finish_us=23117929
+UC1_BURST run_id=2810 slot=46 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=23114375 submit_before_us=23118932 submit_after_us=23119120 finish_us=23119929
+UC1_BURST run_id=2810 slot=46 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=23114376 submit_before_us=23120932 submit_after_us=23121120 finish_us=23121929
+UC1_BURST run_id=2810 slot=46 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=23114377 submit_before_us=23122932 submit_after_us=23123124 finish_us=23123929
+UC1_BURST run_id=2810 slot=46 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=23114378 submit_before_us=23124933 submit_after_us=23125384 finish_us=23126929
+UC1_BURST run_id=2810 slot=47 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=23614392 submit_before_us=23615235 submit_after_us=23615399 finish_us=23615931
+UC1_BURST run_id=2810 slot=47 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=23614393 submit_before_us=23616935 submit_after_us=23617094 finish_us=23617935
+UC1_BURST run_id=2810 slot=47 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=23614394 submit_before_us=23618938 submit_after_us=23619118 finish_us=23619930
+UC1_BURST run_id=2810 slot=47 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=23614395 submit_before_us=23620933 submit_after_us=23621136 finish_us=23621930
+UC1_BURST run_id=2810 slot=47 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=23614395 submit_before_us=23622933 submit_after_us=23623125 finish_us=23623930
+UC1_BURST run_id=2810 slot=47 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=23614396 submit_before_us=23624934 submit_after_us=23625374 finish_us=23626930
+UC1_BURST run_id=2810 slot=48 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=48 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=48 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=48 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=48 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=48 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=49 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=49 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=49 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=49 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=49 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=49 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=50 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=50 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=50 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=50 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=50 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=50 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=51 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=51 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=51 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=51 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=51 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=51 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=52 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=26114225 submit_before_us=26115070 submit_after_us=26115234 finish_us=26115936
+UC1_BURST run_id=2810 slot=52 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=26114227 submit_before_us=26116939 submit_after_us=26117099 finish_us=26117935
+UC1_BURST run_id=2810 slot=52 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=26114228 submit_before_us=26118938 submit_after_us=26119113 finish_us=26119941
+UC1_BURST run_id=2810 slot=52 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=26114228 submit_before_us=26120944 submit_after_us=26121147 finish_us=26121935
+UC1_BURST run_id=2810 slot=52 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=26114229 submit_before_us=26122937 submit_after_us=26123129 finish_us=26123935
+UC1_BURST run_id=2810 slot=52 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=26114230 submit_before_us=26124939 submit_after_us=26125383 finish_us=26126935
+UC1_BURST run_id=2810 slot=53 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=26614418 submit_before_us=26615265 submit_after_us=26615430 finish_us=26615937
+UC1_BURST run_id=2810 slot=53 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=26614420 submit_before_us=26616940 submit_after_us=26617102 finish_us=26617936
+UC1_BURST run_id=2810 slot=53 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=26614420 submit_before_us=26618939 submit_after_us=26619112 finish_us=26619936
+UC1_BURST run_id=2810 slot=53 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=26614421 submit_before_us=26620939 submit_after_us=26621135 finish_us=26621942
+UC1_BURST run_id=2810 slot=53 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=26614422 submit_before_us=26622946 submit_after_us=26623139 finish_us=26623936
+UC1_BURST run_id=2810 slot=53 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=26614423 submit_before_us=26624940 submit_after_us=26625389 finish_us=26626936
+UC1_BURST run_id=2810 slot=54 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=54 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=54 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=54 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=54 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=54 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=55 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=55 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=55 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=55 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=55 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=55 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=56 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=56 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=56 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=56 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=56 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=56 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=57 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=57 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=57 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=57 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=57 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=57 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=58 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=29114307 submit_before_us=29115152 submit_after_us=29115310 finish_us=29115942
+UC1_BURST run_id=2810 slot=58 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=29114308 submit_before_us=29116946 submit_after_us=29117108 finish_us=29117941
+UC1_BURST run_id=2810 slot=58 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=29114309 submit_before_us=29118944 submit_after_us=29119107 finish_us=29119941
+UC1_BURST run_id=2810 slot=58 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=29114310 submit_before_us=29120944 submit_after_us=29121142 finish_us=29121941
+UC1_BURST run_id=2810 slot=58 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=29114311 submit_before_us=29122944 submit_after_us=29123136 finish_us=29123945
+UC1_BURST run_id=2810 slot=58 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=29114312 submit_before_us=29124949 submit_after_us=29125410 finish_us=29126941
+UC1_BURST run_id=2810 slot=59 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=29614308 submit_before_us=29615151 submit_after_us=29615316 finish_us=29615949
+UC1_BURST run_id=2810 slot=59 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=29614310 submit_before_us=29616952 submit_after_us=29617107 finish_us=29617942
+UC1_BURST run_id=2810 slot=59 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=29614310 submit_before_us=29618946 submit_after_us=29619123 finish_us=29619942
+UC1_BURST run_id=2810 slot=59 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=29614311 submit_before_us=29620945 submit_after_us=29621145 finish_us=29621942
+UC1_BURST run_id=2810 slot=59 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=29614312 submit_before_us=29622944 submit_after_us=29623135 finish_us=29623942
+UC1_BURST run_id=2810 slot=59 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=29614313 submit_before_us=29624946 submit_after_us=29625394 finish_us=29626942
+UC1_BURST run_id=2810 slot=60 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=60 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=60 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=60 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=60 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=60 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=61 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=61 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=61 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=61 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=61 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=61 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=62 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=62 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=62 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=62 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=62 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=62 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=63 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=63 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=63 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=63 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=63 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=63 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=64 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=32114167 submit_before_us=32115009 submit_after_us=32115176 finish_us=32115948
+UC1_BURST run_id=2810 slot=64 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=32114169 submit_before_us=32116951 submit_after_us=32117114 finish_us=32117952
+UC1_BURST run_id=2810 slot=64 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=32114169 submit_before_us=32118955 submit_after_us=32119127 finish_us=32119947
+UC1_BURST run_id=2810 slot=64 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=32114170 submit_before_us=32120950 submit_after_us=32121147 finish_us=32121947
+UC1_BURST run_id=2810 slot=64 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=32114171 submit_before_us=32122950 submit_after_us=32123142 finish_us=32123947
+UC1_BURST run_id=2810 slot=64 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=32114172 submit_before_us=32124950 submit_after_us=32125394 finish_us=32126947
+UC1_BURST run_id=2810 slot=65 kind=fragment0 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=32614370 submit_before_us=32615211 submit_after_us=32615385 finish_us=32615949
+UC1_BURST run_id=2810 slot=65 kind=fragment1 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=32614371 submit_before_us=32616952 submit_after_us=32617112 finish_us=32617948
+UC1_BURST run_id=2810 slot=65 kind=fragment2 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=32614372 submit_before_us=32618951 submit_after_us=32619128 finish_us=32619954
+UC1_BURST run_id=2810 slot=65 kind=fragment3 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=94864 air_us=376 pad_us=10 prepared_us=32614373 submit_before_us=32620957 submit_after_us=32621158 finish_us=32621948
+UC1_BURST run_id=2810 slot=65 kind=fragment4 generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=79136 air_us=312 pad_us=10 prepared_us=32614374 submit_before_us=32622951 submit_after_us=32623144 finish_us=32623948
+UC1_BURST run_id=2810 slot=65 kind=ieee generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=269848 air_us=1088 pad_us=10 prepared_us=32614375 submit_before_us=32624952 submit_after_us=32625383 finish_us=32626948
+UC1_BURST run_id=2810 slot=66 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=66 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=66 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=66 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=66 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=66 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=67 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=67 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=67 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=67 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=67 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=67 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=68 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=68 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=68 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=68 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=68 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=68 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=69 kind=fragment0 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=69 kind=fragment1 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=69 kind=fragment2 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=69 kind=fragment3 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=69 kind=fragment4 generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=2810 slot=69 kind=ieee generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_COST_STATS run_id=2810 logical_slots=70 ble_tx_completed=20 ieee_tx_completed=20 burst_attempted=120 burst_started=120 burst_completed=120 separate_gap_us=1000 reference=dma_software_brackets
+COMPACT_TIME_END run_id=2810 trace=burst_brackets_only

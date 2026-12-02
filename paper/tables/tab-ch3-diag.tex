@@ -1,0 +1,26 @@
+% ============================================================
+%  Table 3: Separate 9-Run 2410 MHz Diagnostic Batch & Offline Replay
+%  Source: python/experiments/itca_revision_20261201_ch3_diag/ch3_diag_summary.json
+% ============================================================
+\begin{table*}[t]
+\centering
+\caption{Separate Nine-Run Same-Carrier Diagnostic Batch and Offline Cross-Attempt Replay at Point~B ($b{=}26, z{=}0$, $Q{=}\SI{6}{ms}$, \num{900} Planned Tasks).}
+\label{tab:ch3_diag}
+\setlength{\tabcolsep}{2.2pt}
+\footnotesize
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Mode} & \textbf{Carrier / Rule} & $K$ & \textbf{1st Att.} & \textbf{Blocks} & \textbf{Pooled} & \textbf{Mean $\pm$ SD} & \textbf{Unit Cost} & \textbf{Paired $\mathrm{\modejc{}} - \mathrm{Mode}$ (pp)} \\
+ & & & ($/300$) & B1/B2/B3 & ($/300$) & (\%) & (\si{\micro\second}/task) & B1/B2/B3 (Mean; 95\% $t$-CI) \\
+\midrule
+\modejc{}              & \SI{2410}{MHz} (ch3/w3)      & 3 & 239/300 & 100 / 94 / 100 & 294/300 & $98.0 \pm 3.5$  & \num{5681.6}  & --- \\
+\modelc{}              & \SI{2480}{MHz} (ch39/w39)    & 2 & 59/300  & 20 / 51 / 26   & 97/300  & $32.3 \pm 16.4$ & \num{17962.9} & $+80/{+}43/{+}74$ ($+65.67$; $[+16.34, +115.00]^{\mathrm{b}}$) \\
+\modelc{}-X            & \SI{2480}{MHz} (replay)      & 2 & ---     & 49 / 77 / 56   & 182/300 & $60.7 \pm 14.6$ & \num{9573.6}  & $+51/{+}17/{+}44$ ($+37.33$; $[-7.27, +81.93]$) \\
+\modelcd{}$^{\mathrm{a}}$   & \SI{2410}{MHz} (diag.)       & 2 & 164/300 & 90 / 76 / 70   & 236/300 & $78.7 \pm 10.3$ & \num{7383.1}  & $+10/{+}18/{+}30$ ($+19.33$; $[-5.67, +44.34]$) \\
+\modelcd{}-X$^{\mathrm{a}}$ & \SI{2410}{MHz} (diag.+rep.)  & 2 & ---     & 95 / 89 / 89   & 273/300 & $91.0 \pm 3.5$  & \num{6382.4}  & $+5/{+}5/{+}11$ ($+7.00$; $[-1.61, +15.61]$) \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\raggedright\scriptsize
+Each of three counterbalanced blocks included $100$ tasks per configuration ($300$ tasks per block, $900$ total). The two replay rows reuse the legacy observations (submitted totals are per configuration; submitted/unused waveform proxies: \num{1670400}/\num{129600}\,\si{\micro\second} for \modejc{}, \num{1742400}/\num{57600}\,\si{\micro\second} for \modelc{} and \modelcd{}; $300/300$ \stdfour{} resolved per mode; $0$ conflicts and $0$ plan/fill mismatches across all $600$ replayed legacy tasks). Key paired contrasts ($\text{df}{=}2$): carrier shift $\modelcd{}-\mathrm{\modelc{}}$ $+70/{+}25/{+}44$\,pp (mean $+46.33$\,pp, CI $[-9.78, +102.45]^{\mathrm{b}}$); offline replay $\mathrm{\modelc{}\text{-}X}-\mathrm{\modelc{}}$ $+29/{+}26/{+}30$\,pp (mean $+28.33$\,pp, CI $[+23.16, +33.50]$) and $\modelcd{}\text{-}\mathrm{X}-\modelcd{}$ $+5/{+}13/{+}19$\,pp (mean $+12.33$\,pp, CI $[-5.11, +29.78]$); first-attempt same-carrier $\mathrm{\modejc{}}-\modelcd{}$ $+24/{+}7/{+}44$\,pp (mean $+25.00$\,pp, CI $[-21.01, +71.01]$). $^{\mathrm{a}}$Nonstandard SDR diagnostic transmitting ch39-whitened \fragproto{} fragments at \SI{2410}{MHz}. $^{\mathrm{b}}$$\text{df}{=}2$ $t$-CI upper bound exceeds $+100$\,pp.
+\end{table*}

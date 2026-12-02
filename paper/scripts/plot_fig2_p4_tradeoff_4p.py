@@ -101,7 +101,7 @@ def main() -> None:
 
     x_2743 = x_groups[3] + offsets[2]
     ax1.annotate(
-        "Run 2743: 0/100 joint\n210 fragments, 0 complete",
+        "LC, block 2: 0/100 joint\n210 fragments, 0 complete",
         xy=(x_2743, 1.8), xytext=(x_2743 - 1.15, 27.5),
         ha="center", va="center", fontsize=8.0, color="#7F1D1D",
         bbox=dict(boxstyle="round,pad=0.20", fc="#FEF2F2", ec="#B91C1C", lw=0.7, alpha=0.96),
@@ -126,9 +126,9 @@ def main() -> None:
         Patch(fc=c_ble,  ec="white", label="BLE-only"),
         Patch(fc=c_ieee, ec="white", label="IEEE-only"),
         Patch(fc=c_none, ec="white", label="Neither"),
-        Line2D([0], [0], marker="o", color="none", mfc="white", mec="#111111", ms=3.8, label="B1"),
-        Line2D([0], [0], marker="s", color="none", mfc="white", mec="#111111", ms=3.6, label="B2"),
-        Line2D([0], [0], marker="^", color="none", mfc="white", mec="#111111", ms=4.0, label="B3"),
+        Line2D([0], [0], marker="o", color="none", mfc="white", mec="#111111", ms=3.8, label="Block 1"),
+        Line2D([0], [0], marker="s", color="none", mfc="white", mec="#111111", ms=3.6, label="Block 2"),
+        Line2D([0], [0], marker="^", color="none", mfc="white", mec="#111111", ms=4.0, label="Block 3"),
     ]
     ax1.legend(
         handles=leg_a, loc="upper center", bbox_to_anchor=(0.50, 1.25),
@@ -176,21 +176,23 @@ def main() -> None:
     ax2.annotate(
         "Point A, Q=6 ms:\nJC costs 14.8% less than LC",
         xy=(x_groups[1] + offsets[0], 5450),
-        xytext=(0.58, 30000),
-        ha="center", va="center", fontsize=8.0, color="#1E3A5F",
+        xytext=(0.56, 36000),
+        ha="center", va="center", fontsize=7.8, color="#1E3A5F",
         bbox=dict(boxstyle="round,pad=0.20", fc="#EFF6FF", ec="#2563EB", lw=0.65),
         arrowprops=dict(arrowstyle="->", color="#2563EB", lw=0.8, connectionstyle="arc3,rad=-0.12"),
         zorder=6
     )
 
     ax2.text(
-        2.78, 43000,
-        "Run 2743 (B2):\nN/A (0/100)",
-        ha="center", va="center", fontsize=7.8, fontweight="bold", color="#9B2C2C", zorder=6
+        2.62, 79000,
+        "LC, block 2:\nN/A (0/100)",
+        ha="center", va="center", fontsize=7.6, fontweight="bold", color="#9B2C2C",
+        bbox=dict(boxstyle="round,pad=0.18", fc="#FEF2F2", ec="#B91C1C", lw=0.65, alpha=0.95),
+        zorder=7
     )
 
     ax2.set_yscale("log")
-    ax2.set_ylim(1200, 82000)
+    ax2.set_ylim(1200, 135000)
     ax2.set_xlim(-0.52, 3.55)
     ax2.set_xticks(x_groups)
     ax2.set_xticklabels([c[2] for c in CONDS], fontsize=8.0)

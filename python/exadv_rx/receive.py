@@ -17,8 +17,12 @@ import time
 
 import numpy as np
 
-from decoder import ChannelDecoder, IQDCBlocker
-from protocol import DiagnosticEventMatcher, EventMatcher, channel_frequency
+try:
+    from .decoder import ChannelDecoder, IQDCBlocker
+    from .protocol import DiagnosticEventMatcher, EventMatcher, channel_frequency
+except ImportError:
+    from decoder import ChannelDecoder, IQDCBlocker
+    from protocol import DiagnosticEventMatcher, EventMatcher, channel_frequency
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from experiment_tools.reporting import output_prefix, write_receiver_reports
@@ -170,7 +174,8 @@ def main(argv=None):
             raise FileExistsError(f"refusing to overwrite {path}")
     control = ControlSession(prefix, control_config, offline=bool(args.iq_file)) if control_config else None
     decoders = [ChannelDecoder(args.sample_rate, args.center_hz, channel, white, args.sync_threshold,
-                               args.timing_retry, args.channel_cutoff_hz)
+                               args.timing_retry, args.channel_cutoff_hz,
+                               allow_diagnostic_legacy=args.diagnostic_legacy_on_secondary)
                 for channel, white in zip(args.channels, args.whitening_channels)]
     matcher = EventMatcher(args.pair_tolerance_us)
     diagnostic_matcher = DiagnosticEventMatcher(args.diagnostic_pair_window_us)
@@ -194,7 +199,9 @@ def main(argv=None):
             closed_limit=frag_limits.get("closed_limit"),
             allowed_run_id=args.run_id if uc1_cfg else None,
             layout=uc1_layout,
+            allow_diagnostic_legacy=bool(args.diagnostic_legacy_on_secondary),
         )
+        legacy_kinds = ("legacy", "secondary_channel_legacy_diagnostic")
 
         def process(iq, final=False):
             before = time.monotonic()
@@ -213,7 +220,7 @@ def main(argv=None):
                     counts["aux_ptr_unsupported_phy"] += 1
                 raw_control = None
                 try:
-                    raw_control = compact_extractor(packet) if packet["kind"] == "legacy" else control_payload(packet, "ble", layout=uc1_layout)
+                    raw_control = compact_extractor(packet) if packet["kind"] in legacy_kinds else control_payload(packet, "ble", layout=uc1_layout)
                     if raw_control is not None:
                         record = control_record(raw_control, "ble", layout=uc1_layout)
                         packet["control_record"] = record
@@ -229,7 +236,7 @@ def main(argv=None):
                 counts["compact_closed"] = len(compact_extractor.closed)
                 packets_file.write(json.dumps(packet, ensure_ascii=False) + "\n")
                 if control:
-                    if packet["kind"] == "legacy":
+                    if packet["kind"] in legacy_kinds:
                         if raw_control is not None:
                             control.observe_packet(packet, raw_payload=raw_control, timing_eligible_override=False)
                     else:
@@ -241,7 +248,8 @@ def main(argv=None):
                         events_file.write(json.dumps(event) + "\n")
                 if not args.quiet:
                     ext = packet["extended"]
-                    print(f"#{packet['packet_no']} ch{packet['channel']} {packet['kind']} "
+                    white_note = f" white_ch={packet['whitening_channel']}" if packet.get("whitening_channel") != packet["channel"] else ""
+                    print(f"#{packet['packet_no']} ch{packet['channel']}{white_note} {packet['kind']} "
                           f"len={packet['pdu_length']} CRC=OK t={packet['sample_time_s']:.9f}s "
                           f"sample={packet['sample_start']:.3f} ref=ble_preamble "
                           f"CFO={packet['cfo_hz']:.0f}Hz ADI={ext.get('adi')} "
@@ -256,7 +264,9 @@ def main(argv=None):
             if len(processing) > 10000:
                 del processing[:5000]
 
-        print(f"LE 1M exadv RX channels={args.channels} center={args.center_hz / 1e6:.3f}MHz "
+        print(f"LE 1M exadv RX channels={args.channels} whitening={args.whitening_channels} "
+              f"diagnostic_legacy_on_secondary={bool(args.diagnostic_legacy_on_secondary)} "
+              f"center={args.center_hz / 1e6:.3f}MHz "
               f"Fs={args.sample_rate / 1e6:g}Msps output={prefix}", flush=True)
         last_data = last_status = time.monotonic()
         try:
@@ -338,6 +348,7 @@ def main(argv=None):
         "schema": "exadv_rx_v3", "control_parser": "b243_v1_v2_c1_uc1_c3", "uc1_config_sha256": uc1_cfg["sha256"] if uc1_cfg else None, "receiver_version": "2026-10-26-window-retry1", "start_utc": start_utc,
         "end_utc": datetime.now(timezone.utc).isoformat(),
         "status": receiver_status,
+        "diagnostic_mode": "legacy_pdu_on_secondary_channel" if args.diagnostic_legacy_on_secondary else None,
         "error": error, "config": {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
         "capture_command": capture.command, "capture_returncode": capture.proc.returncode if capture.proc else None,
         "capture_stats": dict(capture.stats), "counts": dict(counts),

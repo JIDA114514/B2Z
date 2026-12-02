@@ -1,5 +1,5 @@
 % ============================================================
-%  B2Z UC1 4页会议论文 — 中文同步版主文件
+%  B2Z UC1 ITCA 返修稿 — 中文同步版主文件
 %  编译：cd paper/zh && latexmk -xelatex -interaction=nonstopmode -halt-on-error main_zh.tex
 %  产物：paper/build/zh/main_zh.pdf
 %  共享资源：../figures/（矢量图）、../refs.bib（唯一文献库）
@@ -20,7 +20,7 @@
 \urlstyle{same}
 \usepackage[hidelinks]{hyperref}
 
-% 中文排版支持（保留 IEEEtran 双栏版面与数字/公式风格，与英文 4 页主版 1:1 对齐）
+% 中文排版支持（保留 IEEEtran 双栏版面与数字/公式风格，与英文主版对齐）
 \usepackage[UTF8,scheme=plain,heading=false]{ctex}
 \setCJKmainfont{Noto Serif CJK SC}[BoldFont=Noto Serif CJK SC Bold,ItalicFont=AR PL UKai CN]
 \setCJKsansfont{Noto Sans CJK SC}
@@ -51,6 +51,7 @@
 \newcommand{\modejc}{JC}
 \newcommand{\modesc}{SC}
 \newcommand{\modelc}{LC}
+\newcommand{\modelcd}{\ensuremath{\mathrm{LC}_{\mathrm{ch3}}}}
 \newcommand{\ble}{BLE}
 \newcommand{\stdfour}{IEEE~802.15.4}
 
@@ -68,7 +69,7 @@
 \maketitle
 
 \begin{abstract}
-当单台发送机同时服务共址的低功耗蓝牙（Bluetooth Low Energy）与 IEEE 802.15.4 接收机时，封装开销、重发预算与净荷分片共同决定波形成本与双侧联合解析率。本文利用 BlueBee 物理层仿真，在单个扩展广播次信道协议数据单元（protocol data unit）中封装两侧可独立校验的控制命令与共享时隙时间元数据，推导闭合形式的波形成本模型，并实现槽隔离传统分片基线作为对照。在双接收链软件定义无线电（software-defined radio）原型上的有线实采验证了三种记录布局的完整恢复、确定性包内时间偏移及单侧断馈恢复能力。跨越 36 轮确认性无线实验（3,600 项计划任务）的结果表明：（1）在相等的单次尝试提交波形时长下，共包相对同频分别发送将每次尝试的总突发数由 3 个减至 2 个，而计划尝试内联合解析率未呈一致增益；（2）对于短记录，传统广播在单次尝试时合并单位成本最低，但在预设的 6 ms 开环策略下共包执行 3 次尝试而传统广播执行 4 次，使共包每项联合解析成功任务的合并波形成本降低 14.8\%；（3）共包方案用单个次信道数据包即可承载 52 字节低功耗蓝牙记录，而传统广播须拆分为五个分片；在 6 ms 上限下，共包于信道 3 取得 291/300 联合解析，传统广播于信道 39 取得 93/300。
+本文设计了一种紧凑格式，在一个扩展广播次信道包内共载可独立校验的低功耗蓝牙与 IEEE 802.15.4 命令，并评估其波形成本与联合解析表现。在包含 3,600 项计划任务的 36 轮无线实验中，与扩展广播分别发送相比，共包在相同单次提交波形时长下将每次尝试的突发数从 3 减至 2，并固定了两种协议的包内起点间距。共包未表现出稳定的联合解析优势。在 6 毫秒预算下，按联合成功任务数分摊的波形成本在两个负载点均以分别发送较低。短记录在单次尝试时以传统广播的单位成本最低；在该预算下，共包尝试三次，传统广播尝试四次，共包的合并单位成本比传统广播低 14.8\%。对于实测的 52 字节低功耗蓝牙记录，两种扩展广播模式都能用一个次信道包承载，传统广播需要五个分片。在九轮诊断实验中，传统分片在 2480 兆赫及 2410 兆赫的相应调谐配置下分别联合解析 97/300 和 236/300 项任务。在匹配的载频上，跨尝试离线恢复将传统分片的联合解析提高到 273/300，共包为 294/300。载频配置间差值与剩余 7 个百分点同频差值的配对置信区间均跨零。
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -76,7 +77,7 @@
 \end{IEEEkeywords}
 
 \input{sections/01-introduction}
-% 按英文 4 页会议主版结构，相关工作已并入第一节（02-related-work.tex 保留备查）：
+% 按英文会议主版结构，相关工作已并入第一节（02-related-work.tex 保留备查）：
 % \input{sections/02-related-work}
 \input{sections/03-protocol-design}
 \input{sections/04-prototype-methodology}

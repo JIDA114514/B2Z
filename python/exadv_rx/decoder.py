@@ -49,11 +49,13 @@ class IQDCBlocker:
 class ChannelDecoder:
     def __init__(self, sample_rate: int, center_hz: float, channel: int,
                  whitening_channel: int | None = None, sync_threshold: float = .84,
-                 timing_retry: bool = True, cutoff_hz: float = 850000):
+                 timing_retry: bool = True, cutoff_hz: float = 850000,
+                 allow_diagnostic_legacy: bool = False):
         if sample_rate not in (4000000, 8000000, 12000000, 16000000, 20000000):
             raise ValueError("sample rate must be 4/8/12/16/20 Msps")
         self.channel = channel
         self.whitening_channel = channel if whitening_channel is None else whitening_channel
+        self.allow_diagnostic_legacy = bool(allow_diagnostic_legacy)
         self.input_rate = sample_rate
         self.offset_hz = channel_frequency(channel) - center_hz
         if abs(self.offset_hz) + 1200000 >= sample_rate / 2:
@@ -224,10 +226,12 @@ class ChannelDecoder:
         if data[-3:] != crc24(data[:-3]):
             return None, True
         try:
-            packet = parse_pdu(data[:-3], self.channel)
+            packet = parse_pdu(data[:-3], self.channel, allow_diagnostic_legacy=self.allow_diagnostic_legacy)
         except ValueError:
             self.stats["malformed_crc_valid"] += 1
             return None, False
+        if packet["kind"] == "secondary_channel_legacy_diagnostic":
+            self.stats["diagnostic_legacy_packets"] += 1
         # FIR group delay is identical per channel and removed from timestamps.
         sample = ((self.buffer_base + start) * self.decimation
                   - (len(self.taps) - 1) / 2)

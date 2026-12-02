@@ -1,0 +1,26 @@
+% ============================================================
+%  表 3（中文同步版）：与 ../tables/tab-ch3-diag.tex 数值 100% 同步
+%  数据源：python/experiments/itca_revision_20261201_ch3_diag/ch3_diag_summary.json
+% ============================================================
+\begin{table*}[t]
+\centering
+\caption{B 点（$b{=}26, z{=}0$，$Q{=}\SI{6}{ms}$）独立九轮同载频诊断批次与跨尝试离线恢复汇总（\num{900} 项计划任务）。}
+\label{tab:ch3_diag}
+\setlength{\tabcolsep}{1.2pt}
+\footnotesize
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{模式} & \textbf{载频 / 规则} & $K$ & \textbf{首次} & \textbf{三区组} & \textbf{合并} & \textbf{均值$\pm$SD} & \textbf{单位成本} & \textbf{配对差 $\mathrm{\modejc{}}-\text{模式}$ (pp)} \\
+ & & & ($/300$) & B1/B2/B3 & ($/300$) & (\%) & (\si{\micro\second}/任务) & B1/B2/B3 (均值; 95\% $t$-CI) \\
+\midrule
+\modejc{}              & \SI{2410}{MHz} (ch3/w3)      & 3 & 239/300 & 100 / 94 / 100 & 294/300 & $98.0 \pm 3.5$  & \num{5681.6}  & --- \\
+\modelc{}              & \SI{2480}{MHz} (ch39/w39)    & 2 & 59/300  & 20 / 51 / 26   & 97/300  & $32.3 \pm 16.4$ & \num{17962.9} & $+80/{+}43/{+}74$（$+65.67$；$[+16.34, +115.00]^{\mathrm{b}}$） \\
+\modelc{}-X            & \SI{2480}{MHz} (离线)        & 2 & ---     & 49 / 77 / 56   & 182/300 & $60.7 \pm 14.6$ & \num{9573.6}  & $+51/{+}17/{+}44$（$+37.33$；$[-7.27, +81.93]$） \\
+\modelcd{}$^{\mathrm{a}}$   & \SI{2410}{MHz} (诊断)        & 2 & 164/300 & 90 / 76 / 70   & 236/300 & $78.7 \pm 10.3$ & \num{7383.1}  & $+10/{+}18/{+}30$（$+19.33$；$[-5.67, +44.34]$） \\
+\modelcd{}-X$^{\mathrm{a}}$ & \SI{2410}{MHz} (诊断+离线)   & 2 & ---     & 95 / 89 / 89   & 273/300 & $91.0 \pm 3.5$  & \num{6382.4}  & $+5/{+}5/{+}11$（$+7.00$；$[-1.61, +15.61]$） \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\raggedright\scriptsize
+三个平衡区组各含三种配置，每区组每配置 $100$ 项任务（每区组 $300$ 项，共 $900$ 项）。两个回放行复用相应传统配置的观测记录（按配置汇总；提交/未用波形代理：\modejc{} 为 \num{1670400}/\num{129600}\,\si{\micro\second}，\modelc{} 与 \modelcd{} 为 \num{1742400}/\num{57600}\,\si{\micro\second}；各模式 \stdfour{} 侧均解出 $300/300$；全部 $600$ 项传统回放任务 $0$ 冲突、$0$ 计划/填充不符）。关键配对差（$\text{df}{=}2$）：载频切换 $\modelcd{}-\mathrm{\modelc{}}$ 为 $+70/{+}25/{+}44$\,pp（均值 $+46.33$\,pp，CI $[-9.78, +102.45]^{\mathrm{b}}$）；离线恢复 $\mathrm{\modelc{}\text{-}X}-\mathrm{\modelc{}}$ 为 $+29/{+}26/{+}30$\,pp（均值 $+28.33$\,pp，CI $[+23.16, +33.50]$）、$\modelcd{}\text{-}\mathrm{X}-\modelcd{}$ 为 $+5/{+}13/{+}19$\,pp（均值 $+12.33$\,pp，CI $[-5.11, +29.78]$）；首次尝试同载频 $\mathrm{\modejc{}}-\modelcd{}$ 为 $+24/{+}7/{+}44$\,pp（均值 $+25.00$\,pp，CI $[-21.01, +71.01]$）。$^{\mathrm{a}}$在 \SI{2410}{MHz} 发送原 ch39 白化 \fragproto{} 分片的非标准 SDR 诊断。$^{\mathrm{b}}$$\text{df}{=}2$ $t$-CI 上界超出 $+100$\,pp。
+\end{table*}

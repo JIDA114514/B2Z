@@ -1,0 +1,181 @@
+% ============================================================
+%  Response to Reviewers — ITCA 2026 (Paper ID: NIZJRQOSBC)
+%  Build: cd paper && latexmk -pdf -outdir=build response_to_reviewers.tex
+% ============================================================
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.78in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\sisetup{
+  detect-all,
+  group-separator={,},
+  group-minimum-digits=4,
+  per-mode=symbol
+}
+
+\definecolor{accentblue}{RGB}{27,63,115}
+\definecolor{commentbg}{RGB}{245,247,250}
+\definecolor{commentrule}{RGB}{70,105,155}
+\definecolor{mutedgray}{RGB}{95,102,112}
+
+\newsavebox{\commentbox}
+\newenvironment{reviewercomment}{%
+  \par\vspace{3pt}\noindent%
+  \begin{lrbox}{\commentbox}%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2.4pt\relax}%
+      \vspace{2pt}\small\itshape\color{black!85}%
+}{%
+      \vspace{2pt}%
+    \end{minipage}%
+  \end{lrbox}%
+  {\color{commentrule}\vrule width 2.4pt}%
+  \colorbox{commentbg}{\usebox{\commentbox}}%
+  \par\vspace{4pt}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\color{mutedgray}Response to Reviewers --- Paper ID: NIZJRQOSBC}
+\rhead{\footnotesize\color{mutedgray}ITCA 2026 Revision}
+\cfoot{\footnotesize\color{mutedgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{0pt}
+
+\newcommand{\modejc}{\mathrm{JC}}
+\newcommand{\modesc}{\mathrm{SC}}
+\newcommand{\modelc}{\mathrm{LC}}
+\newcommand{\modelcd}{\mathrm{LC}_{\mathrm{ch3}}}
+
+\begin{document}
+
+\thispagestyle{plain}
+
+{\Large\bfseries\color{accentblue} Response to Reviewers}\par
+\vspace{4pt}
+\hrule height 1pt
+\vspace{8pt}
+
+\begin{tabular}{@{}p{2.2cm}p{14.0cm}@{}}
+  \textbf{Paper ID:} & NIZJRQOSBC \\
+  \textbf{Title:}    & \emph{Cost and Joint Resolution Trade-Offs of Co-Packaged Dual-Protocol Control in Bluetooth Low Energy Extended Advertising} \\
+  \textbf{Author:}   & Zhixue Ji, School of Computer Science and Engineering, University of Electronic Science and Technology of China \\
+\end{tabular}
+
+\vspace{8pt}
+\hrule height 0.5pt
+\vspace{10pt}
+
+Dear Editor and Reviewers,
+
+Thank you for the detailed review. The five-page revision adds a carrier-matched diagnostic and cross-attempt fragment replay, and clarifies the scope of the cost and timing measurements.
+
+\subsection*{\color{accentblue}Summary of Major Revisions}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Same-carrier diagnostic experiment (Comment 1):} Conducted a dedicated nine-run counterbalanced wireless diagnostic batch at Point~B under the \SI{6}{ms} waveform cap ($3\text{ blocks} \times 3\text{ configurations} \times 100\text{ tasks} = \num{900}$ planned tasks), adding a nonstandard SDR diagnostic configuration ($\modelcd{}$) transmitting the ch39-whitened five-fragment legacy waveforms at \SI{2410}{MHz} alongside JC (ch3) and standard LC (ch39). Reported in Sections~II--V and Figure~3.
+  \item \textbf{Justification and offline cross-attempt fragment recovery baseline (Comment 2):} Explained at the byte level why UC1 retries invalidate naive cross-slot splicing and evaluated a read-only, CRC-verified cross-attempt recovery baseline (suffix -X) on the six Point~B LC runs from the 36-run confirmatory matrix (three at $K{=}1$, three under the \SI{6}{ms} cap) and on the six legacy runs from the nine-run diagnostic batch. Table~2 reports the original-batch result under the cap, and Figure~3 shows both diagnostic replay results.
+  \item \textbf{Clarification of JC vs.\ SC structural trade-offs (Comment 3):} Explicitly acknowledged that co-channel SC achieved higher joint-resolution point estimates and lower pooled unit cost under the \SI{6}{ms} budget at both loads, with no consistent joint-resolution advantage for JC, and restricted the practical benefit of reducing bursts from three to two to verifiable structural properties.
+  \item \textbf{Tightened timing scope and limitations (Comment 4 \& Conclusion):} Removed any implication of cross-device synchronized execution, scoped control explicitly to independent command validation within scheduled attempts, and consolidated local-clock wired timing results alongside explicit deadline-status audits and hardware limitations.
+  \item \textbf{References:} Expanded the bibliography to nine verified entries with live DOIs/links (adding Jiang et al., \emph{IEEE/ACM Trans.\ Netw.}, 2019, and Yu et al., \emph{EWSN}, 2018).
+\end{enumerate}
+
+\vspace{4pt}
+\subsection*{\color{accentblue}Point-by-Point Responses}
+
+\subsubsection*{Comment 1: Channel Mismatch Between JC (BLE ch3, \SI{2410}{MHz}) and LC (BLE ch39, \SI{2480}{MHz})}
+\begin{reviewercomment}
+``Table 2 compares JC on BLE channel 3 (2410 MHz) with LC on channel 39 (2480 MHz). Therefore, the substantial difference in joint resolution, particularly 291/300 versus 93/300 at Point B, cannot be attributed solely to fragmentation. The authors should conduct channel-matched comparisons to isolate the actual benefit of co-packaging.''
+\end{reviewercomment}
+
+\textbf{Response:} We agree that the configuration-level comparison between ch3 JC and ch39 LC confounds carrier and tuning differences with fragmentation. We addressed this comment in two complementary ways:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt,topsep=2pt]
+  \item \textbf{Standard-compliance boundary and co-channel JC vs.\ SC baseline (Sections~II and~IV):} Under Bluetooth Core v5.1, legacy \texttt{ADV\_NONCONN\_IND} is restricted to primary advertising channels 37--39 whereas \texttt{AUX\_ADV\_IND} uses secondary channels 0--36, so their standards-compliant BLE command-bearing PDUs use different carriers. In the 36-run confirmatory matrix, JC and SC provide a direct comparison with matched task semantics, data carriers (BLE ch3 / IEEE 802.15.4 ch12 at \SI{2410}{MHz}), and submitted waveform duration per attempt.
+  \item \textbf{New nine-run same-carrier diagnostic batch at \SI{2410}{MHz} (Sections~II--V, Figure~3):} To examine carrier and tuning effects on the five-fragment legacy waveform at Point~B ($b{=}26, z{=}0$, $Q{=}\SI{6}{ms}$), we added an SDR-only diagnostic mode ($\modelcd{}$) transmitting the same ch39-whitened C3 fragments at \SI{2410}{MHz} and ran three counterbalanced blocks. Each block included one 100-task run for each of JC, LC, and $\modelcd{}$, giving \num{900} planned tasks in total. Two preliminary 10-task connectivity runs are excluded from this denominator. All nine runs completed with zero overflows, DMA timeouts, or retune failures, and IEEE 802.15.4 resolved $300/300$ tasks per configuration.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Mode} & \textbf{Carrier / Rule} & $K$ & \textbf{1st Att.} & \textbf{Blocks (B1/B2/B3)} & \textbf{Pooled} & \textbf{Unit Cost} & \textbf{Paired $\modejc - \text{Mode}$ (pp)} \\
+ & & & ($/300$) & & ($/300$) & (\si{\micro\second}/task) & Mean (95\% $t$-CI, $\text{df}{=}2$) \\
+\midrule
+JC                  & \SI{2410}{MHz} (ch3/w3)      & 3 & 239/300 & 100 / 94 / 100 & 294/300 & \num{5681.6}  & --- \\
+LC                  & \SI{2480}{MHz} (ch39/w39)    & 2 & 59/300  & 20 / 51 / 26   & 97/300  & \num{17962.9} & $+65.67$ ($[+16.34, +115.00]$) \\
+LC-X                & \SI{2480}{MHz} (replay)      & 2 & ---     & 49 / 77 / 56   & 182/300 & \num{9573.6}  & $+37.33$ ($[-7.27, +81.93]$) \\
+$\modelcd{}$        & \SI{2410}{MHz} (diag.)       & 2 & 164/300 & 90 / 76 / 70   & 236/300 & \num{7383.1}  & $+19.33$ ($[-5.67, +44.34]$) \\
+$\modelcd{}$-X      & \SI{2410}{MHz} (diag.+rep.)  & 2 & ---     & 95 / 89 / 89   & 273/300 & \num{6382.4}  & $+7.00$ ($[-1.61, +15.61]$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt,topsep=2pt]
+  \item Moving the legacy fragments from \SI{2480}{MHz} to \SI{2410}{MHz} with the corresponding tuning configuration raised legacy joint resolution from $97/300$ to $236/300$ (paired $\modelcd{} - \modelc{} = +46.33\text{ pp}$, CI $[-9.78, +102.45]\text{ pp}$). At the matched \SI{2410}{MHz} carrier, JC led $\modelcd{}$ by $+19.33\text{ pp}$ and $\modelcd{}$-X by $+7.00\text{ pp}$ ($+5/{+}5/{+}11\text{ pp}$, CI $[-1.61, +15.61]\text{ pp}$), with a same-carrier first-attempt gap of $+25.00\text{ pp}$ ($239/300$ vs.\ $164/300$, CI $[-21.01, +71.01]\text{ pp}$).
+  \item The Abstract reports that paired intervals cross zero for the carrier comparison and for the remaining same-carrier gap after offline recovery. Section~IV gives the estimates, confidence intervals, and comparison conditions. Section~V identifies the remaining differences in whitening, burst structure, and attempt count. As context, the BLE receiver decoded \num{1632}--\num{3065} CRC-valid frames per run from other advertiser addresses in the three ch39 captures. It decoded none from other addresses in the six ch3 captures under the corresponding decoder settings. We did not measure channel occupancy or collisions with individual fragments, so the cause of the reception difference remains unresolved. Section~V identifies occupancy-guided secondary-channel selection as a direction for future evaluation under pointer following and varying interference.
+\end{itemize}
+
+\subsubsection*{Comment 2: Asymmetric Attempt-Isolated Recovery Rule for Fragmented LC}
+\begin{reviewercomment}
+``Section III allows JC and SC to achieve joint resolution through successful receiver validations across different attempts. However, LC requires all five BLE fragments to be collected within a single attempt. This asymmetric recovery rule may disproportionately penalize legacy advertising. The authors should justify this restriction and evaluate cross-attempt fragment recovery as an additional baseline.''
+\end{reviewercomment}
+
+\textbf{Response:} We justified the original C3 restriction at the byte level and added a strict, CRC-verified offline cross-attempt recovery baseline (suffix -X):
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt,topsep=2pt]
+  \item \textbf{Byte-level justification (Section~II):} Across UC1 retries, absolute validity and execution times ($V < E$) remain fixed while \texttt{slot\_index} in fragment~0, relative time offsets in fragment~1, and the record CRC-16 in fragment~4 update per attempt (zero-based indices). Only middle fragments~2 and~3 are byte-identical across retries, so direct splicing across attempts can combine incompatible fields even when all five indices are received. We also clarify that unfragmented Point~A LC ($F{=}1$) already shares the same cross-attempt matching rule as JC and SC (three tasks matched across slots under $Q$), and that at Point~B with $K{=}1$ no mode permits cross-attempt recovery.
+  \item \textbf{CRC-verified offline recovery baseline (Sections~II and~IV, Table~2, Figure~3):} The extended offline rule (-X) groups BLE CRC-valid fragments by sender and task within planned slots, checks duplicate and cross-slot consistency (zero conflicts and zero plan/fill mismatches across all replayed tasks), converts \texttt{slot\_index} and relative offsets to the slot of the received terminal fragment while preserving absolute $V$ and $E$, verifies the reconstructed record against the CRC-16 actually carried in that received terminal fragment (never using deterministic test fill to reconstruct bytes), and matches the validated BLE record against the independently decoded IEEE 802.15.4 record.
+  \item \textbf{Archived Point~B ($Q{=}\SI{6}{ms}$, ch39) results (Table~2, Section~IV):} Borrowing invariant fragments alone raised joint resolution from $93/300$ to $116/300$. With slot conversion (LC-X), $145/300$ tasks had all five indices; all 145 reconstructed BLE records passed the received terminal-fragment CRC check, and $140/300$ matched a valid IEEE 802.15.4 record ($94$, $2$, and $44$ per block; paired $\modelc{}\text{-X} - \modelc{} = +15.67\text{ pp}$, CI $[-15.79, +47.12]\text{ pp}$), lowering pooled unit cost from \num{18735.5} to \num{12445.7}\,\si{\micro\second}/task. In block~2, IEEE 802.15.4 resolved $98/100$ tasks, but BLE received only $210$ of \num{1000} scheduled fragments, so joint resolution rose only from $0/100$ to $2/100$. At $K{=}1$, replay reproduced $86/300$.
+  \item \textbf{Nine-run diagnostic batch results (Section~IV, Figure~3):} Offline recovery raised ch39 LC from $97/300$ to $182/300$ ($+28.33$\,pp, CI $[+23.16, +33.50]$\,pp; \num{9573.6}\,\si{\micro\second}/task). It likewise raised $\modelcd{}$ from $236/300$ to $273/300$ ($+12.33$\,pp, CI $[-5.11, +29.78]$\,pp; \num{6382.4}\,\si{\micro\second}/task).
+\end{itemize}
+
+\subsubsection*{Comment 3: Practical Advantage of Reducing Bursts (3 to 2) When SC Outperforms JC Under the \SI{6}{ms} Cap}
+\begin{reviewercomment}
+``Table 2 shows that under the 6-ms budget, SC achieves higher joint-resolution rates than JC at both Point A (99.7\% versus 98.0\%) and Point B (99.0\% versus 97.0\%). SC also has lower unit costs in both cases. The authors should clarify why reducing transmission bursts constitutes a practical advantage when measured task-level outcomes do not improve.''
+\end{reviewercomment}
+
+\textbf{Response:} We revised the Abstract, Section~IV (\emph{Co-packaging versus separate extended advertising}), and Section~V to state this trade-off transparently without overclaiming task-level gains:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt,topsep=2pt]
+  \item \textbf{Transparent statement of SC's advantage:} We explicitly state that co-packaging showed no consistent joint-resolution advantage over co-channel SC (all four paired joint-resolution intervals cross zero), and that SC achieved higher joint-resolution point estimates and lower pooled unit waveform cost under the \SI{6}{ms} cap at both Point~A (\num{4960.5} vs.\ \num{5044.9}\,\si{\micro\second}/task) and Point~B (\num{5624.2} vs.\ \num{5740.2}\,\si{\micro\second}/task), whereas JC had the lower observed cost at Point~B under $K{=}1$ (\num{2339.5} vs.\ \num{2577.8}\,\si{\micro\second}/task).
+  \item \textbf{Bounded structural benefit:} We clarify that at equal single-attempt submitted waveform duration, merging the two data-bearing submissions of co-channel SC into one continuous secondary waveform (reducing total bursts per attempt from three to two) provides \emph{structural} benefits: removing one burst scheduling event and the intervening gap between the two data bursts, and fixing the deterministic $400{+}8b\,\si{\micro\second}$ intra-packet separation between protocol starts. Because both SC data bursts already transmit at \SI{2410}{MHz}, we explicitly state that \emph{no additional local-oscillator retuning gain is attributed to JC}. We also note structurally that JC's BLE outer CRC-24 covers the longer composite payload ($179$ or \SI{205}{B} vs.\ $43$ or \SI{69}{B} in SC) and report the $K{=}1$ shift toward fewer \texttt{ble\_only} and more \texttt{neither} outcomes (Figure~2a), while noting that packet-level outcomes do not localize bit errors within frames.
+\end{itemize}
+
+\subsubsection*{Comment 4: Intra-Packet Marker Offsets vs.\ Receiver-to-Receiver Timing Errors and Coordinated Control}
+\begin{reviewercomment}
+``Table 1 verifies deterministic marker offsets of 400+8b $\mu$s using shared IQ recordings. However, these measurements characterize intra-packet waveform timing rather than synchronized execution across independent receivers. Section IV also acknowledges uncalibrated external clocks. The authors should quantify receiver-to-receiver timing errors using a common reference before extending the results to coordinated control.''
+\end{reviewercomment}
+
+\textbf{Response:} We fully agree that shared-IQ marker offsets characterize intra-packet waveform geometry rather than synchronized execution across independent receivers, and that our dual-HackRF testbed lacks a calibrated common hardware reference or observable execution events. Rather than claiming coordinated execution, we strictly bounded the paper to independent command delivery, validation, and local sample-clock reference tracking:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt,topsep=2pt]
+  \item \textbf{Tightened scope throughout (Abstract, Section~I, Table~1):} Section~I explicitly states that we evaluate control by independent command validation within scheduled attempts without claiming a clock-synchronization algorithm. Table~1's footnote explicitly notes that the shared-IQ medians validate $400{+}8b\,\si{\micro\second}$, \emph{not} cross-device clock error.
+  \item \textbf{Consolidated local-clock timing results (Section~IV, paragraph~1):} Wired local-timing evidence is scoped strictly to each receiver's own sample clock: in the undisturbed wired run, each receiver covered $24/24$ held-out probes with median/95th-percentile absolute slot-prediction errors of $0.223/0.318\text{ ms}$ (BLE) and $0.129/0.295\text{ ms}$ (IEEE 802.15.4); two unilateral disconnect runs each recovered their single in-schedule loss ($19/24$ probes covered on the disrupted side); and $0/6$ tasks per run qualified for timed software processing without an external reference bound.
+  \item \textbf{Explicit deadline-status and hardware boundaries (Section~V):} Section~V explicitly reports that with independent sample clocks and no calibrated external reference bound, deadline status is \texttt{unknown} for the \num{2730} jointly resolved tasks in the \num{3600}-task batch ($870$ unresolved) and the $627$ in the \num{900}-task diagnostic batch under the original rule ($273$ unresolved), and states clearly that measuring cross-device execution timing requires a calibrated common reference and observable execution events. We likewise preserve explicit boundaries on the baseband waveform-cost proxy (excluding silence, tuning, RF energy, and latency), pre-shared $b$, and fixed-secondary SDR geometry.
+\end{itemize}
+
+\vspace{6pt}
+Thank you for considering the revised manuscript.
+
+\vspace{8pt}
+\noindent Sincerely,\\
+Zhixue Ji\\
+University of Electronic Science and Technology of China
+
+\end{document}

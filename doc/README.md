@@ -1,10 +1,11 @@
 # 文档导航
 
-更新于 2026-11-30。逐轮记录见[实验索引](../python/experiments/index.md)。
+更新于 2026-12-03。逐轮记录见[实验索引](../python/experiments/index.md)。
 
 ## 硕士研究
 
-- **研究范围与新增实验**按[硕士论文大纲](thesis/master_thesis_outline_20261130.md)推进。新增实验从 Run 3001 起，具体方案和结果汇总放在 `doc/thesis/`，逐轮配置、日志和分析放在 `python/experiments/`。
+- **研究范围与新增实验**按[硕士论文大纲](thesis/master_thesis_outline_20261130.md)推进。新增实验从 Run 3001 起（`M1–M4`），具体方案和结果汇总放在 `doc/thesis/`，逐轮配置、日志和分析放在 `python/experiments/`。
+- **台架校准记录**：[双 HackRF 共时钟与 P28 硬件触发对齐校准](thesis/dual_hackrf_hw_sync_calibration_20261203.md)（2026-12-03，2480 MHz、4 Msps 双收五轮中位偏置的轮间峰峰值为 0.196 µs）。
 - **实验与代码约束**见[项目指引](../AGENTS.md)。引用既有实验或前作时，从下方会议冻结证据和历史实验查证。
 - **分支、工作树和 Run ID 分工**见[工作流隔离记录](paper/master_thesis_and_repo_organization_plan_20261130.md)。
 

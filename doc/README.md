@@ -1,8 +1,11 @@
 # 文档导航
 
-更新于 2026-12-03。逐轮记录见[实验索引](../python/experiments/index.md)。
+更新于 2026-12-04。逐轮记录见[实验索引](../python/experiments/index.md)。
 
 ## 硕士研究
+
+- [阶段①联合开发计划书](thesis/phase1_joint_development_plan_20261204.md)给出 M1 硬件与解码器两步校准、M2 中间组布局与速率预检、M4 稀疏信标节拍、L2 可配扰动及双端联调验收要求。
+- [硕士实验执行计划](thesis/master_thesis_experiment_execution_plan_20261204.md)规定收发功能确认、固件与采集版本冻结、M1–M4 连续实验及数据验收顺序。
 
 - **研究范围与新增实验**按[硕士论文大纲](thesis/master_thesis_outline_20261130.md)推进。新增实验从 Run 3001 起（`M1–M4`），具体方案和结果汇总放在 `doc/thesis/`，逐轮配置、日志和分析放在 `python/experiments/`。
 - **台架校准记录**：[双 HackRF 共时钟与 P28 硬件触发对齐校准](thesis/dual_hackrf_hw_sync_calibration_20261203.md)（2026-12-03，2480 MHz、4 Msps 双收五轮中位偏置的轮间峰峰值为 0.196 µs）。

@@ -8,6 +8,8 @@
 
 从[文档导航](doc/README.md)查阅硕士研究、会议冻结证据和历史实验。当前研究范围与新增实验见[硕士论文大纲](doc/thesis/master_thesis_outline_20261130.md)，协议字段见 [UC1/C3 设计基准](doc/reference/unified_compact_protocol_proposal.md)。
 
+当前硕士实验进入阶段①收发联合开发。按[阶段①计划书](doc/thesis/phase1_joint_development_plan_20261204.md)先对齐配置、波形、双机触发及评分接口；板端与接收端通过实机短测并冻结版本后，按[实验执行计划](doc/thesis/master_thesis_experiment_execution_plan_20261204.md)连续采集 M1–M4。
+
 常用工作流有两类：
 
 - Python 端离线生成 IQ/C 头文件，用于分析、SDK 集成或 HackRF/接收链路验证。

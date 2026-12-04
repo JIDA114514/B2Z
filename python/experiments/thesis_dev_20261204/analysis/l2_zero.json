@@ -1,0 +1,22 @@
+{
+  "run": "../run_3075",
+  "calibration": "l1_fit/summary.json",
+  "seed": 42,
+  "clocks": {
+    "ble": {},
+    "ieee": {}
+  },
+  "policy": {
+    "mode": "local",
+    "local_margin_us": 500.0,
+    "drift_bound_ppm": 50.0,
+    "side_tolerance_us": {
+      "ble": 5000.0,
+      "ieee": 5000.0
+    }
+  },
+  "required_sides": [
+    "ble",
+    "ieee"
+  ]
+}

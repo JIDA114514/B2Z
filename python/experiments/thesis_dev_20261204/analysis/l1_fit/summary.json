@@ -1,0 +1,253 @@
+{
+  "schema": "b2z_l1_calibration_v1",
+  "binding": {
+    "sample_rate": 4000000,
+    "ble_serial": "000000000000000017c467dc2926a0c3",
+    "ieee_serial": "000000000000000017c467dc3348a6c3",
+    "clock_master_serial": "000000000000000017c467dc3348a6c3",
+    "lna": 32,
+    "vga": 20,
+    "center_hz": 2410000000,
+    "sign_convention": "ieee_minus_ble"
+  },
+  "correlation": {
+    "dc_block_hz": 1000,
+    "search_radius_samples": 16,
+    "min_correlation": 0.7
+  },
+  "fit_run_ids": [
+    3079
+  ],
+  "holdout_run_ids": [
+    3077
+  ],
+  "input_hashes": {
+    "3079": "7aecb72187657e0cfe83fe2b89a475f4bad0bd4000da0a7d55c4c17b077234e0",
+    "3077": "feb866dcd58d80e6800d5aae79783842eb4bccde2e9566897fa142754f67b807"
+  },
+  "decoder_settings": {
+    "ble": {
+      "dc_block_hz": 1000.0,
+      "sync_threshold": 0.84,
+      "timing_retry": true,
+      "channel_cutoff_hz": 850000
+    },
+    "ieee": {
+      "dc_block_hz": 1000.0,
+      "cutoff_hz": 700000,
+      "cfo_hz": 0,
+      "demod": "phase",
+      "symbol_order": "project",
+      "soft_retry": true,
+      "preamble_max_distance": 80
+    }
+  },
+  "rows": [
+    {
+      "run_id": 3079,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 22078746,
+      "end_sample": 22085746,
+      "delay_us": 0.032654326409101486,
+      "correlation": 0.9603065252304077
+    },
+    {
+      "run_id": 3079,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 34078600,
+      "end_sample": 34085600,
+      "delay_us": 0.020249703899025917,
+      "correlation": 0.9544467926025391
+    },
+    {
+      "run_id": 3079,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 58078010,
+      "end_sample": 58085010,
+      "delay_us": 0.0322277806699276,
+      "correlation": 0.9647149443626404
+    },
+    {
+      "run_id": 3079,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 70077884,
+      "end_sample": 70084884,
+      "delay_us": 0.027241623029112816,
+      "correlation": 0.9651053547859192
+    },
+    {
+      "run_id": 3079,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 10,
+      "delay_us": 0.25,
+      "known_spacing_us": 400.0,
+      "known_spacing_evidence": "UC1 JC b=0 fixed layout (400 + 8*0) us verified by firmware byte offsets"
+    },
+    {
+      "run_id": 3079,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 16,
+      "delay_us": 0.0,
+      "known_spacing_us": 400.0,
+      "known_spacing_evidence": "UC1 JC b=0 fixed layout (400 + 8*0) us verified by firmware byte offsets"
+    },
+    {
+      "run_id": 3079,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 28,
+      "delay_us": 0.0,
+      "known_spacing_us": 400.0,
+      "known_spacing_evidence": "UC1 JC b=0 fixed layout (400 + 8*0) us verified by firmware byte offsets"
+    },
+    {
+      "run_id": 3079,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 34,
+      "delay_us": 0.0,
+      "known_spacing_us": 400.0,
+      "known_spacing_evidence": "UC1 JC b=0 fixed layout (400 + 8*0) us verified by firmware byte offsets"
+    },
+    {
+      "run_id": 3077,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 5820686,
+      "end_sample": 5827686,
+      "delay_us": 0.0927460789680481,
+      "correlation": 0.9519895911216736
+    },
+    {
+      "run_id": 3077,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 6300732,
+      "end_sample": 6307732,
+      "delay_us": 0.10054366290569305,
+      "correlation": 0.9502921104431152
+    },
+    {
+      "run_id": 3077,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 6780770,
+      "end_sample": 6787770,
+      "delay_us": 0.09111395478248596,
+      "correlation": 0.9510142207145691
+    },
+    {
+      "run_id": 3077,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 7260678,
+      "end_sample": 7267678,
+      "delay_us": 0.0929318517446518,
+      "correlation": 0.9525614976882935
+    },
+    {
+      "run_id": 3077,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 7740748,
+      "end_sample": 7747748,
+      "delay_us": 0.09404747933149338,
+      "correlation": 0.9529001116752625
+    },
+    {
+      "run_id": 3077,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 8220914,
+      "end_sample": 8227914,
+      "delay_us": 0.09364735335111618,
+      "correlation": 0.9517677426338196
+    },
+    {
+      "run_id": 3077,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 10,
+      "delay_us": 0.25,
+      "known_spacing_us": 400.0,
+      "known_spacing_evidence": "UC1 JC b=0 fixed layout (400 + 8*0) us verified by firmware byte offsets"
+    },
+    {
+      "run_id": 3077,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 11,
+      "delay_us": 0.25,
+      "known_spacing_us": 400.0,
+      "known_spacing_evidence": "UC1 JC b=0 fixed layout (400 + 8*0) us verified by firmware byte offsets"
+    },
+    {
+      "run_id": 3077,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 12,
+      "delay_us": 0.0,
+      "known_spacing_us": 400.0,
+      "known_spacing_evidence": "UC1 JC b=0 fixed layout (400 + 8*0) us verified by firmware byte offsets"
+    },
+    {
+      "run_id": 3077,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 13,
+      "delay_us": 0.0,
+      "known_spacing_us": 400.0,
+      "known_spacing_evidence": "UC1 JC b=0 fixed layout (400 + 8*0) us verified by firmware byte offsets"
+    },
+    {
+      "run_id": 3077,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 14,
+      "delay_us": 0.0,
+      "known_spacing_us": 400.0,
+      "known_spacing_evidence": "UC1 JC b=0 fixed layout (400 + 8*0) us verified by firmware byte offsets"
+    },
+    {
+      "run_id": 3077,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 15,
+      "delay_us": 0.25,
+      "known_spacing_us": 400.0,
+      "known_spacing_evidence": "UC1 JC b=0 fixed layout (400 + 8*0) us verified by firmware byte offsets"
+    }
+  ],
+  "hardware_offset_us": 0.029734701849520206,
+  "decoder_offset_us": 0.0,
+  "hardware_holdout": {
+    "n": 6,
+    "mean_us": 0.0644370283310612,
+    "sd_us": 0.0032806007464184534,
+    "median_us": 0.06355490069836378,
+    "abs_p50_us": 0.06355490069836378,
+    "abs_p95_us": 0.06918491516262293,
+    "abs_p99_us": 0.07048415187746286,
+    "min_us": 0.061379252932965755,
+    "max_us": 0.07080896105617285
+  },
+  "decoder_holdout": {
+    "n": 6,
+    "mean_us": 0.125,
+    "sd_us": 0.13693063937629152,
+    "median_us": 0.125,
+    "abs_p50_us": 0.125,
+    "abs_p95_us": 0.25,
+    "abs_p99_us": 0.25,
+    "min_us": 0.0,
+    "max_us": 0.25
+  },
+  "analysis": "l1-calibrate",
+  "spec_sha256": "570ceecaebbbca801e3f9d9da9b20414a5676a8cbd4738d002d59ca4a29552c9"
+}

@@ -1,0 +1,207 @@
+{
+  "schema": "b2z_live_control_v1",
+  "side": "zigbee",
+  "n5_registration": null,
+  "uc1_config": {
+    "schema": "b2z_thesis_config_v1",
+    "profile": "sparse",
+    "layout": {
+      "run_id": 3075,
+      "mode": "JC",
+      "period_ms": 500,
+      "ble_extra": 0,
+      "ieee_extra": 0,
+      "ble_channel": 3,
+      "ieee_channel": 12,
+      "marker_offset_valid": true,
+      "ble_application": true,
+      "secondary_payload_bytes": 179,
+      "manufacturer_ad_length": null,
+      "mapped_offset": 43,
+      "marker_offset_us": 400
+    },
+    "tasks": [
+      {
+        "command_id": 1,
+        "first_slot": 10,
+        "attempts": 2,
+        "valid_until_ms": 7000,
+        "execute_at_ms": 8000,
+        "ble_target": 1,
+        "ble_opcode": 1,
+        "ble_arg": 1,
+        "zigbee_target": 2,
+        "zigbee_opcode": 1,
+        "zigbee_arg": 2
+      },
+      {
+        "command_id": 2,
+        "first_slot": 34,
+        "attempts": 2,
+        "valid_until_ms": 19000,
+        "execute_at_ms": 20000,
+        "ble_target": 1,
+        "ble_opcode": 1,
+        "ble_arg": 2,
+        "zigbee_target": 2,
+        "zigbee_opcode": 1,
+        "zigbee_arg": 3
+      },
+      {
+        "command_id": 3,
+        "first_slot": 58,
+        "attempts": 2,
+        "valid_until_ms": 31000,
+        "execute_at_ms": 32000,
+        "ble_target": 1,
+        "ble_opcode": 1,
+        "ble_arg": 3,
+        "zigbee_target": 2,
+        "zigbee_opcode": 1,
+        "zigbee_arg": 4
+      },
+      {
+        "command_id": 4,
+        "first_slot": 82,
+        "attempts": 2,
+        "valid_until_ms": 43000,
+        "execute_at_ms": 44000,
+        "ble_target": 1,
+        "ble_opcode": 1,
+        "ble_arg": 4,
+        "zigbee_target": 2,
+        "zigbee_opcode": 1,
+        "zigbee_arg": 5
+      }
+    ],
+    "source_manifest_sha256": "153a1c6eace47ef520ef53d48ffb8c8ddce0a95c67ad10e44188181c9930e1e4"
+  },
+  "run_id": 3075,
+  "sender_id": "configured_board",
+  "receiver_status": "complete",
+  "observation_mode": "offline_sample_replay",
+  "target_ids": [
+    2
+  ],
+  "accept_broadcast": false,
+  "external_reference_bound_ms": null,
+  "reference_bound_status": "not supplied; timed commands denied",
+  "event_counts": {
+    "registration": 1,
+    "decoded": 12,
+    "clock_updated": 12,
+    "rejected": 6
+  },
+  "reasons": {
+    "time_quality_insufficient": 6
+  },
+  "tasks": [
+    {
+      "run_id": 3075,
+      "command_id": 1,
+      "target_id": 2,
+      "opcode": 1,
+      "arg": 2,
+      "decoded_packets": 2,
+      "unique_slots": 2,
+      "duplicate_attempts": 0,
+      "first_decoded_sample": 22216704,
+      "last_decoded_sample": 24182784,
+      "accepted_sample": null,
+      "target_sample": null,
+      "processed_sample": null,
+      "processing_lateness_ms": null,
+      "status": "rejected",
+      "last_rejection_reason": "time_quality_insufficient",
+      "cancellation_reason": null
+    },
+    {
+      "run_id": 3075,
+      "command_id": 2,
+      "target_id": 2,
+      "opcode": 1,
+      "arg": 3,
+      "decoded_packets": 2,
+      "unique_slots": 2,
+      "duplicate_attempts": 0,
+      "first_decoded_sample": 70189056,
+      "last_decoded_sample": 72220672,
+      "accepted_sample": null,
+      "target_sample": null,
+      "processed_sample": null,
+      "processing_lateness_ms": null,
+      "status": "rejected",
+      "last_rejection_reason": "time_quality_insufficient",
+      "cancellation_reason": null
+    },
+    {
+      "run_id": 3075,
+      "command_id": 3,
+      "target_id": 2,
+      "opcode": 1,
+      "arg": 4,
+      "decoded_packets": 1,
+      "unique_slots": 1,
+      "duplicate_attempts": 0,
+      "first_decoded_sample": 120193024,
+      "last_decoded_sample": 120193024,
+      "accepted_sample": null,
+      "target_sample": null,
+      "processed_sample": null,
+      "processing_lateness_ms": null,
+      "status": "rejected",
+      "last_rejection_reason": "time_quality_insufficient",
+      "cancellation_reason": null
+    },
+    {
+      "run_id": 3075,
+      "command_id": 4,
+      "target_id": 2,
+      "opcode": 1,
+      "arg": 5,
+      "decoded_packets": 1,
+      "unique_slots": 1,
+      "duplicate_attempts": 0,
+      "first_decoded_sample": 168165376,
+      "last_decoded_sample": 168165376,
+      "accepted_sample": null,
+      "target_sample": null,
+      "processed_sample": null,
+      "processing_lateness_ms": null,
+      "status": "rejected",
+      "last_rejection_reason": "time_quality_insufficient",
+      "cancellation_reason": null
+    }
+  ],
+  "engine": {
+    "side": "zigbee",
+    "run_id": 3075,
+    "current_sample": 252000000,
+    "clock": {
+      "model_version": 12,
+      "training_packets": 12,
+      "latest_ref_ms": 49000,
+      "training_span_ms": 44000,
+      "rate_fitted": true,
+      "rate_ppm": -18.54939113654641,
+      "residual_ms": 0.20757510147988797
+    },
+    "task_status": {},
+    "conflicted_tasks": [],
+    "software_state": {},
+    "software_triggers": []
+  },
+  "generated_utc": "2026-12-04T06:30:44.934881+00:00",
+  "files": {
+    "control_events": "/tmp/phase2_runs/run_3075/decode/ieee/rx.control.events.jsonl",
+    "control_tasks": "/tmp/phase2_runs/run_3075/decode/ieee/rx.control.tasks.csv",
+    "control_summary": "/tmp/phase2_runs/run_3075/decode/ieee/rx.control.summary.json",
+    "control_report": "/tmp/phase2_runs/run_3075/decode/ieee/rx.control.report.md"
+  },
+  "limitations": [
+    "one receiver's software events only",
+    "IQ sample progress is not a calibrated host or RF timestamp",
+    "offline events are simulated; live host timestamps include processing latency",
+    "no cross-device execution error or physical actuator measurement"
+  ]
+}

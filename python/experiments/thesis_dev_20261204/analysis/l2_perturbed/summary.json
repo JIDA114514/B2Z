@@ -1,0 +1,765 @@
+{
+  "run_id": 3075,
+  "block": null,
+  "policy": {
+    "mode": "local",
+    "local_margin_us": 500.0,
+    "drift_bound_ppm": 100.0,
+    "side_tolerance_us": {
+      "ble": 5000.0,
+      "ieee": 5000.0
+    }
+  },
+  "required_side_quality": {
+    "ble": {
+      "planned": 4,
+      "decoded": 4,
+      "no_prediction": 4,
+      "no_truth": 4,
+      "gated_out": 4
+    },
+    "ieee": {
+      "planned": 4,
+      "decoded": 4,
+      "no_prediction": 4,
+      "no_truth": 4,
+      "gated_out": 4
+    }
+  },
+  "manifest_sha256": "153a1c6eace47ef520ef53d48ffb8c8ddce0a95c67ad10e44188181c9930e1e4",
+  "evidence": "controlled_timestamp_replay",
+  "required_sides": [
+    "ble",
+    "ieee"
+  ],
+  "cross_tolerance_us": null,
+  "rows": [
+    {
+      "command_id": 1,
+      "execute_at_ms": 8000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 10,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 22218214.8352,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 11,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 24181174.74186714,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "command_id": 2,
+      "execute_at_ms": 20000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "masked",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 35,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 72159208.37884821,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "masked",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 35,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 72216595.96173611,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "command_id": 3,
+      "execute_at_ms": 32000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "recovery",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 59,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 120199835.58144002,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "recovery",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 59,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 120186212.29962833,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "command_id": 4,
+      "execute_at_ms": 44000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "recovery",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 83,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 168175065.92256,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "recovery",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 83,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 168155685.9585083,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    }
+  ],
+  "outcomes": {
+    "rejected": 4
+  },
+  "target_truth_source": "held-out observed RF marker at the target slot",
+  "held_out_slots": [
+    16,
+    40,
+    64,
+    88
+  ],
+  "transforms": {
+    "ble": {
+      "initial_samples": 400.0,
+      "initial_ppm": 50.0,
+      "delta_ppm": 10.0,
+      "ramp_start": 40000000.0,
+      "ramp_end": 120000000.0
+    },
+    "ieee": {
+      "initial_samples": -400.0,
+      "initial_ppm": -50.0,
+      "delta_ppm": -10.0,
+      "ramp_start": 40000000.0,
+      "ramp_end": 120000000.0
+    }
+  },
+  "sides": {
+    "ble": {
+      "decisions": {
+        "1": [
+          {
+            "slot": 10,
+            "accepted": false,
+            "reason": "no_prediction",
+            "available_local_sample": 22218214.8352,
+            "local_prediction": null,
+            "state": "acquiring",
+            "phase": "tracking",
+            "target_update_age_ms": null,
+            "local_envelope_us": null,
+            "model_version": 0,
+            "training_slots": []
+          }
+        ],
+        "2": [
+          {
+            "slot": 34,
+            "accepted": false,
+            "reason": "no_prediction",
+            "available_local_sample": 70193022.4139939,
+            "local_prediction": null,
+            "state": "acquiring",
+            "phase": "masked",
+            "target_update_age_ms": null,
+            "local_envelope_us": null,
+            "model_version": 0,
+            "training_slots": []
+          },
+          {
+            "slot": 35,
+            "accepted": false,
+            "reason": "no_prediction",
+            "available_local_sample": 72159208.37884821,
+            "local_prediction": null,
+            "state": "acquiring",
+            "phase": "masked",
+            "target_update_age_ms": null,
+            "local_envelope_us": null,
+            "model_version": 0,
+            "training_slots": []
+          }
+        ],
+        "3": [
+          {
+            "slot": 58,
+            "accepted": false,
+            "reason": "no_prediction",
+            "available_local_sample": 118168097.8957563,
+            "local_prediction": null,
+            "state": "acquiring",
+            "phase": "recovery",
+            "target_update_age_ms": null,
+            "local_envelope_us": null,
+            "model_version": 0,
+            "training_slots": []
+          },
+          {
+            "slot": 59,
+            "accepted": false,
+            "reason": "no_prediction",
+            "available_local_sample": 120199835.58144002,
+            "local_prediction": null,
+            "state": "acquiring",
+            "phase": "recovery",
+            "target_update_age_ms": null,
+            "local_envelope_us": null,
+            "model_version": 0,
+            "training_slots": []
+          }
+        ],
+        "4": [
+          {
+            "slot": 83,
+            "accepted": false,
+            "reason": "no_prediction",
+            "available_local_sample": 168175065.92256,
+            "local_prediction": null,
+            "state": "acquiring",
+            "phase": "recovery",
+            "target_update_age_ms": null,
+            "local_envelope_us": null,
+            "model_version": 0,
+            "training_slots": []
+          }
+        ]
+      },
+      "transitions": [],
+      "update_counts": {
+        "candidate_accumulating": 7,
+        "masked_update": 4,
+        "candidate_interval_not_due": 1
+      }
+    },
+    "ieee": {
+      "decisions": {
+        "1": [
+          {
+            "slot": 10,
+            "accepted": false,
+            "reason": "no_prediction",
+            "available_local_sample": 22215193.04586714,
+            "local_prediction": null,
+            "state": "acquiring",
+            "phase": "tracking",
+            "target_update_age_ms": null,
+            "local_envelope_us": null,
+            "model_version": 0,
+            "training_slots": []
+          },
+          {
+            "slot": 11,
+            "accepted": false,
+            "reason": "no_prediction",
+            "available_local_sample": 24181174.74186714,
+            "local_prediction": null,
+            "state": "acquiring",
+            "phase": "tracking",
+            "target_update_age_ms": null,
+            "local_envelope_us": null,
+            "model_version": 0,
+            "training_slots": []
+          }
+        ],
+        "2": [
+          {
+            "slot": 34,
+            "accepted": false,
+            "reason": "no_prediction",
+            "available_local_sample": 70185089.4670737,
+            "local_prediction": null,
+            "state": "acquiring",
+            "phase": "tracking",
+            "target_update_age_ms": null,
+            "local_envelope_us": null,
+            "model_version": 0,
+            "training_slots": []
+          },
+          {
+            "slot": 35,
+            "accepted": false,
+            "reason": "no_prediction",
+            "available_local_sample": 72216595.96173611,
+            "local_prediction": null,
+            "state": "acquiring",
+            "phase": "tracking",
+            "target_update_age_ms": null,
+            "local_envelope_us": null,
+            "model_version": 0,
+            "training_slots": []
+          }
+        ],
+        "3": [
+          {
+            "slot": 59,
+            "accepted": false,
+            "reason": "no_prediction",
+            "available_local_sample": 120186212.29962833,
+            "local_prediction": null,
+            "state": "acquiring",
+            "phase": "tracking",
+            "target_update_age_ms": null,
+            "local_envelope_us": null,
+            "model_version": 0,
+            "training_slots": []
+          }
+        ],
+        "4": [
+          {
+            "slot": 83,
+            "accepted": false,
+            "reason": "no_prediction",
+            "available_local_sample": 168155685.9585083,
+            "local_prediction": null,
+            "state": "acquiring",
+            "phase": "tracking",
+            "target_update_age_ms": null,
+            "local_envelope_us": null,
+            "model_version": 0,
+            "training_slots": []
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "previous": "acquiring",
+          "state": "tracking",
+          "local_sample": 168155685.9585083,
+          "model_version": 1,
+          "training_packets": 8,
+          "latest_ref_ms": 41500,
+          "training_span_ms": 36500,
+          "rate_fitted": true,
+          "rate_ppm": -73.59953309149515,
+          "residual_ms": 0.20648054330796003,
+          "observation_state": "tracking",
+          "segment": 0,
+          "training_slots": [
+            10,
+            18,
+            34,
+            42,
+            50,
+            59,
+            66,
+            83
+          ],
+          "processing_sample": 168155685.9585083,
+          "candidate_slots": [],
+          "first_recovery_sample": null,
+          "last_update_sample": 168155685.9585083,
+          "update_age_ms": 5.388241388485767,
+          "sample_delta": 21551.379265725613,
+          "reference_quality": "uncalibrated"
+        },
+        {
+          "previous": "tracking",
+          "state": "holdover",
+          "local_sample": 176399599.88106716,
+          "model_version": 1,
+          "training_packets": 8,
+          "latest_ref_ms": 41500,
+          "training_span_ms": 36500,
+          "rate_fitted": true,
+          "rate_ppm": -73.59953309149515,
+          "residual_ms": 0.20648054330796003,
+          "observation_state": "holdover",
+          "segment": 0,
+          "training_slots": [
+            10,
+            18,
+            34,
+            42,
+            50,
+            59,
+            66,
+            83
+          ],
+          "processing_sample": 176399599.88106716,
+          "candidate_slots": [],
+          "first_recovery_sample": null,
+          "last_update_sample": 168155685.9585083,
+          "update_age_ms": 2066.5184202469973,
+          "sample_delta": 8265465.30182457,
+          "reference_quality": "uncalibrated"
+        },
+        {
+          "previous": "holdover",
+          "state": "tracking",
+          "local_sample": 182179548.47626835,
+          "model_version": 2,
+          "training_packets": 8,
+          "latest_ref_ms": 45000,
+          "training_span_ms": 36000,
+          "rate_fitted": true,
+          "rate_ppm": -72.72124246748834,
+          "residual_ms": 0.21063122684881092,
+          "observation_state": "tracking",
+          "segment": 0,
+          "training_slots": [
+            18,
+            34,
+            42,
+            50,
+            59,
+            66,
+            83,
+            90
+          ],
+          "processing_sample": 182179548.47626835,
+          "candidate_slots": [],
+          "first_recovery_sample": null,
+          "last_update_sample": 182179548.47626835,
+          "update_age_ms": 11.590198979909474,
+          "sample_delta": 46357.424504965544,
+          "reference_quality": "uncalibrated"
+        },
+        {
+          "previous": "tracking",
+          "state": "holdover",
+          "local_sample": 190399599.88106716,
+          "model_version": 2,
+          "training_packets": 8,
+          "latest_ref_ms": 45000,
+          "training_span_ms": 36000,
+          "rate_fitted": true,
+          "rate_ppm": -72.72124246748834,
+          "residual_ms": 0.21063122684881092,
+          "observation_state": "holdover",
+          "segment": 0,
+          "training_slots": [
+            18,
+            34,
+            42,
+            50,
+            59,
+            66,
+            83,
+            90
+          ],
+          "processing_sample": 190399599.88106716,
+          "candidate_slots": [],
+          "first_recovery_sample": null,
+          "last_update_sample": 182179548.47626835,
+          "update_age_ms": 2066.7525041359186,
+          "sample_delta": 8266408.829303771,
+          "reference_quality": "uncalibrated"
+        },
+        {
+          "previous": "holdover",
+          "state": "tracking",
+          "local_sample": 198169373.02922833,
+          "model_version": 3,
+          "training_packets": 8,
+          "latest_ref_ms": 49000,
+          "training_span_ms": 32000,
+          "rate_fitted": true,
+          "rate_ppm": -76.1274147867974,
+          "residual_ms": 0.21776280078291893,
+          "observation_state": "tracking",
+          "segment": 0,
+          "training_slots": [
+            34,
+            42,
+            50,
+            59,
+            66,
+            83,
+            90,
+            98
+          ],
+          "processing_sample": 198169373.02922833,
+          "candidate_slots": [],
+          "first_recovery_sample": null,
+          "last_update_sample": 198169373.02922833,
+          "update_age_ms": 9.444650461024139,
+          "sample_delta": 37775.72585684061,
+          "reference_quality": "uncalibrated"
+        },
+        {
+          "previous": "tracking",
+          "state": "holdover",
+          "local_sample": 206399599.88106716,
+          "model_version": 3,
+          "training_packets": 8,
+          "latest_ref_ms": 49000,
+          "training_span_ms": 32000,
+          "rate_fitted": true,
+          "rate_ppm": -76.1274147867974,
+          "residual_ms": 0.21776280078291893,
+          "observation_state": "holdover",
+          "segment": 0,
+          "training_slots": [
+            34,
+            42,
+            50,
+            59,
+            66,
+            83,
+            90,
+            98
+          ],
+          "processing_sample": 206399599.88106716,
+          "candidate_slots": [],
+          "first_recovery_sample": null,
+          "last_update_sample": 198169373.02922833,
+          "update_age_ms": 2067.1580118193015,
+          "sample_delta": 8268002.577695668,
+          "reference_quality": "uncalibrated"
+        },
+        {
+          "previous": "holdover",
+          "state": "stale",
+          "local_sample": 238399599.88106716,
+          "model_version": 3,
+          "training_packets": 8,
+          "latest_ref_ms": 49000,
+          "training_span_ms": 32000,
+          "rate_fitted": true,
+          "rate_ppm": -76.1274147867974,
+          "residual_ms": 0.21776280078291893,
+          "observation_state": "stale",
+          "segment": 0,
+          "training_slots": [
+            34,
+            42,
+            50,
+            59,
+            66,
+            83,
+            90,
+            98
+          ],
+          "processing_sample": 238399599.88106716,
+          "candidate_slots": [],
+          "first_recovery_sample": null,
+          "last_update_sample": 198169373.02922833,
+          "update_age_ms": 10067.767077504192,
+          "sample_delta": 40268002.57769567,
+          "reference_quality": "uncalibrated"
+        }
+      ],
+      "update_counts": {
+        "candidate_accumulating": 7,
+        "candidate_interval_not_due": 2,
+        "clock_updated": 3
+      }
+    }
+  },
+  "calibration_sha256": "27f881c192e05019a5a2b37b21147230d55653b88fa01a5cf4f36ea894e9d981",
+  "error_us_by_side_and_phase": {
+    "ble": {
+      "tracking": {
+        "n": 0,
+        "mean_us": null,
+        "sd_us": null,
+        "median_us": null,
+        "abs_p50_us": null,
+        "abs_p95_us": null,
+        "abs_p99_us": null,
+        "min_us": null,
+        "max_us": null
+      },
+      "masked": {
+        "n": 0,
+        "mean_us": null,
+        "sd_us": null,
+        "median_us": null,
+        "abs_p50_us": null,
+        "abs_p95_us": null,
+        "abs_p99_us": null,
+        "min_us": null,
+        "max_us": null
+      },
+      "recovery": {
+        "n": 0,
+        "mean_us": null,
+        "sd_us": null,
+        "median_us": null,
+        "abs_p50_us": null,
+        "abs_p95_us": null,
+        "abs_p99_us": null,
+        "min_us": null,
+        "max_us": null
+      }
+    },
+    "ieee": {
+      "tracking": {
+        "n": 0,
+        "mean_us": null,
+        "sd_us": null,
+        "median_us": null,
+        "abs_p50_us": null,
+        "abs_p95_us": null,
+        "abs_p99_us": null,
+        "min_us": null,
+        "max_us": null
+      },
+      "masked": {
+        "n": 0,
+        "mean_us": null,
+        "sd_us": null,
+        "median_us": null,
+        "abs_p50_us": null,
+        "abs_p95_us": null,
+        "abs_p99_us": null,
+        "min_us": null,
+        "max_us": null
+      },
+      "recovery": {
+        "n": 0,
+        "mean_us": null,
+        "sd_us": null,
+        "median_us": null,
+        "abs_p50_us": null,
+        "abs_p95_us": null,
+        "abs_p99_us": null,
+        "min_us": null,
+        "max_us": null
+      }
+    }
+  },
+  "scoped_phase_counts": {
+    "ble": {
+      "tracking/rejected": 1,
+      "masked/rejected": 1,
+      "recovery/rejected": 2
+    },
+    "ieee": {
+      "tracking/rejected": 4
+    }
+  },
+  "analysis": "l2",
+  "spec_sha256": "3cf3ecf8935cd85909fbb1e56b961adb63a87f7c14589dfd43e0310718b864b7"
+}

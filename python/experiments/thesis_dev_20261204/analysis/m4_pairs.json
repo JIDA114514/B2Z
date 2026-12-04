@@ -1,0 +1,23 @@
+{
+  "calibration": "/home/jida/Desktop/antsdr/B2Z/python/experiments/thesis_dev_20261204/analysis/l1_fit/summary.json",
+  "minimum_idle_ms": 4000,
+  "policy": {
+    "mode": "local",
+    "local_margin_us": 500.0,
+    "drift_bound_ppm": 50.0,
+    "side_tolerance_us": {
+      "ble": 5000.0,
+      "ieee": 5000.0
+    }
+  },
+  "required_sides": [
+    "ble",
+    "ieee"
+  ],
+  "pairs": [
+    {
+      "without": "run_3080",
+      "with": "run_3081"
+    }
+  ]
+}

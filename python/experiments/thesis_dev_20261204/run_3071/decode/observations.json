@@ -1,0 +1,195 @@
+{
+  "manifest_sha256": "2e905908d1efa8920305deca63f64f0c5b5a6a5e4b248339b489f1381325f71b",
+  "sample_rate": 4000000,
+  "attempts": [
+    {
+      "slot": 10,
+      "kind": "command",
+      "command_id": 1,
+      "attempt": 1,
+      "observations": {
+        "ble": null,
+        "ieee": null
+      }
+    },
+    {
+      "slot": 16,
+      "kind": "command",
+      "command_id": 2,
+      "attempt": 1,
+      "observations": {
+        "ble": {
+          "sample_start": 34077630.0,
+          "available_sample": 34144256,
+          "packet_no": 1
+        },
+        "ieee": {
+          "sample_start": 34087830.0,
+          "available_sample": 34144256,
+          "packet_no": 1
+        }
+      }
+    },
+    {
+      "slot": 22,
+      "kind": "command",
+      "command_id": 3,
+      "attempt": 1,
+      "observations": {
+        "ble": {
+          "sample_start": 46077460.0,
+          "available_sample": 46137344,
+          "packet_no": 3
+        },
+        "ieee": {
+          "sample_start": 46087672.0,
+          "available_sample": 46137344,
+          "packet_no": 2
+        }
+      }
+    },
+    {
+      "slot": 28,
+      "kind": "command",
+      "command_id": 4,
+      "attempt": 1,
+      "observations": {
+        "ble": {
+          "sample_start": 58077086.0,
+          "available_sample": 58130432,
+          "packet_no": 4
+        },
+        "ieee": {
+          "sample_start": 58087502.0,
+          "available_sample": 58130432,
+          "packet_no": 3
+        }
+      }
+    },
+    {
+      "slot": 34,
+      "kind": "command",
+      "command_id": 5,
+      "attempt": 1,
+      "observations": {
+        "ble": {
+          "sample_start": 70077236.0,
+          "available_sample": 70123520,
+          "packet_no": 5
+        },
+        "ieee": {
+          "sample_start": 70087328.0,
+          "available_sample": 70123520,
+          "packet_no": 4
+        }
+      }
+    },
+    {
+      "slot": 40,
+      "kind": "command",
+      "command_id": 6,
+      "attempt": 1,
+      "observations": {
+        "ble": {
+          "sample_start": 82077188.0,
+          "available_sample": 82116608,
+          "packet_no": 6
+        },
+        "ieee": {
+          "sample_start": 82087149.0,
+          "available_sample": 82116608,
+          "packet_no": 5
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "command_id": 1,
+      "decoded": {
+        "ble": false,
+        "ieee": false
+      },
+      "first_attempt_decoded": {
+        "ble": false,
+        "ieee": false
+      },
+      "any_same_attempt_joint": false
+    },
+    {
+      "command_id": 2,
+      "decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "first_attempt_decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "any_same_attempt_joint": true
+    },
+    {
+      "command_id": 3,
+      "decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "first_attempt_decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "any_same_attempt_joint": true
+    },
+    {
+      "command_id": 4,
+      "decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "first_attempt_decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "any_same_attempt_joint": true
+    },
+    {
+      "command_id": 5,
+      "decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "first_attempt_decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "any_same_attempt_joint": true
+    },
+    {
+      "command_id": 6,
+      "decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "first_attempt_decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "any_same_attempt_joint": true
+    }
+  ],
+  "paired_task_counts": {
+    "both": 5,
+    "ble_only": 0,
+    "ieee_only": 0,
+    "neither": 1
+  },
+  "first_attempt_paired_task_counts": {
+    "both": 5,
+    "ble_only": 0,
+    "ieee_only": 0,
+    "neither": 1
+  },
+  "same_attempt_joint_tasks": 5,
+  "ieee_decoded_tasks": 5,
+  "evidence": "independently_decoded_offline"
+}

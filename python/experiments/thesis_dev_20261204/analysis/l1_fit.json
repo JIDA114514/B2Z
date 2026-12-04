@@ -1,0 +1,91 @@
+{
+  "correlation": {
+    "dc_block_hz": 1000,
+    "search_radius_samples": 16,
+    "min_correlation": 0.7
+  },
+  "hardware": [
+    {
+      "run": "../run_3079",
+      "windows": [
+        [
+          22078746,
+          22085746
+        ],
+        [
+          34078600,
+          34085600
+        ],
+        [
+          58078010,
+          58085010
+        ],
+        [
+          70077884,
+          70084884
+        ]
+      ]
+    }
+  ],
+  "decoder": [
+    {
+      "run": "../run_3079",
+      "source_side": "ble",
+      "slots": [
+        10,
+        16,
+        28,
+        34
+      ],
+      "known_marker_spacing_us": 400.0,
+      "known_spacing_evidence": "UC1 JC b=0 fixed layout (400 + 8*0) us verified by firmware byte offsets"
+    }
+  ],
+  "hardware_holdout": [
+    {
+      "run": "../run_3077",
+      "windows": [
+        [
+          5820686,
+          5827686
+        ],
+        [
+          6300732,
+          6307732
+        ],
+        [
+          6780770,
+          6787770
+        ],
+        [
+          7260678,
+          7267678
+        ],
+        [
+          7740748,
+          7747748
+        ],
+        [
+          8220914,
+          8227914
+        ]
+      ]
+    }
+  ],
+  "decoder_holdout": [
+    {
+      "run": "../run_3077",
+      "source_side": "ble",
+      "slots": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "known_marker_spacing_us": 400.0,
+      "known_spacing_evidence": "UC1 JC b=0 fixed layout (400 + 8*0) us verified by firmware byte offsets"
+    }
+  ]
+}

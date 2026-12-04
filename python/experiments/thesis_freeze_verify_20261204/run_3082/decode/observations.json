@@ -1,0 +1,175 @@
+{
+  "manifest_sha256": "52875d88a00954f77e073ffadc1e69f56655f7df46d4aba1441a4d000c9363b8",
+  "sample_rate": 4000000,
+  "attempts": [
+    {
+      "slot": 10,
+      "kind": "command",
+      "command_id": 1,
+      "attempt": 1,
+      "observations": {
+        "ble": null,
+        "ieee": null
+      }
+    },
+    {
+      "slot": 11,
+      "kind": "command",
+      "command_id": 2,
+      "attempt": 1,
+      "observations": {
+        "ble": null,
+        "ieee": null
+      }
+    },
+    {
+      "slot": 12,
+      "kind": "command",
+      "command_id": 3,
+      "attempt": 1,
+      "observations": {
+        "ble": {
+          "sample_start": 6770102.0,
+          "available_sample": 6815744,
+          "packet_no": 1
+        },
+        "ieee": {
+          "sample_start": 6771243.0,
+          "available_sample": 6815744,
+          "packet_no": 1
+        }
+      }
+    },
+    {
+      "slot": 13,
+      "kind": "command",
+      "command_id": 4,
+      "attempt": 1,
+      "observations": {
+        "ble": null,
+        "ieee": null
+      }
+    },
+    {
+      "slot": 14,
+      "kind": "command",
+      "command_id": 5,
+      "attempt": 1,
+      "observations": {
+        "ble": null,
+        "ieee": {
+          "sample_start": 7731676.0,
+          "available_sample": 7798784,
+          "packet_no": 2
+        }
+      }
+    },
+    {
+      "slot": 15,
+      "kind": "command",
+      "command_id": 6,
+      "attempt": 1,
+      "observations": {
+        "ble": {
+          "sample_start": 8210088.0,
+          "available_sample": 8257536,
+          "packet_no": 2
+        },
+        "ieee": {
+          "sample_start": 8211230.0,
+          "available_sample": 8257536,
+          "packet_no": 3
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "command_id": 1,
+      "decoded": {
+        "ble": false,
+        "ieee": false
+      },
+      "first_attempt_decoded": {
+        "ble": false,
+        "ieee": false
+      },
+      "any_same_attempt_joint": false
+    },
+    {
+      "command_id": 2,
+      "decoded": {
+        "ble": false,
+        "ieee": false
+      },
+      "first_attempt_decoded": {
+        "ble": false,
+        "ieee": false
+      },
+      "any_same_attempt_joint": false
+    },
+    {
+      "command_id": 3,
+      "decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "first_attempt_decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "any_same_attempt_joint": true
+    },
+    {
+      "command_id": 4,
+      "decoded": {
+        "ble": false,
+        "ieee": false
+      },
+      "first_attempt_decoded": {
+        "ble": false,
+        "ieee": false
+      },
+      "any_same_attempt_joint": false
+    },
+    {
+      "command_id": 5,
+      "decoded": {
+        "ble": false,
+        "ieee": true
+      },
+      "first_attempt_decoded": {
+        "ble": false,
+        "ieee": true
+      },
+      "any_same_attempt_joint": false
+    },
+    {
+      "command_id": 6,
+      "decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "first_attempt_decoded": {
+        "ble": true,
+        "ieee": true
+      },
+      "any_same_attempt_joint": true
+    }
+  ],
+  "paired_task_counts": {
+    "both": 2,
+    "ble_only": 0,
+    "ieee_only": 1,
+    "neither": 3
+  },
+  "first_attempt_paired_task_counts": {
+    "both": 2,
+    "ble_only": 0,
+    "ieee_only": 1,
+    "neither": 3
+  },
+  "same_attempt_joint_tasks": 2,
+  "ieee_decoded_tasks": 3,
+  "evidence": "independently_decoded_offline"
+}

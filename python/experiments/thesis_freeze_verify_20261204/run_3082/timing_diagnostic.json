@@ -1,0 +1,65 @@
+{
+  "manifest_sha256": "52875d88a00954f77e073ffadc1e69f56655f7df46d4aba1441a4d000c9363b8",
+  "sign_convention": "ieee_minus_ble",
+  "parameters": {
+    "search_radius_samples": 4000,
+    "min_correlation": 0.7,
+    "dc_block_hz": 1000
+  },
+  "reference_run": 3079,
+  "reference_us": 0.02973470184952,
+  "threshold_us": 2,
+  "median_us": -114.52181787602603,
+  "absolute_difference_us": 114.55155257787555,
+  "matched_windows": 2,
+  "planned_slots": 6,
+  "evaluated_windows": 2,
+  "windows": [
+    {
+      "start_sample": 6770102,
+      "end_sample": 6776102,
+      "delay_us": -114.52212651073933,
+      "correlation": 0.9734176397323608,
+      "slot": 12,
+      "observed_protocol_gap_us": 285.25
+    },
+    {
+      "start_sample": 8210088,
+      "end_sample": 8216088,
+      "delay_us": -114.52150924131274,
+      "correlation": 0.9761708378791809,
+      "slot": 15,
+      "observed_protocol_gap_us": 285.5
+    }
+  ],
+  "ieee_anchored_common_rf": {
+    "window_rule": "IEEE sample_start minus 2000 on both raw axes; 6000 samples; IEEE independent decode selects the search window only",
+    "windows": [
+      {
+        "start_sample": 6769243,
+        "end_sample": 6775243,
+        "delay_us": -114.52222487516701,
+        "correlation": 0.9673874974250793,
+        "slot": 12
+      },
+      {
+        "start_sample": 7729676,
+        "end_sample": 7735676,
+        "delay_us": -114.51820680871606,
+        "correlation": 0.8444264531135559,
+        "slot": 14
+      },
+      {
+        "start_sample": 8209230,
+        "end_sample": 8215230,
+        "delay_us": -114.51717968285084,
+        "correlation": 0.9704996943473816,
+        "slot": 15
+      }
+    ],
+    "matched": 3,
+    "eligible": 3,
+    "median_us": -114.51820680871606,
+    "absolute_difference_us": 114.54794151056558
+  }
+}

@@ -1,0 +1,374 @@
+CONTROL_PLAN_START state=armed run_id=3082 period_ms=120 tasks=6 slots=16 duration_s=2 rf_mode=standard_secondary_ch3 aux_channel=3 aux_offset_us=30000 primary_mhz=2480 secondary_mhz=2410
+THESIS_CONFIG run_id=3082 schema=1 mode=1 profile=0 period_ms=120 tasks=6 slots=16 k=1 spacing=1 valid_slots=1 execute_slots=2 aux_offset_us=30000 ble_extra=0 ieee_extra=0
+THESIS_PLAN run_id=3082 beacon_start=0 beacon_interval=0 beacon_candidates=0 beacon_skipped=0 planned_time_updates=0 planned_attempts=6 cost_per_attempt_us=1648 planned_air_us=9888 budget_enabled=0
+CONTROL_PLAN_STATS final=1 state=complete run_id=3082 period_ms=120 tasks=6 planned_slots=16 reached_slots=16 elapsed_us=1920005 generated=6 primary_started=6 primary_completed=6 tx_started=6 tx_completed=6 deadline_miss=0 dma_timeout=0 secondary_dma_late_samples=6 secondary_dma_late_max_us=66317 secondary_dma_late_avg_us=65548 time_reference=planned_secondary_start rf_mode=standard_secondary_ch3 aux_channel=3 aux_offset_us=30000 auxptr_dma_window_miss=0 auxptr_dma_delta_samples=6 auxptr_dma_delta_min_us=30011 auxptr_dma_delta_max_us=30012 auxptr_dma_delta_avg_us=30011 retune_failure=0 retune_secondary_max_us=823
+THESIS_CONFIG run_id=3082 schema=1 mode=1 profile=0 period_ms=120 tasks=6 slots=16 k=1 spacing=1 valid_slots=1 execute_slots=2 aux_offset_us=30000 ble_extra=0 ieee_extra=0
+THESIS_PLAN run_id=3082 beacon_start=0 beacon_interval=0 beacon_candidates=0 beacon_skipped=0 planned_time_updates=0 planned_attempts=6 cost_per_attempt_us=1648 planned_air_us=9888 budget_enabled=0
+CONTROL_PLAN_ENTRY run_id=3082 entry=0 command_id=1 first_slot=10 repeats=1 execute_at_ms=1440 valid_until_ms=1320 ble_target=1 ble_opcode=1 ble_arg=1 zigbee_target=2 zigbee_opcode=1 zigbee_arg=2
+CONTROL_PLAN_ENTRY run_id=3082 entry=1 command_id=2 first_slot=11 repeats=1 execute_at_ms=1560 valid_until_ms=1440 ble_target=1 ble_opcode=1 ble_arg=2 zigbee_target=2 zigbee_opcode=1 zigbee_arg=3
+CONTROL_PLAN_ENTRY run_id=3082 entry=2 command_id=3 first_slot=12 repeats=1 execute_at_ms=1680 valid_until_ms=1560 ble_target=1 ble_opcode=1 ble_arg=3 zigbee_target=2 zigbee_opcode=1 zigbee_arg=4
+CONTROL_PLAN_ENTRY run_id=3082 entry=3 command_id=4 first_slot=13 repeats=1 execute_at_ms=1800 valid_until_ms=1680 ble_target=1 ble_opcode=1 ble_arg=4 zigbee_target=2 zigbee_opcode=1 zigbee_arg=5
+CONTROL_PLAN_ENTRY run_id=3082 entry=4 command_id=5 first_slot=14 repeats=1 execute_at_ms=1920 valid_until_ms=1800 ble_target=1 ble_opcode=1 ble_arg=5 zigbee_target=2 zigbee_opcode=1 zigbee_arg=6
+CONTROL_PLAN_ENTRY run_id=3082 entry=5 command_id=6 first_slot=15 repeats=1 execute_at_ms=2040 valid_until_ms=1920 ble_target=1 ble_opcode=1 ble_arg=6 zigbee_target=2 zigbee_opcode=1 zigbee_arg=7
+CONTROL_PLAN_TASK run_id=3082 entry=0 command_id=1 first_slot=10 repeats=1 reached=1 generated=1 execute_at_ms=1440 valid_until_ms=1320 ble_target=1 ble_opcode=1 ble_arg=1 zigbee_target=2 zigbee_opcode=1 zigbee_arg=2 primary_started=1 primary_completed=1 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=3082 entry=1 command_id=2 first_slot=11 repeats=1 reached=1 generated=1 execute_at_ms=1560 valid_until_ms=1440 ble_target=1 ble_opcode=1 ble_arg=2 zigbee_target=2 zigbee_opcode=1 zigbee_arg=3 primary_started=1 primary_completed=1 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=3082 entry=2 command_id=3 first_slot=12 repeats=1 reached=1 generated=1 execute_at_ms=1680 valid_until_ms=1560 ble_target=1 ble_opcode=1 ble_arg=3 zigbee_target=2 zigbee_opcode=1 zigbee_arg=4 primary_started=1 primary_completed=1 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=3082 entry=3 command_id=4 first_slot=13 repeats=1 reached=1 generated=1 execute_at_ms=1800 valid_until_ms=1680 ble_target=1 ble_opcode=1 ble_arg=4 zigbee_target=2 zigbee_opcode=1 zigbee_arg=5 primary_started=1 primary_completed=1 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=3082 entry=4 command_id=5 first_slot=14 repeats=1 reached=1 generated=1 execute_at_ms=1920 valid_until_ms=1800 ble_target=1 ble_opcode=1 ble_arg=5 zigbee_target=2 zigbee_opcode=1 zigbee_arg=6 primary_started=1 primary_completed=1 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+CONTROL_PLAN_TASK run_id=3082 entry=5 command_id=6 first_slot=15 repeats=1 reached=1 generated=1 execute_at_ms=2040 valid_until_ms=1920 ble_target=1 ble_opcode=1 ble_arg=6 zigbee_target=2 zigbee_opcode=1 zigbee_arg=7 primary_started=1 primary_completed=1 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 auxptr_dma_window_miss=0
+COMPACT_SLOT run_id=3082 slot=0 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=3082 slot=1 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=3082 slot=2 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=3082 slot=3 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=3082 slot=4 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=3082 slot=5 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=3082 slot=6 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=3082 slot=7 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=3082 slot=8 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=3082 slot=9 command_id=0 built=0 ble_record_bytes=0 ieee_record_bytes=0 mapped_bytes=0 secondary_payload_bytes=0
+COMPACT_SLOT run_id=3082 slot=10 command_id=1 built=1 ble_record_bytes=26 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=179
+COMPACT_SLOT run_id=3082 slot=11 command_id=2 built=1 ble_record_bytes=26 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=179
+COMPACT_SLOT run_id=3082 slot=12 command_id=3 built=1 ble_record_bytes=26 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=179
+COMPACT_SLOT run_id=3082 slot=13 command_id=4 built=1 ble_record_bytes=26 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=179
+COMPACT_SLOT run_id=3082 slot=14 command_id=5 built=1 ble_record_bytes=26 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=179
+COMPACT_SLOT run_id=3082 slot=15 command_id=6 built=1 ble_record_bytes=26 ieee_record_bytes=26 mapped_bytes=136 secondary_payload_bytes=179
+THESIS_SLOT run_id=3082 slot=0 kind=silent beacon_candidate=0 command_id=0 attempt=0 valid_offset_ms=0 execute_offset_ms=0
+CONTROL_PLAN_SLOT run_id=3082 slot=0 silent=1 invalid_plan=0
+THESIS_SLOT run_id=3082 slot=1 kind=silent beacon_candidate=0 command_id=0 attempt=0 valid_offset_ms=0 execute_offset_ms=0
+CONTROL_PLAN_SLOT run_id=3082 slot=1 silent=1 invalid_plan=0
+THESIS_SLOT run_id=3082 slot=2 kind=silent beacon_candidate=0 command_id=0 attempt=0 valid_offset_ms=0 execute_offset_ms=0
+CONTROL_PLAN_SLOT run_id=3082 slot=2 silent=1 invalid_plan=0
+THESIS_SLOT run_id=3082 slot=3 kind=silent beacon_candidate=0 command_id=0 attempt=0 valid_offset_ms=0 execute_offset_ms=0
+CONTROL_PLAN_SLOT run_id=3082 slot=3 silent=1 invalid_plan=0
+THESIS_SLOT run_id=3082 slot=4 kind=silent beacon_candidate=0 command_id=0 attempt=0 valid_offset_ms=0 execute_offset_ms=0
+CONTROL_PLAN_SLOT run_id=3082 slot=4 silent=1 invalid_plan=0
+THESIS_SLOT run_id=3082 slot=5 kind=silent beacon_candidate=0 command_id=0 attempt=0 valid_offset_ms=0 execute_offset_ms=0
+CONTROL_PLAN_SLOT run_id=3082 slot=5 silent=1 invalid_plan=0
+THESIS_SLOT run_id=3082 slot=6 kind=silent beacon_candidate=0 command_id=0 attempt=0 valid_offset_ms=0 execute_offset_ms=0
+CONTROL_PLAN_SLOT run_id=3082 slot=6 silent=1 invalid_plan=0
+THESIS_SLOT run_id=3082 slot=7 kind=silent beacon_candidate=0 command_id=0 attempt=0 valid_offset_ms=0 execute_offset_ms=0
+CONTROL_PLAN_SLOT run_id=3082 slot=7 silent=1 invalid_plan=0
+THESIS_SLOT run_id=3082 slot=8 kind=silent beacon_candidate=0 command_id=0 attempt=0 valid_offset_ms=0 execute_offset_ms=0
+CONTROL_PLAN_SLOT run_id=3082 slot=8 silent=1 invalid_plan=0
+THESIS_SLOT run_id=3082 slot=9 kind=silent beacon_candidate=0 command_id=0 attempt=0 valid_offset_ms=0 execute_offset_ms=0
+CONTROL_PLAN_SLOT run_id=3082 slot=9 silent=1 invalid_plan=0
+THESIS_SLOT run_id=3082 slot=10 kind=command beacon_candidate=0 command_id=1 attempt=1 valid_offset_ms=120 execute_offset_ms=240
+CONTROL_PLAN_SLOT run_id=3082 slot=10 entry=10 command_id=1 flags=31 generated=1 primary_started=1 primary_completed=1 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=66317 auxptr_dma_delta_us=30012 retune_secondary_us=823 auxptr_dma_window_miss=0
+THESIS_SLOT run_id=3082 slot=11 kind=command beacon_candidate=0 command_id=2 attempt=1 valid_offset_ms=120 execute_offset_ms=240
+CONTROL_PLAN_SLOT run_id=3082 slot=11 entry=11 command_id=2 flags=31 generated=1 primary_started=1 primary_completed=1 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=65436 auxptr_dma_delta_us=30012 retune_secondary_us=814 auxptr_dma_window_miss=0
+THESIS_SLOT run_id=3082 slot=12 kind=command beacon_candidate=0 command_id=3 attempt=1 valid_offset_ms=120 execute_offset_ms=240
+CONTROL_PLAN_SLOT run_id=3082 slot=12 entry=12 command_id=3 flags=31 generated=1 primary_started=1 primary_completed=1 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=65355 auxptr_dma_delta_us=30011 retune_secondary_us=817 auxptr_dma_window_miss=0
+THESIS_SLOT run_id=3082 slot=13 kind=command beacon_candidate=0 command_id=4 attempt=1 valid_offset_ms=120 execute_offset_ms=240
+CONTROL_PLAN_SLOT run_id=3082 slot=13 entry=13 command_id=4 flags=31 generated=1 primary_started=1 primary_completed=1 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=65351 auxptr_dma_delta_us=30012 retune_secondary_us=814 auxptr_dma_window_miss=0
+THESIS_SLOT run_id=3082 slot=14 kind=command beacon_candidate=0 command_id=5 attempt=1 valid_offset_ms=120 execute_offset_ms=240
+CONTROL_PLAN_SLOT run_id=3082 slot=14 entry=14 command_id=5 flags=31 generated=1 primary_started=1 primary_completed=1 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=65469 auxptr_dma_delta_us=30011 retune_secondary_us=812 auxptr_dma_window_miss=0
+THESIS_SLOT run_id=3082 slot=15 kind=command beacon_candidate=0 command_id=6 attempt=1 valid_offset_ms=120 execute_offset_ms=240
+CONTROL_PLAN_SLOT run_id=3082 slot=15 entry=15 command_id=6 flags=31 generated=1 primary_started=1 primary_completed=1 tx_started=1 tx_completed=1 deadline_miss=0 dma_timeout=0 secondary_dma_late_us=65360 auxptr_dma_delta_us=30011 retune_secondary_us=812 auxptr_dma_window_miss=0
+UC1_BURST run_id=3082 slot=0 kind=primary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=0 kind=secondary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=1 kind=primary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=1 kind=secondary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=2 kind=primary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=2 kind=secondary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=3 kind=primary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=3 kind=secondary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=4 kind=primary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=4 kind=secondary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=5 kind=primary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=5 kind=secondary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=6 kind=primary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=6 kind=secondary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=7 kind=primary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=7 kind=secondary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=8 kind=primary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=8 kind=secondary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=9 kind=primary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=9 kind=secondary generated=0 attempted=0 started=0 completed=0 timeout=0 iq_bytes=0 air_us=0 pad_us=0 prepared_us=0 submit_before_us=0 submit_after_us=0 finish_us=0
+UC1_BURST run_id=3082 slot=10 kind=primary generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=35880 air_us=136 pad_us=10 prepared_us=1266288 submit_before_us=1266307 submit_after_us=1266407 finish_us=1266854
+UC1_BURST run_id=3082 slot=10 kind=secondary generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=374048 air_us=1512 pad_us=10 prepared_us=1266289 submit_before_us=1296308 submit_after_us=1296315 finish_us=1297853
+UC1_BURST run_id=3082 slot=11 kind=primary generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=35880 air_us=136 pad_us=10 prepared_us=1385410 submit_before_us=1385425 submit_after_us=1385525 finish_us=1385860
+UC1_BURST run_id=3082 slot=11 kind=secondary generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=374048 air_us=1512 pad_us=10 prepared_us=1385411 submit_before_us=1415427 submit_after_us=1415434 finish_us=1417853
+UC1_BURST run_id=3082 slot=12 kind=primary generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=35880 air_us=136 pad_us=10 prepared_us=1505330 submit_before_us=1505344 submit_after_us=1505444 finish_us=1505854
+UC1_BURST run_id=3082 slot=12 kind=secondary generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=374048 air_us=1512 pad_us=10 prepared_us=1505331 submit_before_us=1535346 submit_after_us=1535353 finish_us=1537854
+UC1_BURST run_id=3082 slot=13 kind=primary generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=35880 air_us=136 pad_us=10 prepared_us=1625326 submit_before_us=1625339 submit_after_us=1625439 finish_us=1625854
+UC1_BURST run_id=3082 slot=13 kind=secondary generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=374048 air_us=1512 pad_us=10 prepared_us=1625327 submit_before_us=1655341 submit_after_us=1655348 finish_us=1657854
+UC1_BURST run_id=3082 slot=14 kind=primary generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=35880 air_us=136 pad_us=10 prepared_us=1745439 submit_before_us=1745458 submit_after_us=1745557 finish_us=1745855
+UC1_BURST run_id=3082 slot=14 kind=secondary generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=374048 air_us=1512 pad_us=10 prepared_us=1745440 submit_before_us=1775459 submit_after_us=1775466 finish_us=1777854
+UC1_BURST run_id=3082 slot=15 kind=primary generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=35880 air_us=136 pad_us=10 prepared_us=1865336 submit_before_us=1865350 submit_after_us=1865449 finish_us=1865855
+UC1_BURST run_id=3082 slot=15 kind=secondary generated=1 attempted=1 started=1 completed=1 timeout=0 iq_bytes=374048 air_us=1512 pad_us=10 prepared_us=1865337 submit_before_us=1895351 submit_after_us=1895358 finish_us=1897858
+THESIS_STATS final=1 run_id=3082 planned_active_slots=6 processed=6 completed=6 failed=0 skipped=0 beacon_submitted=0 beacon_completed=0 submitted_air_us=9888 completion=dma_all_bursts_and_restore
+UC1_COST_STATS run_id=3082 logical_slots=16 ble_tx_completed=6 ieee_tx_completed=6 burst_attempted=12 burst_started=12 burst_completed=12 separate_gap_us=0 reference=dma_software_brackets
+CONTROL_TIME_META run_id=3082 schema=1 enabled=1 tick_hz=333333343 epoch_ticks=0000001019cf1df9 slots_capacity=1024 overflow=0 timer_probe_n=32 timer_probe_min_ticks=14 timer_probe_max_ticks=21 reference=software_counter not_rf=1 submit_scope=first_write secondary_cache=before_aux_wait
+CONTROL_TIME_SLOT run_id=3082 slot=0 planned_ticks=0000001019cf1df9 anchor_valid=0 anchor_ticks=0000000000000000 target_ticks=0000000000000000 frame_us=0 mapping_us=0 gfsk_us=0
+CONTROL_TIME_LATE run_id=3082 slot=0 reference=legacy_primary_call_anchor call_valid=0 submit_valid=0 return_valid=0 pre_call_us=0 pre_submit_us=0 post_return_us=0 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=0 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=0 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=0 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=0 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=0 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=0 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=1 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=1 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=1 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=1 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=1 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=1 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=3 stage=generation valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=3 stage=retune_secondary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=0 kind=3 stage=retune_primary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=1 planned_ticks=000000101c3177fb anchor_valid=0 anchor_ticks=0000000000000000 target_ticks=0000000000000000 frame_us=0 mapping_us=0 gfsk_us=0
+CONTROL_TIME_LATE run_id=3082 slot=1 reference=legacy_primary_call_anchor call_valid=0 submit_valid=0 return_valid=0 pre_call_us=0 pre_submit_us=0 post_return_us=0 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=0 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=0 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=0 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=0 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=0 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=0 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=1 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=1 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=1 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=1 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=1 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=1 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=3 stage=generation valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=3 stage=retune_secondary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=1 kind=3 stage=retune_primary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=2 planned_ticks=000000101e93d1fd anchor_valid=0 anchor_ticks=0000000000000000 target_ticks=0000000000000000 frame_us=0 mapping_us=0 gfsk_us=0
+CONTROL_TIME_LATE run_id=3082 slot=2 reference=legacy_primary_call_anchor call_valid=0 submit_valid=0 return_valid=0 pre_call_us=0 pre_submit_us=0 post_return_us=0 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=0 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=0 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=0 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=0 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=0 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=0 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=1 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=1 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=1 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=1 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=1 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=1 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=3 stage=generation valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=3 stage=retune_secondary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=2 kind=3 stage=retune_primary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=3 planned_ticks=0000001020f62bff anchor_valid=0 anchor_ticks=0000000000000000 target_ticks=0000000000000000 frame_us=0 mapping_us=0 gfsk_us=0
+CONTROL_TIME_LATE run_id=3082 slot=3 reference=legacy_primary_call_anchor call_valid=0 submit_valid=0 return_valid=0 pre_call_us=0 pre_submit_us=0 post_return_us=0 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=0 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=0 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=0 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=0 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=0 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=0 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=1 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=1 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=1 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=1 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=1 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=1 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=3 stage=generation valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=3 stage=retune_secondary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=3 kind=3 stage=retune_primary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=4 planned_ticks=0000001023588601 anchor_valid=0 anchor_ticks=0000000000000000 target_ticks=0000000000000000 frame_us=0 mapping_us=0 gfsk_us=0
+CONTROL_TIME_LATE run_id=3082 slot=4 reference=legacy_primary_call_anchor call_valid=0 submit_valid=0 return_valid=0 pre_call_us=0 pre_submit_us=0 post_return_us=0 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=0 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=0 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=0 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=0 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=0 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=0 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=1 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=1 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=1 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=1 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=1 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=1 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=3 stage=generation valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=3 stage=retune_secondary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=4 kind=3 stage=retune_primary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=5 planned_ticks=0000001025bae003 anchor_valid=0 anchor_ticks=0000000000000000 target_ticks=0000000000000000 frame_us=0 mapping_us=0 gfsk_us=0
+CONTROL_TIME_LATE run_id=3082 slot=5 reference=legacy_primary_call_anchor call_valid=0 submit_valid=0 return_valid=0 pre_call_us=0 pre_submit_us=0 post_return_us=0 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=0 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=0 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=0 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=0 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=0 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=0 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=1 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=1 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=1 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=1 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=1 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=1 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=3 stage=generation valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=3 stage=retune_secondary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=5 kind=3 stage=retune_primary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=6 planned_ticks=00000010281d3a05 anchor_valid=0 anchor_ticks=0000000000000000 target_ticks=0000000000000000 frame_us=0 mapping_us=0 gfsk_us=0
+CONTROL_TIME_LATE run_id=3082 slot=6 reference=legacy_primary_call_anchor call_valid=0 submit_valid=0 return_valid=0 pre_call_us=0 pre_submit_us=0 post_return_us=0 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=0 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=0 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=0 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=0 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=0 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=0 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=1 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=1 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=1 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=1 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=1 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=1 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=3 stage=generation valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=3 stage=retune_secondary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=6 kind=3 stage=retune_primary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=7 planned_ticks=000000102a7f9407 anchor_valid=0 anchor_ticks=0000000000000000 target_ticks=0000000000000000 frame_us=0 mapping_us=0 gfsk_us=0
+CONTROL_TIME_LATE run_id=3082 slot=7 reference=legacy_primary_call_anchor call_valid=0 submit_valid=0 return_valid=0 pre_call_us=0 pre_submit_us=0 post_return_us=0 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=0 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=0 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=0 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=0 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=0 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=0 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=1 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=1 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=1 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=1 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=1 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=1 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=3 stage=generation valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=3 stage=retune_secondary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=7 kind=3 stage=retune_primary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=8 planned_ticks=000000102ce1ee09 anchor_valid=0 anchor_ticks=0000000000000000 target_ticks=0000000000000000 frame_us=0 mapping_us=0 gfsk_us=0
+CONTROL_TIME_LATE run_id=3082 slot=8 reference=legacy_primary_call_anchor call_valid=0 submit_valid=0 return_valid=0 pre_call_us=0 pre_submit_us=0 post_return_us=0 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=0 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=0 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=0 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=0 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=0 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=0 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=1 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=1 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=1 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=1 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=1 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=1 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=3 stage=generation valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=3 stage=retune_secondary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=8 kind=3 stage=retune_primary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=9 planned_ticks=000000102f44480b anchor_valid=0 anchor_ticks=0000000000000000 target_ticks=0000000000000000 frame_us=0 mapping_us=0 gfsk_us=0
+CONTROL_TIME_LATE run_id=3082 slot=9 reference=legacy_primary_call_anchor call_valid=0 submit_valid=0 return_valid=0 pre_call_us=0 pre_submit_us=0 post_return_us=0 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=0 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=0 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=0 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=0 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=0 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=0 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=1 stage=call valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=1 stage=stop_clear valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=1 stage=cache_flush valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=1 stage=dac_sync valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=1 stage=submit_write valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=1 stage=poll valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=3 stage=generation valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=3 stage=retune_secondary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=9 kind=3 stage=retune_primary valid=0 before_ticks=0000000000000000 after_ticks=0000000000000000 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=10 planned_ticks=0000001031a6a20d anchor_valid=1 anchor_ticks=0000001032f7e12e target_ticks=00000010339077af frame_us=68 mapping_us=634 gfsk_us=65569
+CONTROL_TIME_LATE run_id=3082 slot=10 reference=legacy_primary_call_anchor call_valid=1 submit_valid=1 return_valid=1 pre_call_us=3 pre_submit_us=9 post_return_us=9 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=0 stage=call valid=3 before_ticks=0000001032f7e48f after_ticks=0000001032f86628 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=0 stage=stop_clear valid=3 before_ticks=0000001032f7e53a after_ticks=0000001032f7e680 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=0 stage=cache_flush valid=3 before_ticks=0000001032f7e6eb after_ticks=0000001032f85e26 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=0 stage=dac_sync valid=3 before_ticks=0000001032f85e61 after_ticks=0000001032f85f50 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=0 stage=submit_write valid=3 before_ticks=0000001032f8650c after_ticks=0000001032f865c4 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=0 stage=poll valid=3 before_ticks=0000001032f868a4 after_ticks=0000001032faac15 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=1 stage=call valid=3 before_ticks=0000001033907c68 after_ticks=0000001033908491 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=1 stage=stop_clear valid=3 before_ticks=0000001033907cc7 after_ticks=0000001033907dce status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=1 stage=cache_flush valid=3 before_ticks=0000001032fee146 after_ticks=0000001033027a2b status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=1 stage=dac_sync valid=3 before_ticks=0000001033907e0b after_ticks=0000001033907e95 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=1 stage=submit_write valid=3 before_ticks=0000001033908382 after_ticks=0000001033908426 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=1 stage=poll valid=3 before_ticks=0000001033908d61 after_ticks=0000001033985730 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=3 stage=generation valid=3 before_ticks=0000001031a6aab3 after_ticks=0000001032f7c7a9 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=3 stage=retune_secondary valid=3 before_ticks=0000001032faaed4 after_ticks=0000001032fedebd status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=10 kind=3 stage=retune_primary valid=3 before_ticks=0000001033985a04 after_ticks=00000010339c6f54 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=11 planned_ticks=000000103408fc0f anchor_valid=1 anchor_ticks=000000103555c020 target_ticks=0000001035ee56a1 frame_us=67 mapping_us=626 gfsk_us=64707
+CONTROL_TIME_LATE run_id=3082 slot=11 reference=legacy_primary_call_anchor call_valid=1 submit_valid=1 return_valid=1 pre_call_us=3 pre_submit_us=8 post_return_us=9 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=0 stage=call valid=3 before_ticks=000000103555c2f6 after_ticks=00000010355643dd status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=0 stage=stop_clear valid=3 before_ticks=000000103555c368 after_ticks=000000103555c484 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=0 stage=cache_flush valid=3 before_ticks=000000103555c4ff after_ticks=0000001035563c20 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=0 stage=dac_sync valid=3 before_ticks=0000001035563c4f after_ticks=0000001035563d20 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=0 stage=submit_write valid=3 before_ticks=00000010355642d6 after_ticks=0000001035564375 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=0 stage=poll valid=3 before_ticks=0000001035564687 after_ticks=000000103557f7ac status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=1 stage=call valid=3 before_ticks=0000001035ee5aff after_ticks=0000001035ee633e status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=1 stage=stop_clear valid=3 before_ticks=0000001035ee5b5c after_ticks=0000001035ee5c65 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=1 stage=cache_flush valid=3 before_ticks=00000010355c20d9 after_ticks=00000010355feca7 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=1 stage=dac_sync valid=3 before_ticks=0000001035ee5ca6 after_ticks=0000001035ee5d2a status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=1 stage=submit_write valid=3 before_ticks=0000001035ee6245 after_ticks=0000001035ee62e3 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=1 stage=poll valid=3 before_ticks=0000001035ee6bc0 after_ticks=0000001035fab18f status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=3 stage=generation valid=3 before_ticks=00000010340901f6 after_ticks=000000103555ab94 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=3 stage=retune_secondary valid=3 before_ticks=000000103557fa63 after_ticks=00000010355c1e9c status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=11 kind=3 stage=retune_primary valid=3 before_ticks=0000001035fab426 after_ticks=0000001035fec89d status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=12 planned_ticks=00000010366b5611 anchor_valid=1 anchor_ticks=0000001037b7b0fb target_ticks=000000103850477c frame_us=65 mapping_us=623 gfsk_us=64630
+CONTROL_TIME_LATE run_id=3082 slot=12 reference=legacy_primary_call_anchor call_valid=1 submit_valid=1 return_valid=1 pre_call_us=3 pre_submit_us=8 post_return_us=9 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=0 stage=call valid=3 before_ticks=0000001037b7b38a after_ticks=0000001037b83451 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=0 stage=stop_clear valid=3 before_ticks=0000001037b7b3fc after_ticks=0000001037b7b512 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=0 stage=cache_flush valid=3 before_ticks=0000001037b7b561 after_ticks=0000001037b82cd2 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=0 stage=dac_sync valid=3 before_ticks=0000001037b82d0d after_ticks=0000001037b82de7 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=0 stage=submit_write valid=3 before_ticks=0000001037b83334 after_ticks=0000001037b833e0 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=0 stage=poll valid=3 before_ticks=0000001037b836f7 after_ticks=0000001037ba49f3 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=1 stage=call valid=3 before_ticks=0000001038504b98 after_ticks=0000001038505389 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=1 stage=stop_clear valid=3 before_ticks=0000001038504bea after_ticks=0000001038504cf3 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=1 stage=cache_flush valid=3 before_ticks=0000001037be7741 after_ticks=0000001037c25df6 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=1 stage=dac_sync valid=3 before_ticks=0000001038504d28 after_ticks=0000001038504db3 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=1 stage=submit_write valid=3 before_ticks=0000001038505284 after_ticks=000000103850532b status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=1 stage=poll valid=3 before_ticks=0000001038505b84 after_ticks=00000010385d0c16 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=3 stage=generation valid=3 before_ticks=00000010366b5d5a after_ticks=0000001037b79d70 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=3 stage=retune_secondary valid=3 before_ticks=0000001037ba4c8a after_ticks=0000001037be7542 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=12 kind=3 stage=retune_primary valid=3 before_ticks=00000010385d0e9f after_ticks=00000010386124cc status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=13 planned_ticks=0000001038cdb013 anchor_valid=1 anchor_ticks=000000103a1a047d target_ticks=000000103ab29afe frame_us=66 mapping_us=622 gfsk_us=64628
+CONTROL_TIME_LATE run_id=3082 slot=13 reference=legacy_primary_call_anchor call_valid=1 submit_valid=1 return_valid=1 pre_call_us=3 pre_submit_us=9 post_return_us=9 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=0 stage=call valid=3 before_ticks=000000103a1a06d8 after_ticks=000000103a1a8769 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=0 stage=stop_clear valid=3 before_ticks=000000103a1a074a after_ticks=000000103a1a088c status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=0 stage=cache_flush valid=3 before_ticks=000000103a1a08cf after_ticks=000000103a1a8036 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=0 stage=dac_sync valid=3 before_ticks=000000103a1a806b after_ticks=000000103a1a8140 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=0 stage=submit_write valid=3 before_ticks=000000103a1a8643 after_ticks=000000103a1a86ef status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=0 stage=poll valid=3 before_ticks=000000103a1a8a1c after_ticks=000000103a1ca47d status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=1 stage=call valid=3 before_ticks=000000103ab29fc6 after_ticks=000000103ab2a7d9 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=1 stage=stop_clear valid=3 before_ticks=000000103ab2a01c after_ticks=000000103ab2a121 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=1 stage=cache_flush valid=3 before_ticks=000000103a20cd9b after_ticks=000000103a24c2a7 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=1 stage=dac_sync valid=3 before_ticks=000000103ab2a154 after_ticks=000000103ab2a1df status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=1 stage=submit_write valid=3 before_ticks=000000103ab2a6cc after_ticks=000000103ab2a76a status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=1 stage=poll valid=3 before_ticks=000000103ab2b018 after_ticks=000000103abf6619 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=3 stage=generation valid=3 before_ticks=0000001038cdb5a5 after_ticks=000000103a19f2d1 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=3 stage=retune_secondary valid=3 before_ticks=000000103a1ca705 after_ticks=000000103a20cbc8 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=13 kind=3 stage=retune_primary valid=3 before_ticks=000000103abf6864 after_ticks=000000103ac37fa1 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=14 planned_ticks=000000103b300a15 anchor_valid=1 anchor_ticks=000000103c7cf8c5 target_ticks=000000103d158f46 frame_us=67 mapping_us=621 gfsk_us=64740
+CONTROL_TIME_LATE run_id=3082 slot=14 reference=legacy_primary_call_anchor call_valid=1 submit_valid=1 return_valid=1 pre_call_us=3 pre_submit_us=8 post_return_us=9 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=0 stage=call valid=3 before_ticks=000000103c7cfb2d after_ticks=000000103c7d7b78 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=0 stage=stop_clear valid=3 before_ticks=000000103c7cfbab after_ticks=000000103c7cfcc1 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=0 stage=cache_flush valid=3 before_ticks=000000103c7cfd09 after_ticks=000000103c7d742a status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=0 stage=dac_sync valid=3 before_ticks=000000103c7d7465 after_ticks=000000103c7d7553 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=0 stage=submit_write valid=3 before_ticks=000000103c7d7a58 after_ticks=000000103c7d7b02 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=0 stage=poll valid=3 before_ticks=000000103c7d7e27 after_ticks=000000103c7efe91 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=1 stage=call valid=3 before_ticks=000000103d15938e after_ticks=000000103d159ba9 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=1 stage=stop_clear valid=3 before_ticks=000000103d1593f5 after_ticks=000000103d1594ff status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=1 stage=cache_flush valid=3 before_ticks=000000103c832449 after_ticks=000000103c8728d7 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=1 stage=dac_sync valid=3 before_ticks=000000103d159539 after_ticks=000000103d1595c9 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=1 stage=submit_write valid=3 before_ticks=000000103d159a9f after_ticks=000000103d159b44 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=1 stage=poll valid=3 before_ticks=000000103d15a37c after_ticks=000000103d21c086 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=3 stage=generation valid=3 before_ticks=000000103b301051 after_ticks=000000103c7cdf91 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=3 stage=retune_secondary valid=3 before_ticks=000000103c7f00ff after_ticks=000000103c83226c status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=14 kind=3 stage=retune_primary valid=3 before_ticks=000000103d21c2f2 after_ticks=000000103d25d707 status=0 remaining_bytes=0
+CONTROL_TIME_SLOT run_id=3082 slot=15 planned_ticks=000000103d926417 anchor_valid=1 anchor_ticks=000000103edec554 target_ticks=000000103f775bd5 frame_us=66 mapping_us=624 gfsk_us=64636
+CONTROL_TIME_LATE run_id=3082 slot=15 reference=legacy_primary_call_anchor call_valid=1 submit_valid=1 return_valid=1 pre_call_us=3 pre_submit_us=8 post_return_us=9 window_us=300
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=0 stage=call valid=3 before_ticks=000000103edec867 after_ticks=000000103edf48eb status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=0 stage=stop_clear valid=3 before_ticks=000000103edec8e3 after_ticks=000000103edeca02 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=0 stage=cache_flush valid=3 before_ticks=000000103edeca3e after_ticks=000000103edf419c status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=0 stage=dac_sync valid=3 before_ticks=000000103edf41d8 after_ticks=000000103edf42ce status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=0 stage=submit_write valid=3 before_ticks=000000103edf47d1 after_ticks=000000103edf4873 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=0 stage=poll valid=3 before_ticks=000000103edf4b94 after_ticks=000000103ee158fc status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=1 stage=call valid=3 before_ticks=000000103f77604d after_ticks=000000103f77684f status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=1 stage=stop_clear valid=3 before_ticks=000000103f776096 after_ticks=000000103f7761af status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=1 stage=cache_flush valid=3 before_ticks=000000103ee57f7f after_ticks=000000103ee98c1b status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=1 stage=dac_sync valid=3 before_ticks=000000103f7761ec after_ticks=000000103f776271 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=1 stage=submit_write valid=3 before_ticks=000000103f776741 after_ticks=000000103f7767e9 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=1 stage=poll valid=3 before_ticks=000000103f776ffb after_ticks=000000103f841f36 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=3 stage=generation valid=3 before_ticks=000000103d926ab6 after_ticks=000000103edeb3a7 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=3 stage=retune_secondary valid=3 before_ticks=000000103ee15b90 after_ticks=000000103ee57d94 status=0 remaining_bytes=0
+CONTROL_TIME_STAGE run_id=3082 slot=15 kind=3 stage=retune_primary valid=3 before_ticks=000000103f8421f2 after_ticks=000000103f8837a8 status=0 remaining_bytes=0
+CONTROL_TIME_END run_id=3082 slots=16 overflow=0

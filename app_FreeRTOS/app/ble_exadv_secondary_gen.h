@@ -12,6 +12,8 @@
 #define B2Z_CONTROL_DIAGNOSTIC_AUX_OFFSET_US 30000u
 #define B2Z_CONTROL_STANDARD_AUX_OFFSET_US 300000u
 #define BLE_EXADV_SECONDARY_GEN_MAX_PAYLOAD_BYTES 46u
+#define B2Z_THESIS_PURE 5u
+#define B2Z_THESIS_CARRIED 6u
 #define B2Z_CONTROL_RECORD_BYTES 35u
 #define B2Z_CAPACITY_RECORD_BASE 36u
 #define B2Z_CAPACITY_MAX_BLE_EXTRA 26u
@@ -74,6 +76,9 @@ struct ble_exadv_secondary_gen_meta {
 	uint32_t ble_control_record_len;
 };
 
+/* Thesis generator for UC1 modes plus pure/carried IEEE-only records. */
+int32_t b2z_thesis_build(const struct b2z_control_packet *packet, uint32_t b,
+                         uint32_t z, uint8_t mode, uint32_t aux_offset_us);
 int32_t ble_exadv_secondary_gen_build_default(void);
 int32_t ble_exadv_secondary_gen_build_payload(const uint8_t *payload,
 					      uint32_t payload_len);

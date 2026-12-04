@@ -92,6 +92,44 @@ class UC1Tests(unittest.TestCase):
                 valid=[r for r in records if r['fcs_ok']]
                 self.assertEqual([bytes.fromhex(r['payload_hex']) for r in valid],[ieee])
 
+    def test_thesis_joint_pure_and_carried_vectors(self):
+        from python.control_match.thesis_config import generate
+
+        build = self.lib.b2z_thesis_build
+        build.argtypes = [C.POINTER(Packet), C.c_uint32, C.c_uint32, C.c_uint8, C.c_uint32]
+        packet = Packet(3013, 10, 5000, 500, 1, 8000, 7500, 1, 1, 1, 2, 1, 2)
+        mapped = set()
+        for mode in ("JC", "pure", "carried"):
+            cfg = generate(3013, mode=mode, aux_offset_us=0 if mode == "pure" else 30000)
+            args = (C.byref(packet), 0, 0, cfg["board"]["mode_code"], cfg["board"]["aux_offset_us"])
+            self.assertEqual(build(*args), 0)
+            meta = self.lib.ble_exadv_secondary_gen_get_last_meta().contents
+            expected = bytes.fromhex(cfg["slots"][10]["ieee_record_hex"])
+            self.assertEqual(read_bytes(meta.zigbee_payload, meta.zigbee_payload_len), expected)
+            mapped.add(read_bytes(meta.bluebee_bytes, meta.bluebee_byte_count))
+            self.assertEqual(meta.primary_air_us + meta.air_us + meta.ieee_air_us,
+                             cfg["cost_per_attempt_us"])
+            if mode != "pure":
+                primary = read_bytes(meta.primary_pdu, meta.primary_pdu_len)
+                self.assertEqual(primary[6:9], bytes([3, 0xE8, 3]))
+                raw = whiten(read_bytes(meta.ll_payload, meta.ll_payload_len)[5:], 3)
+                self.assertEqual(raw[-3:], crc24(raw[:-3]))
+                if mode == "carried":
+                    self.assertEqual(meta.pdu_len - 2, 153)
+                    self.assertEqual(raw[15], 0x8B)
+                    self.assertFalse(meta.ble_control_record)
+            ptr = meta.ieee_iq_words if mode == "pure" else meta.iq_words
+            size = meta.ieee_iq_byte_count if mode == "pure" else meta.iq_byte_count
+            iq = iq_complex(np.ctypeslib.as_array(ptr, shape=(size // 4,))[::2])
+            iq4 = resample_poly(iq, 25, 192).astype(np.complex64)
+            _, records = decode(np.concatenate((np.zeros(400, np.complex64), iq4,
+                                                  np.zeros(1200, np.complex64))),
+                                sample_rate=4000000)
+            self.assertEqual([bytes.fromhex(row["payload_hex"]) for row in records if row["fcs_ok"]],
+                             [expected])
+        self.assertEqual(len(mapped), 1)
+        self.assertEqual(build(C.byref(packet), 0, 0, 6, 30001), -1)
+
     def test_retries_sync_padding_and_validation(self):
         p=Packet(2702,10,5000,500,9,8000,7500,1,1,7,2,1,8)
         original=None

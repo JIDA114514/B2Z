@@ -18,6 +18,7 @@ class CapacityScheduleTests(unittest.TestCase):
 #include "ble_exadv_secondary_gen.h"
 #define B2Z_PLAN_MAX_ENTRIES 16
 #define B2Z_PLAN_MAX_SLOTS 1024
+#define B2Z_THESIS_FIRST_SLOT 10u
 enum bluebee_perf_test { TEST };
 '''+structs+helpers+'''
 int main(void) {

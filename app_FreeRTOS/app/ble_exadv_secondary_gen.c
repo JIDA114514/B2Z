@@ -713,10 +713,12 @@ static int32_t build_iq_from_ll_payload(const uint8_t *ll_payload,
 	return 0;
 }
 
-static int32_t build_control_primary(uint16_t did, uint8_t rf_mode,
+static int32_t build_control_primary(uint16_t did, uint32_t aux_offset_us,
 				     uint32_t *iq_word_count)
 {
-	uint8_t standard = rf_mode != B2Z_CONTROL_RF_SAME_CHANNEL;
+	uint32_t unit_us = aux_offset_us % 30u == 0u && aux_offset_us / 30u <= 8191u ?
+		30u : 300u;
+	uint32_t offset = aux_offset_us / unit_us;
 	uint8_t *pdu = g_control_primary_pdu;
 	static const uint8_t initial_pdu[9] = {
 		BLE_PDU_TYPE_ADV_EXT_IND, 7u, 6u,
@@ -728,11 +730,14 @@ static int32_t build_control_primary(uint16_t did, uint8_t rf_mode,
 	uint8_t ll[BLE_EXADV_PREAMBLE_AND_AA_LEN + sizeof(raw)];
 	uint8_t crc[BLE_EXADV_CRC_LEN];
 
+	if (!offset || offset > 8191u || aux_offset_us % unit_us)
+		return -1;
 	memcpy(pdu, initial_pdu, sizeof(g_control_primary_pdu));
 	pdu[4] = (uint8_t)did;
 	pdu[5] = (uint8_t)(did >> 8);
-	/* Both offsets encode 1000 units: 30 ms/30 us or 300 ms/300 us. */
-	pdu[6] = standard ? 0x83u : 0x03u;
+	pdu[6] = 0x03u | (unit_us == 300u ? 0x80u : 0u);
+	pdu[7] = (uint8_t)offset;
+	pdu[8] = (uint8_t)(offset >> 8);
 	bt_crc24_adv(pdu, sizeof(g_control_primary_pdu), crc);
 	memcpy(raw, pdu, sizeof(g_control_primary_pdu));
 	memcpy(&raw[sizeof(g_control_primary_pdu)], crc, sizeof(crc));
@@ -747,7 +752,8 @@ static int32_t build_control_primary(uint16_t did, uint8_t rf_mode,
 
 static int32_t build_control_mode_impl(
 	const struct b2z_control_packet *packet, uint8_t rf_mode,
-	uint8_t capacity, uint32_t ble_extra, uint32_t ieee_extra)
+	uint8_t capacity, uint32_t ble_extra, uint32_t ieee_extra,
+	uint32_t aux_offset_us, uint8_t thesis_mode)
 {
 	uint8_t whitening_channel = rf_mode != B2Z_CONTROL_RF_SAME_CHANNEL ?
 		3u : BLE_EXADV_DEFAULT_CHANNEL;
@@ -763,7 +769,10 @@ static int32_t build_control_mode_impl(
 	uint32_t iq_word_count = 0u;
 	uint32_t primary_iq_word_count = 0u;
 	uint32_t ieee_iq_word_count = 0u;
-	uint8_t separate = rf_mode == B2Z_CONTROL_RF_SEPARATE_CH3;
+	uint8_t pure = thesis_mode == B2Z_THESIS_PURE;
+	uint8_t ieee_only = pure || thesis_mode == B2Z_THESIS_CARRIED;
+	uint8_t builds_ble = !pure && capacity != 3u && capacity != 5u;
+	uint8_t separate = rf_mode == B2Z_CONTROL_RF_SEPARATE_CH3 || pure;
 	uint16_t did;
 	uint64_t total_start = timing_now();
 	uint64_t stage_start = total_start;
@@ -779,15 +788,17 @@ static int32_t build_control_mode_impl(
 	    (rf_mode != B2Z_CONTROL_RF_SAME_CHANNEL &&
 	     rf_mode != B2Z_CONTROL_RF_STANDARD_CH3 &&
 	     rf_mode != B2Z_CONTROL_RF_SEPARATE_CH3) ||
-	    build_control_record(g_ble_control_record, packet,
+	    (!ieee_only && build_control_record(g_ble_control_record, packet,
 				 packet->ble_target, packet->ble_opcode,
-				 packet->ble_arg) < 0 ||
+				 packet->ble_arg) < 0) ||
 	    build_control_record(zigbee_record, packet,
 				 packet->zigbee_target, packet->zigbee_opcode,
 				 packet->zigbee_arg) < 0)
 		return -1;
+	if (ieee_only)
+		ble_len = 0u;
 	if (capacity >= 4u) {
-		if (uc1_record(g_ble_control_record, packet, ble_extra, 1u) < 0 ||
+		if ((!ieee_only && uc1_record(g_ble_control_record, packet, ble_extra, 1u) < 0) ||
 		    uc1_record(zigbee_record, packet, ieee_extra, 2u) < 0) return -1;
 	} else if (capacity >= 2u) {
 		if (compact_record(g_ble_control_record, packet, ble_extra, 1u) < 0 ||
@@ -802,25 +813,30 @@ static int32_t build_control_mode_impl(
 	frame_time_us = timing_elapsed_us(stage_start, stage_end);
 	stage_start = stage_end;
 	bluebee_len = build_bluebee_bytes(frame_len);
-	if (bluebee_len != 4u * (ieee_len + 8u) ||
-	    build_control_adv_data(separate ? 0u : bluebee_len, ble_len, &bluebee_start,
-				   &adv_data_len) < 0)
+	if (bluebee_len != 4u * (ieee_len + 8u))
 		return -1;
 	did = (uint16_t)(packet->slot_index & 0x0FFFu);
-	if (build_secondary_ll_payload(adv_data_len, bluebee_start,
-				       separate ? 0u : bluebee_len, did,
-				       BLE_EXT_ADV_MODE_NONCONN_NONSCAN,
-				       whitening_channel,
-				       &pdu_len, &ll_payload_len) < 0 ||
-	    pdu_len != 19u + ble_len + (separate ? 0u : bluebee_len))
-		return -1;
+	if (!pure) {
+		uint32_t secondary_mapped_len = separate ? 0u : bluebee_len;
+
+		if (build_control_adv_data(secondary_mapped_len, ble_len, &bluebee_start, &adv_data_len) < 0 ||
+		    build_secondary_ll_payload(adv_data_len, bluebee_start,
+					       secondary_mapped_len, did,
+					       BLE_EXT_ADV_MODE_NONCONN_NONSCAN,
+					       whitening_channel, &pdu_len, &ll_payload_len) < 0 ||
+		    pdu_len != 19u + ble_len + secondary_mapped_len)
+			return -1;
+	}
 	stage_end = timing_now();
 	mapping_time_us = timing_elapsed_us(stage_start, stage_end);
 	stage_start = stage_end;
-	if ((capacity != 3u && capacity != 5u && build_iq_from_ll_payload(g_ll_payload, ll_payload_len,
+	if (!aux_offset_us && !pure)
+		aux_offset_us = rf_mode != B2Z_CONTROL_RF_SAME_CHANNEL ?
+			B2Z_CONTROL_STANDARD_AUX_OFFSET_US : B2Z_CONTROL_DIAGNOSTIC_AUX_OFFSET_US;
+	if ((builds_ble && build_iq_from_ll_payload(g_ll_payload, ll_payload_len,
 				     g_iq_words, BLE_EXADV_MAX_IQ_WORDS,
 				     &iq_word_count) < 0) ||
-	    (capacity != 3u && capacity != 5u && build_control_primary(did, rf_mode, &primary_iq_word_count) < 0) ||
+	    (builds_ble && build_control_primary(did, aux_offset_us, &primary_iq_word_count) < 0) ||
 	    (separate && build_iq_from_ll_payload(g_bluebee_bytes, bluebee_len,
 		 g_ieee_iq_words, BLE_EXADV_MAX_IQ_WORDS, &ieee_iq_word_count) < 0))
 		return -1;
@@ -834,15 +850,15 @@ static int32_t build_control_mode_impl(
 	g_meta.zigbee_frame_len = frame_len;
 	g_meta.bluebee_bytes = g_bluebee_bytes;
 	g_meta.bluebee_byte_count = bluebee_len;
-	g_meta.adv_data = g_adv_data;
+	g_meta.adv_data = pure ? NULL : g_adv_data;
 	g_meta.adv_data_len = adv_data_len;
-	g_meta.pdu = g_pdu;
+	g_meta.pdu = pure ? NULL : g_pdu;
 	g_meta.pdu_len = pdu_len;
-	g_meta.crc = g_crc;
-	g_meta.crc_len = sizeof(g_crc);
-	g_meta.ll_payload = g_ll_payload;
+	g_meta.crc = pure ? NULL : g_crc;
+	g_meta.crc_len = pure ? 0u : sizeof(g_crc);
+	g_meta.ll_payload = pure ? NULL : g_ll_payload;
 	g_meta.ll_payload_len = ll_payload_len;
-	g_meta.iq_words = g_iq_words;
+	g_meta.iq_words = pure ? NULL : g_iq_words;
 	g_meta.iq_word_count = iq_word_count;
 	g_meta.iq_byte_count = iq_word_count * sizeof(uint32_t);
 	g_meta.air_us = ll_payload_len * 8u;
@@ -855,19 +871,17 @@ static int32_t build_control_mode_impl(
 	g_meta.tx_lo_hz = rf_mode != B2Z_CONTROL_RF_SAME_CHANNEL ?
 		B2Z_CONTROL_SECONDARY_CH3_TX_LO_HZ :
 		BLE_EXADV_SECONDARY_GEN_TX_LO_HZ;
-	g_meta.ble_control_record = g_ble_control_record;
+	g_meta.ble_control_record = ieee_only ? NULL : g_ble_control_record;
 	g_meta.ble_control_record_len = ble_len;
-	g_meta.primary_iq_words = g_control_primary_iq_words;
+	g_meta.primary_iq_words = pure ? NULL : g_control_primary_iq_words;
 	g_meta.primary_iq_byte_count =
 		primary_iq_word_count * sizeof(uint32_t);
-	g_meta.primary_air_us = 136u;
-	g_meta.aux_ptr_channel = 3u;
-	g_meta.aux_offset_us = rf_mode != B2Z_CONTROL_RF_SAME_CHANNEL ?
-		B2Z_CONTROL_STANDARD_AUX_OFFSET_US :
-		B2Z_CONTROL_DIAGNOSTIC_AUX_OFFSET_US;
+	g_meta.primary_air_us = pure ? 0u : 136u;
+	g_meta.aux_ptr_channel = pure ? 0u : 3u;
+	g_meta.aux_offset_us = aux_offset_us;
 	g_meta.rf_mode = rf_mode;
-	g_meta.primary_pdu = g_control_primary_pdu;
-	g_meta.primary_pdu_len = sizeof(g_control_primary_pdu);
+	g_meta.primary_pdu = pure ? NULL : g_control_primary_pdu;
+	g_meta.primary_pdu_len = pure ? 0u : sizeof(g_control_primary_pdu);
 	g_meta.ieee_iq_words = separate ? g_ieee_iq_words : NULL;
 	g_meta.ieee_iq_byte_count = ieee_iq_word_count * sizeof(uint32_t);
 	g_meta.ieee_air_us = separate ? bluebee_len * 8u : 0u;
@@ -885,7 +899,7 @@ static int32_t compact_build_impl(const struct b2z_control_packet *p, uint32_t b
  uint8_t legacy=mode==3u;
  if (mode<1u || mode>3u || b2z_capacity_budget(b,z)<0) return -1;
  if (build_control_mode_impl(p, mode==1u ? 1u : 2u,
-     unified ? (legacy ? 5u : 4u) : (legacy ? 3u : 2u),b,z)<0) return -1;
+     unified ? (legacy ? 5u : 4u) : (legacy ? 3u : 2u),b,z,0u,0u)<0) return -1;
  memset(&g_compact,0,sizeof(g_compact));
  if (!legacy) return 0;
  uint32_t length=26u+b, chunk_size=unified ? 12u : 17u;
@@ -935,10 +949,38 @@ int32_t b2z_uc1_build(const struct b2z_control_packet *p, uint32_t b,
  return compact_build_impl(p,b,z,mode,1u);
 }
 
+int32_t b2z_thesis_build(const struct b2z_control_packet *packet, uint32_t b,
+                         uint32_t z, uint8_t mode, uint32_t aux_offset_us)
+{
+	uint8_t rf_mode = mode == 2u ? B2Z_CONTROL_RF_SEPARATE_CH3 :
+		B2Z_CONTROL_RF_STANDARD_CH3;
+
+	switch (mode) {
+	case 3u:
+		return aux_offset_us ? -1 : b2z_uc1_build(packet, b, z, mode);
+	case B2Z_THESIS_PURE:
+		if (b || aux_offset_us)
+			return -1;
+		break;
+	case B2Z_THESIS_CARRIED:
+		if (b)
+			return -1;
+		/* Fall through to the primary/secondary offset check. */
+	case 1u:
+	case 2u:
+		if (!aux_offset_us)
+			return -1;
+		break;
+	default:
+		return -1;
+	}
+	return build_control_mode_impl(packet, rf_mode, 4u, b, z, aux_offset_us, mode);
+}
+
 int32_t ble_exadv_secondary_gen_build_control_mode(
 	const struct b2z_control_packet *packet, uint8_t rf_mode)
 {
-	return build_control_mode_impl(packet, rf_mode, 0u, 0u, 0u);
+	return build_control_mode_impl(packet, rf_mode, 0u, 0u, 0u, 0u, 0u);
 }
 
 /* Both comparison arms retain the joint capacity domain. */
@@ -960,14 +1002,14 @@ int32_t ble_exadv_secondary_gen_build_capacity_mode(
 	const struct b2z_control_packet *packet, uint32_t ble_extra,
 	uint32_t ieee_extra, uint8_t rf_mode)
 {
-	return build_control_mode_impl(packet, rf_mode, 1u, ble_extra, ieee_extra);
+	return build_control_mode_impl(packet, rf_mode, 1u, ble_extra, ieee_extra, 0u, 0u);
 }
 
 int32_t ble_exadv_secondary_gen_build_capacity(
 	const struct b2z_control_packet *packet, uint32_t ble_extra, uint32_t ieee_extra)
 {
 	return build_control_mode_impl(packet, B2Z_CONTROL_RF_STANDARD_CH3,
-	                              1u, ble_extra, ieee_extra);
+	                              1u, ble_extra, ieee_extra, 0u, 0u);
 }
 
 int32_t ble_exadv_secondary_gen_build_control(

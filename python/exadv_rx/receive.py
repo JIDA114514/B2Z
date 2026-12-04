@@ -153,13 +153,20 @@ def main(argv=None):
     if getattr(args, "uc1_config", None):
         from control_match.uc1_config import load as load_uc1
         uc1_cfg = load_uc1(args.uc1_config, args.run_id)
-    uc1_layout = uc1_cfg["layout"] if uc1_cfg else None
+    thesis_cfg = None
+    if getattr(args, "thesis_config", None):
+        from control_match.thesis_config import load as load_thesis
+        thesis_cfg = load_thesis(args.thesis_config)
+    experiment_cfg = thesis_cfg or uc1_cfg
+    uc1_layout = experiment_cfg["layout"] if experiment_cfg else None
+    carried_ble = thesis_cfg is not None and not uc1_layout["ble_application"]
     control_config = None
     if args.control_target_id:
         from control_match.n5_config import load as load_n5
+        from control_match.thesis_config import control_registration
         control_config = EngineConfig(
             n5_registration=load_n5(args.n5_config, args.run_id) if getattr(args, "n5_config", None) else None,
-            uc1_config=uc1_cfg,
+            uc1_config=control_registration(thesis_cfg) if thesis_cfg else uc1_cfg,
             side="ble",
             run_id=args.run_id,
             sample_rate=args.sample_rate,
@@ -197,7 +204,7 @@ def main(argv=None):
             timeout=frag_limits.get("timeout_s", 2.0),
             pending_limit=frag_limits.get("pending_limit"),
             closed_limit=frag_limits.get("closed_limit"),
-            allowed_run_id=args.run_id if uc1_cfg else None,
+            allowed_run_id=args.run_id if experiment_cfg else None,
             layout=uc1_layout,
             allow_diagnostic_legacy=bool(args.diagnostic_legacy_on_secondary),
         )
@@ -220,7 +227,14 @@ def main(argv=None):
                     counts["aux_ptr_unsupported_phy"] += 1
                 raw_control = None
                 try:
-                    raw_control = compact_extractor(packet) if packet["kind"] in legacy_kinds else control_payload(packet, "ble", layout=uc1_layout)
+                    if carried_ble:
+                        if packet["kind"] == "auxiliary" and packet["crc_ok"]:
+                            length_ok = packet["pdu_length"] == uc1_layout["secondary_payload_bytes"]
+                            packet["carriage_disposition"] = "length_match" if length_ok else "other_length"
+                            counts["carriage_" + packet["carriage_disposition"]] += 1
+                    else:
+                        raw_control = (compact_extractor(packet) if packet["kind"] in legacy_kinds
+                                       else control_payload(packet, "ble", layout=uc1_layout))
                     if raw_control is not None:
                         record = control_record(raw_control, "ble", layout=uc1_layout)
                         packet["control_record"] = record
@@ -338,6 +352,8 @@ def main(argv=None):
     source_paths += [here.parent / "control_match" / name for name in ("protocol.py", "analyze.py", "packet_adapter.py", "compact.py")]
     if uc1_cfg:
         source_paths.append(here.parent / "control_match" / "uc1_config.py")
+    if thesis_cfg:
+        source_paths.append(here.parent / "control_match" / "thesis_config.py")
     if control:
         source_paths += [here.parent / "control_match" / name for name in
                          ("control_engine.py", "live_control.py", "packet_adapter.py", "protocol.py",
@@ -346,6 +362,7 @@ def main(argv=None):
     control_result = control.finish(receiver_status) if control else None
     summary = {
         "schema": "exadv_rx_v3", "control_parser": "b243_v1_v2_c1_uc1_c3", "uc1_config_sha256": uc1_cfg["sha256"] if uc1_cfg else None, "receiver_version": "2026-10-26-window-retry1", "start_utc": start_utc,
+        "thesis_config_sha256": thesis_cfg["sha256"] if thesis_cfg else None,
         "end_utc": datetime.now(timezone.utc).isoformat(),
         "status": receiver_status,
         "diagnostic_mode": "legacy_pdu_on_secondary_channel" if args.diagnostic_legacy_on_secondary else None,

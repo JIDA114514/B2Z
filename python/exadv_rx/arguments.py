@@ -50,6 +50,7 @@ def parse_args(argv=None):
                         help="N2 separate captures are decode-only; no shared RF epoch")
     parser.add_argument("--n5-config", type=str, help="Frozen N5 registration JSON")
     parser.add_argument("--uc1-config", type=str, help="Frozen UC1 manifest JSON")
+    parser.add_argument("--thesis-config", type=Path, help="Thesis manifest for offline CI8 decode")
     parser.add_argument("--control-target-id", type=int, action="append",
                         help="enable B2 43 software-control processing for this node/group ID; repeatable")
     parser.add_argument("--control-sender-id", default="configured_board")
@@ -129,6 +130,9 @@ def parse_args(argv=None):
                     raise ValueError("UC1 time profile requires --control-target-id 1 and unknown reference bound")
                 if args.control_target_id != [1]:
                     raise ValueError("UC1 time profile requires --control-target-id 1 on BLE side")
+        if getattr(args, "thesis_config", None):
+            from control_match.thesis_config import receiver_config
+            receiver_config(args, "ble")
         if not args.iq_file and args.format != "ci8":
             raise ValueError("HackRF live capture uses ci8")
         if args.iq_file and not args.iq_file.is_file():
@@ -144,7 +148,7 @@ def parse_args(argv=None):
                 (not math.isfinite(args.control_assumed_reference_bound_ms) or
                  args.control_assumed_reference_bound_ms < 0)):
             raise ValueError("control assumed reference bound must be finite and nonnegative")
-    except ValueError as exc:
+    except (OSError, ValueError) as exc:
         parser.error(str(exc))
     return args
 

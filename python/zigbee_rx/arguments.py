@@ -41,6 +41,7 @@ def parse_args(argv=None, *, control_mode=False):
                        help="optional B2 43 command ID filter; omit for a multi-task run")
         p.add_argument("--n5-config", type=str, help="Frozen N5 registration JSON")
         p.add_argument("--uc1-config", type=str, help="Frozen UC1 manifest JSON")
+        p.add_argument("--thesis-config", type=Path, help="Thesis manifest for offline CI8 decode")
         p.add_argument("--control-target-id", type=int, action="append",
                        help="enable B2 43 software-control processing for this node/group ID; repeatable")
         p.add_argument("--control-sender-id", default="configured_board")
@@ -125,6 +126,9 @@ def parse_args(argv=None, *, control_mode=False):
                     raise ValueError("UC1 time profile requires --control-target-id 2 and unknown reference bound")
                 if a.control_target_id != [2]:
                     raise ValueError("UC1 time profile requires --control-target-id 2 on ZigBee side")
+        if getattr(a, "thesis_config", None):
+            from control_match.thesis_config import receiver_config
+            receiver_config(a, "zigbee")
         if a.iq_file:
             if not a.iq_file.is_file():
                 raise ValueError("iq-file not found")
@@ -137,7 +141,7 @@ def parse_args(argv=None, *, control_mode=False):
         # Validate all DSP settings before opening files or starting USB capture.
         ZigBeeDecoder(a.sample_rate, a.center_hz, frequency, a.demod, a.symbol_order,
                       a.cutoff_hz, a.cfo_hz, a.soft_retry, a.preamble_max_distance)
-    except ValueError as exc:
+    except (OSError, ValueError) as exc:
         p.error(str(exc))
     return a
 

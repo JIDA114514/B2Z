@@ -43,6 +43,7 @@ DEFAULT_PARITY = "N"
 
 ERROR_PREFIXES = (
     "UC1_ERROR ",
+    "THESIS_ERROR ",
     "CONTROL_PLAN_ERROR ",
     "CAPACITY_ERROR ",
     "Usage: b2z_",
@@ -260,6 +261,7 @@ def execute_serial_run(
     dump_timeout_margin_s: float = 300.0,
     post_end_drain_s: float = 0.5,
     verify_log: bool = True,
+    cancel_requested=None,
     quiet: bool = False,
     clock=time.monotonic,
     sleep=time.sleep,
@@ -281,7 +283,12 @@ def execute_serial_run(
     # Drain any stale bytes sitting in the UART RX buffer before sending
     if hasattr(ser, "reset_input_buffer"):
         ser.reset_input_buffer()
+    start_deadline = clock() + start_timeout_s
     while True:
+        if cancel_requested is not None and cancel_requested():
+            raise RuntimeError("board start cancelled before command")
+        if clock() >= start_deadline:
+            raise TimeoutError("timed out draining stale serial input")
         waiting = getattr(ser, "in_waiting", 0)
         if not waiting:
             break
@@ -299,9 +306,9 @@ def execute_serial_run(
 
     t0 = clock()
     max_deadline = t0 + board_duration_s + dump_timeout_margin_s
-    start_deadline = t0 + start_timeout_s
 
     started_armed = False
+    stop_sent = False
     rf_final_seen = False
     cost_stats_seen = False
     terminal_end_seen = False
@@ -320,6 +327,10 @@ def execute_serial_run(
         # Pace command characters so Zynq's 64B hardware FIFO never overflows during FreeRTOS tick sleep
         payload = command.encode("ascii") + eol_bytes
         delay_s = max(0.0, char_delay_ms / 1000.0)
+        if cancel_requested is not None and (
+            cancel_requested() or clock() + delay_s * len(payload) >= start_deadline
+        ):
+            raise RuntimeError("insufficient capture lead for serial command")
         if delay_s > 0:
             for b in payload:
                 ser.write(bytes([b]))
@@ -333,6 +344,13 @@ def execute_serial_run(
 
         while True:
             now = clock()
+            if cancel_requested is not None and cancel_requested():
+                if started_armed and not rf_final_seen and not stop_sent:
+                    stop_payload = b"bluebee_perf_stop?" + eol_bytes
+                    ser.write(stop_payload)
+                    stop_sent = True
+                    if hasattr(ser, "flush"):
+                        ser.flush()
             waiting = getattr(ser, "in_waiting", 0)
             chunk = ser.read(waiting if waiting and waiting > 0 else 256)
             if chunk:

@@ -46,7 +46,9 @@ class ControlTracker:
                 if command_id is None or task["command_id"] == command_id
                 for slot in range(task["first_slot"], task["first_slot"] + task["attempts"])
             })
-            if uc1_config["profile"] == "time":
+            if uc1_config.get("schema") == "b2z_thesis_config_v1":
+                self.active_slots = [row["slot"] for row in uc1_config["slots"] if row["kind"] != "silent"]
+            elif uc1_config["profile"] == "time":
                 if command_id is None:
                     self.active_slots = list(range(uc1_config["planned_slots"]))
                 elif command_id == 0:
@@ -135,8 +137,13 @@ def main(argv=None) -> int:
     if getattr(args, "uc1_config", None):
         from control_match.uc1_config import load as load_uc1
         uc1_cfg = load_uc1(args.uc1_config, args.run_id)
-    uc1_layout = uc1_cfg["layout"] if uc1_cfg else None
-    tracker = ControlTracker(args.run_id, args.command_id, planned, layout=uc1_layout, uc1_config=uc1_cfg)
+    thesis_cfg = None
+    if getattr(args, "thesis_config", None):
+        from control_match.thesis_config import load as load_thesis
+        thesis_cfg = load_thesis(args.thesis_config)
+    experiment_cfg = thesis_cfg or uc1_cfg
+    uc1_layout = experiment_cfg["layout"] if experiment_cfg else None
+    tracker = ControlTracker(args.run_id, args.command_id, planned, layout=uc1_layout, uc1_config=experiment_cfg)
     decoder = ZigBeeDecoder(args.sample_rate, args.center_hz, channel_frequency(args.channel),
                             args.demod, args.symbol_order, args.cutoff_hz, args.cfo_hz,
                             args.soft_retry, args.preamble_max_distance)
@@ -151,9 +158,10 @@ def main(argv=None) -> int:
     control_config = None
     if args.control_target_id:
         from control_match.n5_config import load as load_n5
+        from control_match.thesis_config import control_registration
         control_config = EngineConfig(
             n5_registration=load_n5(args.n5_config, args.run_id) if getattr(args, "n5_config", None) else None,
-            uc1_config=uc1_cfg,
+            uc1_config=control_registration(thesis_cfg) if thesis_cfg else uc1_cfg,
             side="zigbee",
             run_id=args.run_id,
             sample_rate=args.sample_rate,
@@ -286,6 +294,8 @@ def main(argv=None) -> int:
     sources += [here.parent / "experiment_tools" / name for name in ("receiver_defaults.py", "reporting.py")]
     if uc1_cfg:
         sources.append(here.parent / "control_match" / "uc1_config.py")
+    if thesis_cfg:
+        sources.append(here.parent / "control_match" / "thesis_config.py")
     if control:
         sources += [here.parent / "control_match" / name for name in
                     ("control_engine.py", "live_control.py", "packet_adapter.py", "n5_observation.py", "n3_holdover.py")]
@@ -295,6 +305,7 @@ def main(argv=None) -> int:
         "schema": "zigbee_control_rx_v1", "control_parser": "b243_v1_v2_c1_uc1",
         "uc1_config_sha256": uc1_cfg["sha256"] if uc1_cfg else None,
         "receiver_version": "control-v1-live1",
+        "thesis_config_sha256": thesis_cfg["sha256"] if thesis_cfg else None,
         "status": receiver_status, "error": error,
         "start_utc": start_utc, "end_utc": datetime.now(timezone.utc).isoformat(),
         "config": {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},

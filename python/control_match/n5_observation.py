@@ -7,6 +7,7 @@ class ObservationClock(_LocalClock):
     def __init__(self, config, registration):
         super().__init__(replace(config, history_size=8, min_rate_span_ms=4000))
         self.registration = registration
+        self.candidate_min_interval_ms = registration.get("candidate_min_interval_ms", 0)
         self.state = 'acquiring'
         self.candidate = None
         self.progress = 0
@@ -96,6 +97,9 @@ class ObservationClock(_LocalClock):
             if (self.candidate is None or self.last_candidate_available is not None and
                     self.progress-self.last_candidate_available > 10*self.config.sample_rate):
                 self.candidate = _LocalClock(self.config)
+            latest = self.candidate.latest_ref_ms
+            if latest is not None and ref_ms - latest < self.candidate_min_interval_ms:
+                return 'candidate_interval_not_due'
             status = self.candidate.observe(slot, ref_ms, packet_start_sample)
             if status != 'clock_updated':
                 return status

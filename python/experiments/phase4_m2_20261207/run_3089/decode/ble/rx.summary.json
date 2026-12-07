@@ -1,0 +1,125 @@
+{
+  "schema": "exadv_rx_v3",
+  "control_parser": "b243_v1_v2_c1_uc1_c3",
+  "uc1_config_sha256": null,
+  "receiver_version": "2026-10-26-window-retry1",
+  "start_utc": "2026-12-07T10:55:21.823406+00:00",
+  "thesis_config_sha256": "40b1693aeefc1f51e1f27b965e55c99843e818f0020ad2f53ef082f1ac02fcaf",
+  "end_utc": "2026-12-07T10:55:32.070193+00:00",
+  "status": "complete",
+  "diagnostic_mode": null,
+  "error": null,
+  "config": {
+    "channels": [
+      3
+    ],
+    "whitening_channels": [
+      3
+    ],
+    "sample_rate": 4000000,
+    "center_hz": 2410000000.0,
+    "iq_file": "build/phase4_m2/run_3089/raw/ble.ci8",
+    "format": "ci8",
+    "serial": null,
+    "lna": 24,
+    "vga": 20,
+    "amp": false,
+    "duration": 0,
+    "block_samples": 65536,
+    "queue_blocks": 64,
+    "stall_timeout": 10,
+    "sync_threshold": 0.84,
+    "dc_block_hz": 1000,
+    "timing_retry": true,
+    "channel_cutoff_hz": 850000,
+    "pair_tolerance_us": 20,
+    "diagnostic_pairs": true,
+    "diagnostic_pair_window_us": 2000,
+    "diagnostic_legacy_on_secondary": false,
+    "save_iq": false,
+    "output": "build/phase4_m2/run_3089/decode/ble/rx",
+    "experiment_dir": null,
+    "analysis_id": null,
+    "quiet": true,
+    "run_id": 3089,
+    "control_layout": "separate",
+    "n5_config": null,
+    "uc1_config": null,
+    "thesis_config": "build/phase4_m2/run_3089/manifest.json",
+    "control_target_id": null,
+    "control_sender_id": "configured_board",
+    "control_accept_broadcast": false,
+    "control_assumed_reference_bound_ms": null
+  },
+  "capture_command": null,
+  "capture_returncode": null,
+  "capture_stats": {
+    "bytes_read": 168000000,
+    "queue_high_water": 64
+  },
+  "counts": {
+    "clipped_components": 0,
+    "samples_processed": 84000000,
+    "packets": 98,
+    "auxiliary": 98,
+    "carriage_length_match": 98,
+    "compact_pending": 0,
+    "compact_closed": 0,
+    "compact_pending_peak": 0,
+    "compact_closed_peak": 0
+  },
+  "channels": {
+    "3": {
+      "sync_candidates": 100,
+      "packets": 98,
+      "hard_crc_failure_candidates": 2,
+      "timing_retry_attempts": 12,
+      "crc_failure_candidates": 2
+    }
+  },
+  "matched_events": 0,
+  "expired_primary": 0,
+  "diagnostic_pairs": 0,
+  "diagnostic_expired_primary": 0,
+  "diagnostic_pending_overflow": 0,
+  "pending_primary": 0,
+  "wall_duration_s": 10.246501680998335,
+  "processed_sample_duration_s": 21.0,
+  "processing_ms_recent": {
+    "samples": 1283,
+    "mean": 7.038193153536171,
+    "p99": 9.125050800066688,
+    "max": 13.514315000065835
+  },
+  "stderr_tail": [],
+  "files": {
+    "packets": "build/phase4_m2/run_3089/decode/ble/rx.packets.jsonl",
+    "events": "build/phase4_m2/run_3089/decode/ble/rx.events.jsonl",
+    "summary": "build/phase4_m2/run_3089/decode/ble/rx.summary.json",
+    "text": "build/phase4_m2/run_3089/decode/ble/rx.summary.txt",
+    "report": "build/phase4_m2/run_3089/decode/ble/rx.report.md",
+    "stderr": "build/phase4_m2/run_3089/decode/ble/rx.hackrf.log"
+  },
+  "control_engine": null,
+  "sources_sha256": {
+    "exadv_rx/receive.py": "81c81f7d182ea64d88861b212c4694f909555a0726aa83bbf170979465703b82",
+    "exadv_rx/arguments.py": "1c6ea836b3f2dbe30c7cd32c42d206bb852d8a79a6de944ac07e6a5b85de5a0f",
+    "exadv_rx/decoder.py": "7eb41541675e2130be8cbcee5c9148b787fce2d9ebb6dd84ff68200efbcdadf2",
+    "exadv_rx/protocol.py": "72ab18205fe54856fc6e9d51e748bd88f82d7c439831b5ef287fef629887304b",
+    "experiment_tools/receiver_defaults.py": "e9231cd5a7af2a945ab3b3675f19434133ce1739c446fcdac2e0bf0c20bd6a3b",
+    "experiment_tools/reporting.py": "abf9f4b163d3f3186746375f3d5ac7d373dee3f7b65dfbbe1d87a5b4919551ef",
+    "control_match/protocol.py": "d28b33f4a05cd90fd47e897432dc6d8d28598f87bbfa10dd1a51fa062450bcfb",
+    "control_match/analyze.py": "a0904b0f556246cd1c2b7bdcacef563b31514f23914ed265a9d3c783776eb21f",
+    "control_match/packet_adapter.py": "074a8770dac09b435f4c500a9dce89dd05e2c42599a28c33eb5818a2f5cf3383",
+    "control_match/compact.py": "e42127e7e850b51a79e13509e91916a794f549f45dbaec00e3f939bd54b8a18b",
+    "control_match/thesis_config.py": "ba1b547baff96edf7f8944429716f4aa866a27a92780709e1172ff10bba8f6b9"
+  },
+  "limitations": [
+    "LE 1M only; fixed RF capture, no host-timed frequency hopping",
+    "DC blocker/filter and demodulation timing require calibration before synchronization claims",
+    "sample timestamps are relative to capture, not hardware/UTC timestamps",
+    "HackRF/USB sample losses may be unobservable in raw IQ; no guaranteed gap-free timeline",
+    "CRC-failure counts refer to sync candidates, not uniquely identified transmitted packets",
+    "no PRR without independently supplied TX counts and matched observation window"
+  ]
+}

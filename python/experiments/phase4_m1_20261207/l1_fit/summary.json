@@ -1,0 +1,1752 @@
+{
+  "schema": "b2z_l1_calibration_v1",
+  "binding": {
+    "sample_rate": 4000000,
+    "ble_serial": "000000000000000017c467dc2926a0c3",
+    "ieee_serial": "000000000000000017c467dc3348a6c3",
+    "clock_master_serial": "000000000000000017c467dc3348a6c3",
+    "lna": 32,
+    "vga": 20,
+    "center_hz": 2410000000,
+    "sign_convention": "ieee_minus_ble"
+  },
+  "correlation": {
+    "dc_block_hz": 1000,
+    "search_radius_samples": 16,
+    "min_correlation": 0.7
+  },
+  "fit_run_ids": [
+    3085
+  ],
+  "holdout_run_ids": [
+    3003
+  ],
+  "input_hashes": {
+    "3085": "a83ca674196630dc98de3e9c9d5fb423851601e16ae320f8a8e9d0f239cba636",
+    "3003": "244ef332292bc514dd1ac20d39bfe5383db5ed3e4f6c35a32c6d383db9bd1a01"
+  },
+  "decoder_settings": {
+    "ble": {
+      "dc_block_hz": 1000.0,
+      "sync_threshold": 0.84,
+      "timing_retry": true,
+      "channel_cutoff_hz": 850000
+    },
+    "ieee": {
+      "dc_block_hz": 1000.0,
+      "cutoff_hz": 700000,
+      "cfo_hz": 0,
+      "demod": "phase",
+      "symbol_order": "project",
+      "soft_retry": true,
+      "preamble_max_distance": 80
+    }
+  },
+  "rows": [
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 22138020,
+      "end_sample": 22144020,
+      "delay_us": null,
+      "correlation": 0.621895432472229,
+      "reason": "correlation_below_threshold"
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 24137902,
+      "end_sample": 24143902,
+      "delay_us": -0.10308321565389633,
+      "correlation": 0.982343852519989
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 34137296,
+      "end_sample": 34143296,
+      "delay_us": -0.10302131623029709,
+      "correlation": 0.9825831651687622
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 36137820,
+      "end_sample": 36143820,
+      "delay_us": -0.11244349181652069,
+      "correlation": 0.963206946849823
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 58136694,
+      "end_sample": 58142694,
+      "delay_us": -0.10134849697351456,
+      "correlation": 0.9825087189674377
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 70136641,
+      "end_sample": 70142641,
+      "delay_us": -0.10981883853673935,
+      "correlation": 0.9658991098403931
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 72136369,
+      "end_sample": 72142369,
+      "delay_us": -0.10341868549585342,
+      "correlation": 0.9820095300674438
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 82136638,
+      "end_sample": 82142638,
+      "delay_us": -0.10834705829620361,
+      "correlation": 0.9787428379058838
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 94136680,
+      "end_sample": 94142680,
+      "delay_us": -0.1056896522641182,
+      "correlation": 0.9699103236198425
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 96135900,
+      "end_sample": 96141900,
+      "delay_us": -0.10736039280891418,
+      "correlation": 0.9815071821212769
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 106136002,
+      "end_sample": 106142002,
+      "delay_us": -0.10043425112962723,
+      "correlation": 0.9830442070960999
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 108136226,
+      "end_sample": 108142226,
+      "delay_us": -0.10090211778879166,
+      "correlation": 0.9826204776763916
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 118136107,
+      "end_sample": 118142107,
+      "delay_us": -0.10128511488437653,
+      "correlation": 0.9834152460098267
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 120135431,
+      "end_sample": 120141431,
+      "delay_us": -0.10130564123392105,
+      "correlation": 0.982528030872345
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 130135366,
+      "end_sample": 130141366,
+      "delay_us": -0.10182056576013565,
+      "correlation": 0.9822805523872375
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 132135652,
+      "end_sample": 132141652,
+      "delay_us": -0.10403892397880554,
+      "correlation": 0.9821940064430237
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 142134809,
+      "end_sample": 142140809,
+      "delay_us": -0.10317942500114441,
+      "correlation": 0.9822964072227478
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 144135570,
+      "end_sample": 144141570,
+      "delay_us": -0.13226237148046494,
+      "correlation": 0.9351885318756104
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 154134626,
+      "end_sample": 154140626,
+      "delay_us": -0.10027060657739639,
+      "correlation": 0.9829800724983215
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 156135266,
+      "end_sample": 156141266,
+      "delay_us": -0.10278639942407608,
+      "correlation": 0.9825680255889893
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 166134418,
+      "end_sample": 166140418,
+      "delay_us": -0.1049550324678421,
+      "correlation": 0.9821528792381287
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 168135346,
+      "end_sample": 168141346,
+      "delay_us": -0.10189548879861832,
+      "correlation": 0.9825358390808105
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 178134098,
+      "end_sample": 178140098,
+      "delay_us": -0.12123023718595505,
+      "correlation": 0.9534647464752197
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 180135155,
+      "end_sample": 180141155,
+      "delay_us": -0.10244026780128479,
+      "correlation": 0.9821360111236572
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 190134086,
+      "end_sample": 190140086,
+      "delay_us": -0.10310187935829163,
+      "correlation": 0.9826837778091431
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 192134810,
+      "end_sample": 192140810,
+      "delay_us": -0.10676009953022003,
+      "correlation": 0.9805167317390442
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 202133516,
+      "end_sample": 202139516,
+      "delay_us": -0.10785786062479019,
+      "correlation": 0.9814918637275696
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 204134339,
+      "end_sample": 204140339,
+      "delay_us": -0.10422687977552414,
+      "correlation": 0.9823257327079773
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 214133712,
+      "end_sample": 214139712,
+      "delay_us": -0.10314565151929855,
+      "correlation": 0.979929506778717
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 216133531,
+      "end_sample": 216139531,
+      "delay_us": -0.10299096256494522,
+      "correlation": 0.9827970862388611
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 226133383,
+      "end_sample": 226139383,
+      "delay_us": -0.1005999818444252,
+      "correlation": 0.9831672310829163
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 228133753,
+      "end_sample": 228139753,
+      "delay_us": -0.10148590058088303,
+      "correlation": 0.9823004007339478
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 238133287,
+      "end_sample": 238139287,
+      "delay_us": -0.10258598625659943,
+      "correlation": 0.9828546643257141
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 240133753,
+      "end_sample": 240139753,
+      "delay_us": -0.09999781101942062,
+      "correlation": 0.9827318787574768
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 250132842,
+      "end_sample": 250138842,
+      "delay_us": -0.09773290157318115,
+      "correlation": 0.9830417037010193
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 252133316,
+      "end_sample": 252139316,
+      "delay_us": -0.10560695827007294,
+      "correlation": 0.9824109077453613
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 262133050,
+      "end_sample": 262139050,
+      "delay_us": -0.10228893160820007,
+      "correlation": 0.9821544885635376
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 264132520,
+      "end_sample": 264138520,
+      "delay_us": -0.09997241199016571,
+      "correlation": 0.9825458526611328
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 274132625,
+      "end_sample": 274138625,
+      "delay_us": -0.10720431059598923,
+      "correlation": 0.9810512661933899
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 276132466,
+      "end_sample": 276138466,
+      "delay_us": -0.10538693517446518,
+      "correlation": 0.9798690676689148
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 286132600,
+      "end_sample": 286138600,
+      "delay_us": -0.10240232199430466,
+      "correlation": 0.9824787974357605
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 288132024,
+      "end_sample": 288138024,
+      "delay_us": -0.10472898185253143,
+      "correlation": 0.9821965098381042
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 300132349,
+      "end_sample": 300138349,
+      "delay_us": null,
+      "correlation": 0.6322117447853088,
+      "reason": "correlation_below_threshold"
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 310132404,
+      "end_sample": 310138404,
+      "delay_us": -0.10364706069231033,
+      "correlation": 0.9821357727050781
+    },
+    {
+      "run_id": 3085,
+      "component": "hardware",
+      "role": "fit",
+      "start_sample": 312131578,
+      "end_sample": 312137578,
+      "delay_us": -0.10283537954092026,
+      "correlation": 0.982160747051239
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 10,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 11,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 16,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 17,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 22,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 23,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 28,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 29,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 34,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 35,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 40,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 41,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 46,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 47,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 52,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 53,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 58,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 59,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 64,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 65,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 70,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 71,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 76,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 77,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 82,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 83,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 88,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 89,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 94,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 95,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 100,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 101,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 106,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 107,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 112,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 113,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 118,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 119,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 124,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 125,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 130,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 131,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 136,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 137,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 142,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 143,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 148,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 149,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 154,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3085,
+      "component": "decoder",
+      "role": "fit",
+      "slot": 155,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 22105825,
+      "end_sample": 22111825,
+      "delay_us": null,
+      "correlation": 0.5993193984031677,
+      "reason": "correlation_below_threshold"
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 24105065,
+      "end_sample": 24111065,
+      "delay_us": 0.017605027183890343,
+      "correlation": 0.9815350770950317
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 34105174,
+      "end_sample": 34111174,
+      "delay_us": 0.020698944106698036,
+      "correlation": 0.9915259480476379
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 36104955,
+      "end_sample": 36110955,
+      "delay_us": 0.01787612959742546,
+      "correlation": 0.9918255805969238
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 46104476,
+      "end_sample": 46110476,
+      "delay_us": 0.017806848511099815,
+      "correlation": 0.9917123913764954
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 48104500,
+      "end_sample": 48110500,
+      "delay_us": 0.02107314020395279,
+      "correlation": 0.9911087155342102
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 58104537,
+      "end_sample": 58110537,
+      "delay_us": 0.01585124433040619,
+      "correlation": 0.9910708069801331
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 60104236,
+      "end_sample": 60110236,
+      "delay_us": 0.02064715325832367,
+      "correlation": 0.9912474155426025
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 70104198,
+      "end_sample": 70110198,
+      "delay_us": 0.023963721469044685,
+      "correlation": 0.9913227558135986
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 72104455,
+      "end_sample": 72110455,
+      "delay_us": 0.023107871413230896,
+      "correlation": 0.9910239577293396
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 82103572,
+      "end_sample": 82109572,
+      "delay_us": 0.023597517982125282,
+      "correlation": 0.9870835542678833
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 96103889,
+      "end_sample": 96109889,
+      "delay_us": 0.02273961901664734,
+      "correlation": 0.9913461208343506
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 106103064,
+      "end_sample": 106109064,
+      "delay_us": 0.023516587913036346,
+      "correlation": 0.991063117980957
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 108103604,
+      "end_sample": 108109604,
+      "delay_us": 0.023682381957769394,
+      "correlation": 0.9911800026893616
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 118103216,
+      "end_sample": 118109216,
+      "delay_us": null,
+      "correlation": 0.3546682894229889,
+      "reason": "correlation_below_threshold"
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 120103361,
+      "end_sample": 120109361,
+      "delay_us": 0.020136119797825813,
+      "correlation": 0.9911930561065674
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 130102973,
+      "end_sample": 130108973,
+      "delay_us": 0.022862160578370094,
+      "correlation": 0.9801466464996338
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 132102926,
+      "end_sample": 132108926,
+      "delay_us": 0.022476907819509506,
+      "correlation": 0.9916148781776428
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 144102436,
+      "end_sample": 144108436,
+      "delay_us": 0.02367428131401539,
+      "correlation": 0.9823852777481079
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 154102353,
+      "end_sample": 154108353,
+      "delay_us": null,
+      "correlation": 0.5899034142494202,
+      "reason": "correlation_below_threshold"
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 168102233,
+      "end_sample": 168108233,
+      "delay_us": 0.022019391879439354,
+      "correlation": 0.9917442798614502
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 178102112,
+      "end_sample": 178108112,
+      "delay_us": 0.02058723382651806,
+      "correlation": 0.9921404719352722
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 180101923,
+      "end_sample": 180107923,
+      "delay_us": 0.02235977165400982,
+      "correlation": 0.9925416707992554
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 190101652,
+      "end_sample": 190107652,
+      "delay_us": 0.0209075678139925,
+      "correlation": 0.9916175603866577
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 192101617,
+      "end_sample": 192107617,
+      "delay_us": 0.022987524047493935,
+      "correlation": 0.9914959073066711
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 202101533,
+      "end_sample": 202107533,
+      "delay_us": 0.01604563184082508,
+      "correlation": 0.9911483526229858
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 214101027,
+      "end_sample": 214107027,
+      "delay_us": 0.025880901142954826,
+      "correlation": 0.9687620997428894
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 216100942,
+      "end_sample": 216106942,
+      "delay_us": 0.020911525934934616,
+      "correlation": 0.9887558817863464
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 226100746,
+      "end_sample": 226106746,
+      "delay_us": 0.01985093392431736,
+      "correlation": 0.9912157654762268
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 228100770,
+      "end_sample": 228106770,
+      "delay_us": 0.019021710380911827,
+      "correlation": 0.9915695786476135
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 238100682,
+      "end_sample": 238106682,
+      "delay_us": 0.022074395790696144,
+      "correlation": 0.9918754696846008
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 240101038,
+      "end_sample": 240107038,
+      "delay_us": 0.019136616960167885,
+      "correlation": 0.9919498562812805
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 250100038,
+      "end_sample": 250106038,
+      "delay_us": 0.022324983030557632,
+      "correlation": 0.9916033148765564
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 252100299,
+      "end_sample": 252106299,
+      "delay_us": 0.021260090172290802,
+      "correlation": 0.9913578033447266
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 262100453,
+      "end_sample": 262106453,
+      "delay_us": 0.021323896944522858,
+      "correlation": 0.9914063215255737
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 274099896,
+      "end_sample": 274105896,
+      "delay_us": 0.019065920263528824,
+      "correlation": 0.9912524819374084
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 276100037,
+      "end_sample": 276106037,
+      "delay_us": 0.02483374811708927,
+      "correlation": 0.9878512024879456
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 286099615,
+      "end_sample": 286105615,
+      "delay_us": 0.01847003772854805,
+      "correlation": 0.9918150305747986
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 298099130,
+      "end_sample": 298105130,
+      "delay_us": 0.02099623903632164,
+      "correlation": 0.9867188930511475
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 300099257,
+      "end_sample": 300105257,
+      "delay_us": 0.02348206378519535,
+      "correlation": 0.9917111396789551
+    },
+    {
+      "run_id": 3003,
+      "component": "hardware",
+      "role": "holdout",
+      "start_sample": 310099019,
+      "end_sample": 310105019,
+      "delay_us": 0.01825534552335739,
+      "correlation": 0.9918556809425354
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 10,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 11,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 16,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 17,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 22,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 23,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 28,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 29,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 34,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 35,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 40,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 41,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 46,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 47,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 52,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 53,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 58,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 59,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 64,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 65,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 70,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 71,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 76,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 77,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 82,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 83,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 88,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 89,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 94,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 95,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 100,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 101,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 106,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 107,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 112,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 113,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 118,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 119,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 124,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 125,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 130,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 131,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 136,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 137,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 142,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 143,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 148,
+      "delay_us": 0.0,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 149,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 154,
+      "delay_us": 0.25,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    },
+    {
+      "run_id": 3003,
+      "component": "decoder",
+      "role": "holdout",
+      "slot": 155,
+      "delay_us": null,
+      "known_spacing_us": 400,
+      "known_spacing_evidence": "JC-A, b=0, fixed firmware layout (400+8b) us"
+    }
+  ],
+  "hardware_offset_us": -0.10308321565389633,
+  "decoder_offset_us": 0.0,
+  "hardware_holdout": {
+    "n": 38,
+    "mean_us": 0.12421772055523961,
+    "sd_us": 0.002401093954317065,
+    "median_us": 0.12424983084201813,
+    "abs_p50_us": 0.12424983084201813,
+    "abs_p95_us": 0.1271774411201477,
+    "abs_p99_us": 0.12857667017728092,
+    "min_us": 0.11893445998430252,
+    "max_us": 0.12896411679685116
+  },
+  "decoder_holdout": {
+    "n": 39,
+    "mean_us": 0.11538461538461539,
+    "sd_us": 0.12625884343901897,
+    "median_us": 0.0,
+    "abs_p50_us": 0.0,
+    "abs_p95_us": 0.25,
+    "abs_p99_us": 0.25,
+    "min_us": 0.0,
+    "max_us": 0.25
+  },
+  "analysis": "l1-calibrate",
+  "spec_sha256": "11a3377d01fb880787f2c2d7f39170f4a9f15507d0d9119d2ad392708d6b4a85"
+}

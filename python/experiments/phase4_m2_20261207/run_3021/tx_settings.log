@@ -1,0 +1,56 @@
+> bluebee_perf_status?
+PERF_STATS final=0 test=pure state=idle payload_len=0 interval_us=0 duration_s=0 run_id=0 mode=realtime mode_id=0 batch_size=0 expected_packets=0 elapsed_us=0 scheduled=0 generated=0 tx_started=0 tx_completed=0 deadline_miss=0 dma_timeout=0
+PERF_TIMING final=0 test=pure stage=frame samples=0 min_us=0 max_us=0 avg_us=0
+PERF_TIMING final=0 test=pure stage=mapping samples=0 min_us=0 max_us=0 avg_us=0
+PERF_TIMING final=0 test=pure stage=gfsk samples=0 min_us=0 max_us=0 avg_us=0
+PERF_TIMING final=0 test=pure stage=total samples=0 min_us=0 max_us=0 avg_us=0
+
+> tx1_attenuation?
+tx1_attenuation=10000
+
+> tx1_attenuation= 30000
+tx1_attenuation=0
+
+> tx2_attenuation?
+tx2_attenuation=10000
+
+> tx2_attenuation= 30000
+tx2_attenuation=0
+
+> tx1_attenuation?
+tx1_attenuation=0
+
+> tx2_attenuation?
+tx2_attenuation=0
+
+> bluebee_perf_status?
+PERF_STATS final=0 test=pure state=idle payload_len=0 interval_us=0 duration_s=0 run_id=0 mode=realtime mode_id=0 batch_size=0 expected_packets=0 elapsed_us=0 scheduled=0 generated=0 tx_started=0 tx_completed=0 deadline_miss=0 dma_timeout=0
+PERF_TIMING final=0 test=pure stage=frame samples=0 min_us=0 max_us=0 avg_us=0
+PERF_TIMING final=0 test=pure stage=mapping samples=0 min_us=0 max_us=0 avg_us=0
+PERF_TIMING final=0 test=pure stage=gfsk samples=0 min_us=0 max_us=0 avg_us=0
+PERF_TIMING final=0 test=pure stage=total samples=0 min_us=0 max_us=0 avg_us=0
+
+> tx1_attenuation?
+tx1_attenuation=0
+
+> tx1_attenuation=30000
+tx1_attenuation=30000
+
+> tx2_attenuation?
+tx2_attenuation=0
+
+> tx2_attenuation=30000
+tx2_attenuation=30000
+
+> tx1_attenuation?
+tx1_attenuation=30000
+
+> tx2_attenuation?
+tx2_attenuation=30000
+
+> tx1_attenuation?
+tx1_attenuation=30000
+
+> tx2_attenuation?
+tx2_attenuation=30000
+

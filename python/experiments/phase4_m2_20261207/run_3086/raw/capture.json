@@ -1,0 +1,39 @@
+{
+  "manifest_sha256": "e7b91cd55ee295baf9df5849091a3fe8c7ccdcf67a18fca752b452823935f2af",
+  "sample_rate": 4000000,
+  "format": "ci8",
+  "slave_armed": false,
+  "all_devices_ready": true,
+  "error": null,
+  "sides": {
+    "ieee": {
+      "command": [
+        "/usr/bin/hackrf_transfer",
+        "-r",
+        "build/phase4_m2/run_3086/raw/ieee.ci8",
+        "-d",
+        "000000000000000017c467dc3348a6c3",
+        "-f",
+        "2410000000",
+        "-s",
+        "4000000",
+        "-l",
+        "16",
+        "-g",
+        "10",
+        "-a",
+        "0",
+        "-p",
+        "0",
+        "-n",
+        "1260000000"
+      ],
+      "first_sample_index": 0,
+      "frequency_hz": 2410000000,
+      "bytes": 2520000000,
+      "returncode": 0
+    }
+  },
+  "expected_bytes_per_side": 2520000000,
+  "usb_drop_counter": "unavailable_file_length_checks_sample_count_only"
+}

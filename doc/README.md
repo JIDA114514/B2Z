@@ -1,15 +1,12 @@
 # 文档导航
 
-更新于 2026-12-08。逐轮记录见[实验索引](../python/experiments/index.md)。
+更新于 2026-12-08。历史 `YYYYMMDD_run*` 逐轮记录见[实验索引](../python/experiments/index.md)；Run 3001+ 硕士独立批次目录（`thesis_*` / `phase4_*`）见[实验归档说明](../python/experiments/README.md#硕士实验批次run-3001)与下方硕士阶段汇总报告。
 
 ## 硕士研究
 
-- [阶段④ M1 与 M2 统一实验报告](thesis/phase4_m1_m2_results_20261208.md)汇总论文可引用的时间间距、接入代价、受控吞吐和全部采集轮次。
-
-- [阶段①联合开发计划书](thesis/phase1_joint_development_plan_20261204.md)给出 M1 硬件与解码器两步校准、M2 中间组布局与速率预检、M4 稀疏信标节拍、L2 可配扰动及双端联调验收要求。
-- [硕士实验执行计划](thesis/master_thesis_experiment_execution_plan_20261204.md)规定收发功能确认、固件与采集版本冻结、M1–M4 连续实验及数据验收顺序。
-
-- **研究范围与新增实验**按[硕士论文大纲](thesis/master_thesis_outline_20261130.md)推进。新增实验从 Run 3001 起（`M1–M4`），具体方案和结果汇总放在 `doc/thesis/`，逐轮配置、日志和分析放在 `python/experiments/`。
+- **论文大纲与总路线**：[硕士论文大纲](thesis/master_thesis_outline_20261130.md)（章节结构与研究范围） · [硕士实验执行计划](thesis/master_thesis_experiment_execution_plan_20261204.md)（阶段①–④顺序与验收标准）。
+- **阶段①–③开发与冻结**：[阶段①联合开发计划书](thesis/phase1_joint_development_plan_20261204.md)（配置/波形/双机触发与 L1/L2/M2/M4 接口） · [阶段②实机冒烟与跨启动偏置复测报告](thesis/phase2_hardware_smoke_report_20261204.md)（`3013–3017`、`3071–3081`） · [阶段③收发基线冻结清单](thesis/phase3_transceiver_freeze_20261204.md)（固件/主机 SHA-256 与干净会话 `3082–3083` 复跑）。
+- **阶段④ M1 与 M2 方案及定稿结果**：[M1 与 M2 执行方案](thesis/phase4_m1_m2_execution_plan_20261207.md) · [**阶段④ M1 与 M2 统一实验报告**](thesis/phase4_m1_m2_results_20261208.md)（汇总论文可引用的 L1 时间间距、BLE 接入代价、16 dB 受控吞吐及阶段④ M1/M2 全部实际采集轮次的 Run 索引）。
 - **台架校准记录**：[双 HackRF 共时钟与 P28 硬件触发对齐校准](thesis/dual_hackrf_hw_sync_calibration_20261203.md)（2026-12-03，2480 MHz、4 Msps 双收五轮中位偏置的轮间峰峰值为 0.196 µs）。
 - **实验与代码约束**见[项目指引](../AGENTS.md)。引用既有实验或前作时，从下方会议冻结证据和历史实验查证。
 - **分支、工作树和 Run ID 分工**见[工作流隔离记录](paper/master_thesis_and_repo_organization_plan_20261130.md)。

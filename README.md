@@ -8,7 +8,7 @@
 
 从[文档导航](doc/README.md)查阅硕士研究、会议冻结证据和历史实验。当前研究范围与新增实验见[硕士论文大纲](doc/thesis/master_thesis_outline_20261130.md)，协议字段见 [UC1/C3 设计基准](doc/reference/unified_compact_protocol_proposal.md)。
 
-当前硕士实验进入阶段①收发联合开发。按[阶段①计划书](doc/thesis/phase1_joint_development_plan_20261204.md)先对齐配置、波形、双机触发及评分接口；板端与接收端通过实机短测并冻结版本后，按[实验执行计划](doc/thesis/master_thesis_experiment_execution_plan_20261204.md)连续采集 M1–M4。
+当前硕士研究已完成阶段①收发联合开发、阶段②实机冒烟与跨启动偏置复测（[冒烟报告](doc/thesis/phase2_hardware_smoke_report_20261204.md)）、阶段③收发版本冻结（[冻结清单](doc/thesis/phase3_transceiver_freeze_20261204.md)）以及阶段④的 **M1（双机共参考 L1 间距验证）** 与 **M2（BLE 接入代价与受控有效吞吐）** 定稿实测，完整结果见[阶段④ M1/M2 统一实验报告](doc/thesis/phase4_m1_m2_results_20261208.md)；后续按[实验执行计划](doc/thesis/master_thesis_experiment_execution_plan_20261204.md)评估 M3 并推进 M4。
 
 常用工作流有两类：
 
@@ -23,23 +23,28 @@
 
 **会议基线。** UC1/C3 的 P2–P5 已冻结，涵盖原型初验、无线条件先导和 36 轮确认性对照。数值与结论边界见 [P5 冻结结果](doc/results/uc1_p5_frozen_results_20261124.md)。ITCA 返修在相邻工作树使用 `maint/conf-uc1`，原始基线由 `conf-itca-202611` 标记。见[工作流隔离记录](doc/paper/master_thesis_and_repo_organization_plan_20261130.md)。
 
-**硕士新增实验。** 规划比较纯 BlueBee、BLE 承载 BlueBee 与完整 UC1 的集成代价，并验证按任务需求选择封装和重发次数的固定发送前策略。新增采集从 Run 3001 起。
+**硕士新增实验。** 新增采集从 Run 3001 起，独立归档于 `python/experiments/thesis_*` 与 `python/experiments/phase4_*`（详见[实验归档说明](python/experiments/README.md#硕士实验批次run-3001)）。M1 与 M2 定稿结果见[阶段④ M1/M2 统一实验报告](doc/thesis/phase4_m1_m2_results_20261208.md)；M3（按需）与 M4（稀疏时间信标与发送前策略）待开展。
 
 ## 接收结果与实验归档
 
-实验统一存放在 [`python/experiments/`](python/experiments)。先看[实验索引](python/experiments/index.md)，进入某一轮的 `report.md`，再按需查看两侧接收报告、结构化数据和人工记录。
+实验统一存放在 [`python/experiments/`](python/experiments)。历史 `YYYYMMDD_run*` 实验见[实验索引](python/experiments/index.md)；Run 3001+ 硕士阶段独立批次见[实验归档说明](python/experiments/README.md#硕士实验批次run-3001)。
 
 ```text
 python/experiments/
-├── index.md / index.csv / runs.csv
+├── index.md / index.csv / runs.csv  # 历史 YYYYMMDD_run* 自动索引
 ├── history_*/                       # 原有实验归档
-└── YYYYMMDD_run<run_id>/            # 主机本地日期 + 指定 Run ID
-    ├── experiment.config.json
-    ├── report.md
-    ├── captures/
-    │   ├── ble/<时间_唯一后缀>/rx.*
-    │   └── zigbee/<时间_唯一后缀>/rx.*
-    └── analyses/<回放标识>/<ble|zigbee>/rx.*
+├── YYYYMMDD_run<run_id>/            # 历史及会议期逐轮目录（Run 1001–2810）
+│   ├── experiment.config.json
+│   ├── report.md
+│   ├── captures/
+│   │   ├── ble/<时间_唯一后缀>/rx.*
+│   │   └── zigbee/<时间_唯一后缀>/rx.*
+│   └── analyses/<回放标识>/<ble|zigbee>/rx.*
+├── thesis_dev_20261204/             # 阶段②冒烟（3013–3017, 3071–3081）
+├── thesis_freeze_verify_20261204/   # 阶段③冻结复跑（3082–3083）
+├── phase4_m1_20261207/              # 阶段④ M1 L1 校准与 JC/SC 间距（3001–3012, 3018–3020, 3085）
+├── phase4_m2_20261207/              # 阶段④ M2 30 dB 增益先导与低余量对照（3021–3038, 3086–3136）
+└── phase4_m2_hi_sir_20261208/       # 阶段④ M2 衰减探针（3137–3140）及 16 dB 正式批次（3141–3170）
 ```
 
 每个 `rx.*` 前缀包含 `.summary.json`（完整配置、原始计数及统计）、`.summary.txt`（简短文本）、`.report.md`（可读报告）、`.packets.jsonl`（完整逐包流）及 `.hackrf.log`；BLE 另有 `.events.jsonl`。实时采集默认保存 IQ，可用 `--no-save-iq` 关闭；离线回放默认不复制 IQ。终端显示运行状态、主要结果、数据质量和报告路径，完整计数保留在 JSON 中。
@@ -230,6 +235,9 @@ FreeRTOS 运行时入口在 `app_FreeRTOS/`。串口 console task 会先处理�
 | `bluebee_exadv_perf_start? <payload_len> <interval_us> <duration_s> [run_id] [mode] [batch_size]` | 启动 exadv primary/secondary 性能实验；当前已实现 `mode=0` realtime。 |
 | `b2z_control_start? <run_id> <command_id> [...]` | 启动有限次数的 v1 双协议控制与时间广播；默认 `rf_mode=0` 为同频诊断，末尾 `rf_mode=1` 为 ch39 primary / ch3 secondary，参数见 [FreeRTOS 命令说明](app_FreeRTOS/README.md#十六v1-双协议控制与时间广播命令待上板验证)。 |
 | `b2z_plan_clear?`、`b2z_plan_add? ...`、`b2z_plan_start? <run_id> <period_ms> [rf_mode]` | 建立并启动一轮多任务计划；模式 1 需按跨信道周期重算有效期。逐任务与逐时隙日志见 [FreeRTOS 多任务说明](app_FreeRTOS/README.md#一轮多任务计划待上板验证)。 |
+| `b2z_uc1_start? <9 参数>` | 启动 UC1/C3 会议基线实验（JC/SC/LC、`core`/`time`），详见 [UC1 板端接口](doc/reference/uc1_board_interface.md)。 |
+| `b2z_thesis_start? <16 参数>` | 启动硕士阶段统一实验入口（支持 `pure`/`carried`/`JC`/`SC`/`LC`、可变 `aux_offset_us` 与稀疏 `0x10` 信标），由 `thesis_config.py` 自动生成命令，见 [FreeRTOS 硕士入口](app_FreeRTOS/README.md#硕士实验统一板端入口2026-12-04)与[冻结清单](doc/thesis/phase3_transceiver_freeze_20261204.md)。 |
+| `tx1_attenuation?` / `tx1_attenuation=<mdB>`（`tx2` 同理） | 查询或设置 AD9363 发射衰减（单位 mdB，等号后不加空格；重启后默认恢复 `10000`）。 |
 | `bluebee_perf_status?` | 输出当前配置、运行状态、板端计数器和分阶段生成耗时。 |
 | `bluebee_perf_stop?` | 停止当前性能实验或控制广播；分别输出 `PERF_STATS`、`CONTROL_STATS` 或 `CONTROL_PLAN_STATS`。 |
 

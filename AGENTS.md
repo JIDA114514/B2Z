@@ -1,6 +1,6 @@
 # B2Z 项目指引
 
-更新：2026-12-03。本工作树的 `main` 用于硕士研究《基于单一硬件底座的异构无线通信技术研究》。ITCA 返修使用相邻 `../B2Z-conf-maint` 的 `maint/conf-uc1`。会议冻结标签为 `conf-itca-202611`。操作和归档见[工作流隔离记录](doc/paper/master_thesis_and_repo_organization_plan_20261130.md)。
+更新：2026-12-08。本工作树的 `main` 用于硕士研究《基于单一硬件底座的异构无线通信技术研究》。ITCA 返修使用相邻 `../B2Z-conf-maint` 的 `maint/conf-uc1`。会议冻结标签为 `conf-itca-202611`。操作和归档见[工作流隔离记录](doc/paper/master_thesis_and_repo_organization_plan_20261130.md)。
 
 ## 当前研究范围
 
@@ -12,8 +12,8 @@ UC1/C3、P2–P5 及返修正式九轮（2801–2809，2800 和 2810 为连通�
 
 ## 必须按任务查阅的文档
 
-- 制定硕士实验、评审论文主张或调整章节时，先读[硕士论文大纲](doc/thesis/master_thesis_outline_20261130.md)；涉及双机共参考采集与校准时，同查[双 HackRF 对齐校准记录](doc/thesis/dual_hackrf_hw_sync_calibration_20261203.md)。查找会议冻结材料或历史实验方案时，走[文档导航](doc/README.md)。
-- 引用既有数值、区组比较和适用条件时，以 [P5 冻结结果](doc/results/uc1_p5_frozen_results_20261124.md)及归档返修报告为准，需要逐轮数据时沿报告回查 CSV/JSON。
+- 制定硕士实验、评审论文主张或调整章节时，先读[硕士论文大纲](doc/thesis/master_thesis_outline_20261130.md)；涉及双机共参考采集与校准时，同查[双 HackRF 对齐校准记录](doc/thesis/dual_hackrf_hw_sync_calibration_20261203.md)与[阶段③收发基线冻结清单](doc/thesis/phase3_transceiver_freeze_20261204.md)。查找会议冻结材料或历史实验方案时，走[文档导航](doc/README.md)。
+- 引用既有数值、区组比较和适用条件时，会议基线以 [P5 冻结结果](doc/results/uc1_p5_frozen_results_20261124.md)及归档返修报告为准，硕士阶段已定稿 M1/M2 数值以[阶段④ M1 与 M2 统一实验报告](doc/thesis/phase4_m1_m2_results_20261208.md)为准，需要逐轮数据时沿报告回查 CSV/JSON。
 - 修改包格式、生成器、重发、分片、在线时间适配或相关分析时，必须读 [UC1 设计基准](doc/reference/unified_compact_protocol_proposal.md)与[控制引擎口径](python/control_match/README.md)，遵守其版本隔离、固定布局配置、绝对截止期、pending/closed 容量及 C3 成本规则。协议细节以设计基准为唯一来源，变更须记录原因并重算受影响预算。
 - 论证创新性或引用前作时，按[前作对照与贡献表](doc/paper/prior_work_fulltext_comparison_20261124.md)区分全文、摘要和书目证据，并结合[查新审查](doc/paper/novelty_ab_claims_review_20261118.md)核对原文。BlueBee 原文在 `python/ctc_sim/bluebee/`。已有双协议广播和灯控制不能宣称首次提出；紧凑编码、时间戳、重发和状态机本身不是充分创新。
 - 设计纯 BlueBee 对照、复用 pure/exadv 生成器或开展板端性能测量时，先读 [旧性能协议与支撑实验](doc/reference/legacy_performance_protocol.md)。保留既有命令与字节语义。同任务 UC1 对照使用独立入口。

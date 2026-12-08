@@ -1,8 +1,10 @@
 # 文档导航
 
-更新于 2026-12-04。逐轮记录见[实验索引](../python/experiments/index.md)。
+更新于 2026-12-08。逐轮记录见[实验索引](../python/experiments/index.md)。
 
 ## 硕士研究
+
+- [阶段④ M1 与 M2 统一实验报告](thesis/phase4_m1_m2_results_20261208.md)汇总论文可引用的时间间距、接入代价、受控吞吐和全部采集轮次。
 
 - [阶段①联合开发计划书](thesis/phase1_joint_development_plan_20261204.md)给出 M1 硬件与解码器两步校准、M2 中间组布局与速率预检、M4 稀疏信标节拍、L2 可配扰动及双端联调验收要求。
 - [硕士实验执行计划](thesis/master_thesis_experiment_execution_plan_20261204.md)规定收发功能确认、固件与采集版本冻结、M1–M4 连续实验及数据验收顺序。

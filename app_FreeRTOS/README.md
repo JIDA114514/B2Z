@@ -655,4 +655,11 @@ v2使用长度字段及覆盖完整扩展的应用CRC；旧v1和性能协议不�
 
 ## UC1 板端（2026-11-19）
 
-UC1/C3 板端源码及 SDK 同步已完成，本地验证通过，尚待用户构建上板；主机 UC1 接收适配待完成。新入口 `b2z_uc1_start?` 支持 JC/SC/LC、显式 K/预算 K、core 静默槽与 time 更新槽。参数、实例、计数语义和测试命令见[UC1 板端接口](../doc/reference/uc1_board_interface.md)。旧控制与性能入口保持兼容。
+UC1/C3 板端源码及 SDK 同步已完成并用于 P2–P5 会议基线实测。入口 `b2z_uc1_start?` 支持 JC/SC/LC、显式 K/预算 K、core 静默槽与 time 更新槽。参数、实例、计数语义和测试命令见[UC1 板端接口](../doc/reference/uc1_board_interface.md)。旧控制与性能入口保持兼容。
+
+## 硕士实验统一板端入口（2026-12-04）
+
+硕士阶段新增统一入口 `b2z_thesis_start?`（16 参数，由 `python/control_match/thesis_config.py` 自动生成并经 `thesis_run.py` 下发），在同一套 Zynq-7020 / AD9363 固件中支持 `pure`（纯 BlueBee 2410 MHz）、`carried`（153 B BLE 承载 BlueBee）、`JC`/`SC`/`LC`、可变 `aux_offset_us`（如 `300000` / `30000 µs`）及 `sparse` 固定间隔 `0x10` 时间信标，并输出 `THESIS_CONFIG`、`THESIS_PLAN`、`THESIS_SLOT`、`THESIS_STATS` 与逐阶段硬件计时 `CONTROL_TIME_*`。
+
+- 串口发射衰减命令为 `tx1_attenuation?` / `tx1_attenuation=<mdB>`（`tx2` 同理；等号后不加空格，重启恢复默认 `10000`）。
+- 阶段③已冻结构建镜像与同步文件哈希，详见[阶段③收发基线冻结清单](../doc/thesis/phase3_transceiver_freeze_20261204.md)；阶段④ M1/M2 实测汇总见[统一实验报告](../doc/thesis/phase4_m1_m2_results_20261208.md)。

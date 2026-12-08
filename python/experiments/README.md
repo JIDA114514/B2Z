@@ -22,6 +22,19 @@ python3 python/experiment_tools/manage.py verify
 
 完整 IQ（`.ci8`、`.cf32`、`.iq`）、缓存、锁文件和临时文件仍忽略，关键 IQ 需要外部备份。逐包记录应保留完整负载、校验结果和采样索引；它不能替代 IQ 的重新解调能力。更改忽略规则只使文件可被 Git 发现，不等于已经提交或推送。较大的长期逐包记录可先查看单文件体积，再决定独立归档或外部备份；不要通过删除完整负载来缩小关键证据。
 
+## 硕士实验批次（Run 3001+）
+
+Run 3001+ 硕士阶段实验由 `python/control_match/thesis_run.py` 独立归档到按批次命名的目录中，**不写入**旧 `manage.py` 自动生成的 `index.md` / `runs.csv`。统一对外引用口径见[阶段④ M1 与 M2 统一实验报告](../../doc/thesis/phase4_m1_m2_results_20261208.md)。
+
+| 批次目录 | 占用 Run ID | 内容与入口 |
+| --- | --- | --- |
+| `thesis_dev_20261204/` | `3013–3017`、`3071–3081` | 阶段②实机冒烟、长稳压测与跨启动偏置复测；见[阶段②冒烟报告](../../doc/thesis/phase2_hardware_smoke_report_20261204.md)。 |
+| `thesis_freeze_verify_20261204/` | `3082–3083` | 阶段③收发基线冻结干净会话复跑；见[阶段③冻结清单](../../doc/thesis/phase3_transceiver_freeze_20261204.md)。 |
+| `phase4_m1_20261207/` | `3001–3012`、`3018–3020`、`3085` | M1 双 HackRF 共参考 L1 校准与 JC/SC 间距三区组正式实验；见[M1 原始报告](phase4_m1_20261207/report.md)。 |
+| `phase4_m2_20261207/` | `3021–3038`、`3086–3136` | M2 30 dB 增益先导、扫描及低余量确认回退记录；见[M2-0](phase4_m2_20261207/m2_0_qualification_report.md) · [M2-1](phase4_m2_20261207/m2_1_scan_report.md) · [M2-2](phase4_m2_20261207/m2_2_confirmation_report.md)。 |
+| `phase4_m2_hi_sir_20261208/` | `3137–3170` | M2 发射衰减安全探针及 16 dB（`R0_att16`）正式定稿批次（5/5 三区组全确认）；见[定稿报告](phase4_m2_hi_sir_20261208/m2_hi_sir_final_report.md)。 |
+
 ## 阶段综合报告
 
-- [N4两层公平对照首轮报告](../../doc/n4_two_layer_results.md)：2401–2406与2411–2416的联合解析、成本、适用范围及证据限制；[CSV/JSON与图表](n4_two_layer_summary/README.md)。该汇总不代表新增实验轮次。
+- [阶段④ M1 与 M2 统一实验报告](../../doc/thesis/phase4_m1_m2_results_20261208.md)：论文第 2–4 章可引用的 L1 时间间距、BLE 接入代价与 16 dB 受控有效吞吐汇总。
+- [N4 两层公平对照首轮报告](../../doc/results/n4_two_layer_results.md)：2401–2406 与 2411–2416 的联合解析、成本、适用范围及证据限制；[CSV/JSON 与图表](n4_two_layer_summary/README.md)。该汇总不代表新增实验轮次。

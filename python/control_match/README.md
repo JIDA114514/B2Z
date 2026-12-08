@@ -144,3 +144,13 @@ N5 任务规则消融入口 `n5_task_ablate.py` 对两侧保存的逐包轨迹�
 结果包括 `manifest.json`、`conditions.csv`、`tasks.csv`、`events.jsonl`、
 `rule_cases.csv` 和 `report.md`。完整命令、口径及归档要求见
 [任务规则消融执行方案](../../doc/plans/n5_task_rule_ablation_execution_plan.md)。
+
+## 硕士阶段统一收发与分析工具链（Run 3001+，2026-12）
+
+硕士阶段新增模块位于本目录，负责统一清单生成、双 HackRF 共参考预检与采集、离线独立双链解码及 M1/M2/L2/M4 正式评分（冻结基线哈希见[阶段③冻结清单](../../doc/thesis/phase3_transceiver_freeze_20261204.md)，阶段①接口规范见[联合开发计划书](../../doc/thesis/phase1_joint_development_plan_20261204.md)）：
+
+- `thesis_config.py`：生成共享 `manifest.json` 与 16 参数板端命令 `b2z_thesis_start?`，覆盖 `pure`/`carried`/`JC`/`SC`/`LC`、可变 `aux_offset_us` 与稀疏 `0x10` 时间信标网格。
+- `thesis_preflight.py` / `thesis_capture.py` / `thesis_run.py`：执行双 HackRF 10 MHz 共参考与 P28 硬触发预检、AntSDR 串口触发与完整日志转储、双路离线独立解码并输出 `decode/observations.json`。
+- `thesis_l1.py` / `phase4_m1_check.py`：L1 两步偏置校准（共同 RF 标记 + 同 IQ 双解码）、跨启动偏置粗检及同任务同载频 `JC`/`SC` 起点间距评分。
+- `thesis_l2.py`：基于实录时间戳的预登记 L2 受控时钟扰动、遮蔽回放与 M4 策略表/稀疏信标评分。
+- `thesis_analysis.py`：统一 CLI 入口（`l1-calibrate`、`l1-score`、`l2`、`m2`、`m4`），M2 吞吐汇总读取归档配置、采集元数据、板端日志和解码结果即可复算。M1 的 `l1-calibrate` 读取原始 `.ci8`，`l1-score` 也会核查评分轮与相关先导轮的双侧完整 IQ 文件及长度。M1/M2 定稿产出见[阶段④统一实验报告](../../doc/thesis/phase4_m1_m2_results_20261208.md)。

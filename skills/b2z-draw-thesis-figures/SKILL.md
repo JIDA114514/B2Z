@@ -5,7 +5,12 @@ description: 为 B2Z 中文论文绘制数据图或协议图，用 Matplotlib（
 
 # 绘制中文矢量图和视觉验收
 
-1. 读 `AGENTS.md`、目标章节及该图要表达的比较。数据图先定位 CSV/JSON、统计口径、单位和分母；协议图先核对设计基准。检查同一图的在线、离线、模型推算及实测系列是否有明确标注。零成功的单位成本标为 N/A。配对区间和点估计按原报告计算或直接读取；避免按像素复制已有图。
+1. 读 `AGENTS.md`、目标章节及该图要表达的比较。数据图先定位 CSV/JSON、统计口径、单位和分母。协议图先核对设计基准。标清在线、离线、模型推算和实测系列。零成功的单位成本标为 N/A。配对区间和点估计按原报告计算或直接读取。参考既有图时按数据重绘。
+
+   - M1 的共参考间距、残差和同次匹配取自 `l1_score/runs.csv`。其中 `paired_tasks` 统计至少有一次同次尝试双侧匹配的任务。K 次内联合解析允许两侧在不同尝试中成功，绘制该指标时读取报告中的联合解析列。[逐轮评分](../../python/experiments/phase4_m1_20261207/l1_score/runs.csv) · [M1 原始报告](../../python/experiments/phase4_m1_20261207/report.md)
+   - M2 接入代价取 Run 3141–3143 各自的 `run_result.json`，提交波形读 `score.ledger.submitted_air_us`（每轮总量，按该轮任务数折算为单任务成本），板端生成耗时读 `board_timing.gen_stage_us.median`。[B2Z M1/M2 统一实验报告](../../doc/thesis/phase4_m1_m2_results_20261208.md) · [16 dB 批次数据](../../python/experiments/phase4_m2_hi_sir_20261208/)
+   - M2 论文主比较使用 `R0_att16` 的 Run 3141–3170。画最高已确认的稳定吞吐读 `summary.json` 的 `highest_confirmed_points_by_aux_offset_us`，画逐轮扫描和确认读 `runs.csv`，扫描轮为 3144–3155，确认轮为 3156–3170。图中涉及 30 dB 资格、扫描及确认记录时，按其实际 RF 条件标注系列。[确认点](../../python/experiments/phase4_m2_hi_sir_20261208/analysis_m2_final/summary.json) · [逐轮数据](../../python/experiments/phase4_m2_hi_sir_20261208/analysis_m2_final/runs.csv)
+
 2. 数据图可参考 `paper/scripts/` 下的既有绘图脚本（`plot_fig1_layout*.py`、`plot_fig2_p4_tradeoff*.py`、`plot_fig3_ch3_diag.py`），但硕士中文图源码与矢量产物应在 `thesis/` 下独立维护，勿修改主工作树冻结的 `paper/scripts/`；采用 Matplotlib 的非交互后端并输出 PDF。协议结构、包布局和时序示意适合 TikZ，在论文 XeLaTeX 环境中编译。内嵌 TikZ 时复用论文的中文字体设置，在导言区声明实际使用的库；独立生成时验证预览和正文导入后的字体与缩放。`thesis-uestc.cls` A4 版心宽度为 `150 mm`（约 `5.91 in`），按正文 1:1 目标尺寸设计字号、笔画、线型和色彩；视觉层级优先突出主方案与关键对照趋势，同一指标保持编码一致且灰度下可区分，图内及图注仅保留必要的系列名、单位、分母或区间说明，不堆砌长段局限与免责文字（交由正文与讨论章节承接）。源码与论文需要的矢量文件一并维护，栅格预览用于验收。
 3. 在实际机器上定位支持所需汉字的字体；由脚本参数指定字体文件或按系统检测后选择。Matplotlib 使用 `findfont(..., fallback_to_default=False)` 或显式 `FontProperties` 验证，设置 `plt.rcParams["axes.unicode_minus"] = False`（或验证所选字体覆盖 `U+2212`）以避免 CJK 字体将负号渲染为缺字方块；导出 PDF 时检查字体嵌入与缺字警告，例如对支持的 TrueType 字体使用 `pdf.fonttype = 42`。确认中文、数字、负号和单位都可读。绝对字体路径、盘符和用户目录作为本机参数。
 4. 查看独立矢量图，并将它插入正式正文后重新编译。通过 `pdfinfo` 或 PDF 阅读器确认文档物理页序。在 `thesis/build/` 下已创建的临时预览目录（已被 Git 忽略）内运行以下命令，Ubuntu shell 和 Windows PowerShell 均可使用。将 12 替换为实际物理页码，文件名按本次产物填写。

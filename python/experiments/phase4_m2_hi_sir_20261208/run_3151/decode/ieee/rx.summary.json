@@ -1,0 +1,139 @@
+{
+  "schema": "zigbee_control_rx_v1",
+  "control_parser": "b243_v1_v2_c1_uc1",
+  "uc1_config_sha256": null,
+  "receiver_version": "control-v1-live1",
+  "thesis_config_sha256": "f07a19b5657247ce252c21b31f22e99603a40577722ffb5d1effa4e51a2f1fd9",
+  "status": "complete",
+  "error": null,
+  "start_utc": "2026-12-08T07:27:23.787413+00:00",
+  "end_utc": "2026-12-08T07:27:35.613433+00:00",
+  "config": {
+    "channel": 12,
+    "serial": null,
+    "sample_rate": 4000000,
+    "center_hz": 2410000000,
+    "iq_file": "build/phase4_m2_hi_sir/run_3151/raw/ieee.ci8",
+    "format": "ci8",
+    "lna": 24,
+    "vga": 20,
+    "amp": false,
+    "duration": 0,
+    "block_samples": 65536,
+    "queue_blocks": 64,
+    "stall_timeout": 10,
+    "dc_block_hz": 1000,
+    "cutoff_hz": 700000,
+    "cfo_hz": 0,
+    "demod": "phase",
+    "symbol_order": "project",
+    "soft_retry": true,
+    "preamble_max_distance": 80,
+    "run_id": 3151,
+    "control_layout": "separate",
+    "command_id": null,
+    "n5_config": null,
+    "uc1_config": null,
+    "thesis_config": "build/phase4_m2_hi_sir/run_3151/manifest.json",
+    "control_target_id": null,
+    "control_sender_id": "configured_board",
+    "control_accept_broadcast": false,
+    "control_assumed_reference_bound_ms": null,
+    "expected_packets": null,
+    "board_log": null,
+    "full_run_covered": false,
+    "save_iq": false,
+    "output": "build/phase4_m2_hi_sir/run_3151/decode/ieee/rx",
+    "experiment_dir": null,
+    "analysis_id": null,
+    "quiet": true,
+    "payload_len": null
+  },
+  "capture_command": null,
+  "capture_returncode": null,
+  "capture_stats": {
+    "bytes_read": 163600000,
+    "queue_high_water": 64
+  },
+  "stderr_tail": [],
+  "counts": {
+    "clipped_components": 0,
+    "samples_processed": 81800000,
+    "fcs_valid_packets": 100,
+    "control_candidates": 100,
+    "valid_control_records": 100,
+    "matching_control_records": 100,
+    "unique": 100
+  },
+  "decoder": {
+    "preamble_candidates": 200,
+    "rejected_candidates": 100,
+    "fcs_valid_packets": 100,
+    "hard_dsss_packets": 100
+  },
+  "run_id": 3151,
+  "control_engine": null,
+  "command_id": null,
+  "receiver": {
+    "unique": 100,
+    "duplicate": 0,
+    "out_of_order": 0,
+    "longest_loss_burst": 0,
+    "loss_scope": "consecutive planned active attempts; includes board and receive losses",
+    "planned_active_attempts": 100,
+    "invalid_reasons": {}
+  },
+  "planned_slots": null,
+  "board": null,
+  "ratios": {
+    "control_decode_per_dma": {
+      "numerator": 100,
+      "denominator": null,
+      "value": null,
+      "reason": "matching final CONTROL_STATS and full-run coverage required"
+    }
+  },
+  "observation": {
+    "sample_duration_s": 20.45,
+    "wall_duration_s": 11.82606447499711,
+    "scope": "all processed capture samples, including experiment margins"
+  },
+  "processing_ms_recent": {
+    "samples": 1250,
+    "mean": 8.580677765258587,
+    "p99": 11.736600238946265,
+    "max": 14.724117005243897
+  },
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "sources_sha256": {
+    "zigbee_rx/control_receive.py": "8037765f2746f3aa3c58faa1d5685815a08608d4c6a5120cd59f7a9f5f776c4b",
+    "zigbee_rx/arguments.py": "37ca8232854d862aa278fdbe7b4f547cc61ecb860d82d716a17d0f6f3f637c51",
+    "zigbee_rx/zigbee_decoder.py": "6b134e6988a38bdbc04c2051f93894236719a91b1d8574b09c7b32d3cb610f26",
+    "zigbee_rx/zigbee_protocol.py": "0901c76cc29253f85c5437f87fa6f62bc13a79d9a7a1278b67509195ce6045b1",
+    "zigbee_rx/dsp.py": "834240c91c7e4b0723fe8c3607a13f34a8dc2038c2991902c3eae41dd9f4c353",
+    "zigbee_rx/hackrf_capture.py": "274ed2819c9a152b9ca4f0dc34c0c4b6a2bf079f9a6bf414f024767afc085698",
+    "control_match/protocol.py": "d28b33f4a05cd90fd47e897432dc6d8d28598f87bbfa10dd1a51fa062450bcfb",
+    "control_match/analyze.py": "a0904b0f556246cd1c2b7bdcacef563b31514f23914ed265a9d3c783776eb21f",
+    "control_match/compact.py": "e42127e7e850b51a79e13509e91916a794f549f45dbaec00e3f939bd54b8a18b",
+    "experiment_tools/receiver_defaults.py": "e9231cd5a7af2a945ab3b3675f19434133ce1739c446fcdac2e0bf0c20bd6a3b",
+    "experiment_tools/reporting.py": "abf9f4b163d3f3186746375f3d5ac7d373dee3f7b65dfbbe1d87a5b4919551ef",
+    "control_match/thesis_config.py": "ba1b547baff96edf7f8944429716f4aa866a27a92780709e1172ff10bba8f6b9"
+  },
+  "files": {
+    "packets": "build/phase4_m2_hi_sir/run_3151/decode/ieee/rx.packets.jsonl",
+    "summary": "build/phase4_m2_hi_sir/run_3151/decode/ieee/rx.summary.json",
+    "text": "build/phase4_m2_hi_sir/run_3151/decode/ieee/rx.summary.txt",
+    "report": "build/phase4_m2_hi_sir/run_3151/decode/ieee/rx.report.md",
+    "hackrf": "build/phase4_m2_hi_sir/run_3151/decode/ieee/rx.hackrf.log"
+  },
+  "limitations": [
+    "independent SDR PHY and application decode; no physical actuator execution",
+    "FCS-failure candidate counts are not uniquely identified transmitted packets",
+    "sample times are relative to this HackRF IQ and not UTC or another receiver clock",
+    "DMA completion is a proxy for TX; no calibrated RF-start timestamp"
+  ]
+}

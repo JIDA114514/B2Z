@@ -1,0 +1,120 @@
+{
+  "manifest_sha256": "5f8de9685a9de3ffd668515ede01668418751a015a513517eba2402d62947526",
+  "devices": {
+    "000000000000000017c467dc2926a0c3": {
+      "firmware": "2021.03.1 (API:1.04)"
+    },
+    "000000000000000017c467dc3348a6c3": {
+      "firmware": "2023.01.1 (API:1.07)"
+    }
+  },
+  "checks": [
+    {
+      "command": [
+        "hackrf_info"
+      ],
+      "returncode": 0,
+      "stdout": "hackrf_info version: 2026.01.3\nlibhackrf version: 2026.01.3 (0.9.2)\nFound HackRF\nIndex: 0\nSerial number: 000000000000000017c467dc2926a0c3\nBoard ID Number: 2 (HackRF One)\nFirmware Version: 2021.03.1 (API:1.04)\nPart ID Number: 0xa000cb3c 0x004b4761\nThere are 10 other devices on the same USB bus.\nYou may have problems at high sample rates.\n\nFound HackRF\nIndex: 1\nSerial number: 000000000000000017c467dc3348a6c3\nBoard ID Number: 2 (HackRF One)\nFirmware Version: 2023.01.1 (API:1.07)\nPart ID Number: 0xa000cb3c 0x00544754\nHardware Revision: older than r6\nHardware supported by installed firmware:\n    HackRF One\nThere are 10 other devices on the same USB bus.\nYou may have problems at high sample rates.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lsusb",
+        "-t"
+      ],
+      "returncode": 0,
+      "stdout": "/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/16p, 480M\n    |__ Port 002: Dev 002, If 0, Class=Wireless, Driver=btusb, 12M\n    |__ Port 002: Dev 002, If 1, Class=Wireless, Driver=btusb, 12M\n    |__ Port 003: Dev 003, If 0, Class=Hub, Driver=hub/4p, 480M\n        |__ Port 002: Dev 005, If 0, Class=Hub, Driver=hub/4p, 480M\n            |__ Port 001: Dev 032, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M\n            |__ Port 001: Dev 032, If 1, Class=Vendor Specific Class, Driver=ftdi_sio, 480M\n            |__ Port 003: Dev 030, If 0, Class=Vendor Specific Class, Driver=[none], 480M\n    |__ Port 005: Dev 031, If 0, Class=Vendor Specific Class, Driver=[none], 480M\n    |__ Port 009: Dev 004, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M\n    |__ Port 009: Dev 004, If 1, Class=Human Interface Device, Driver=usbhid, 1.5M\n    |__ Port 010: Dev 006, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M\n    |__ Port 011: Dev 007, If 0, Class=Hub, Driver=hub/4p, 480M\n        |__ Port 004: Dev 009, If 0, Class=Human Interface Device, Driver=usbhid, 12M\n    |__ Port 014: Dev 008, If 0, Class=Human Interface Device, Driver=usbhid, 12M\n/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/5p, 20000M/x2\n    |__ Port 002: Dev 002, If 0, Class=Hub, Driver=hub/4p, 5000M\n        |__ Port 002: Dev 003, If 0, Class=Hub, Driver=hub/4p, 5000M\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "hackrf_clock",
+        "-d",
+        "000000000000000017c467dc3348a6c3",
+        "-o",
+        "1"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "hackrf_clock",
+        "-d",
+        "000000000000000017c467dc2926a0c3",
+        "-i"
+      ],
+      "returncode": 1,
+      "stdout": "hackrf_get_clkin_status() failed: feature not supported by installed firmware (-1005)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "hackrf_debug",
+        "-d",
+        "000000000000000017c467dc2926a0c3",
+        "--si5351c",
+        "-n",
+        "0",
+        "-r"
+      ],
+      "returncode": 0,
+      "stdout": "[  0] -> 0x01\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "hackrf_debug",
+        "-d",
+        "000000000000000017c467dc2926a0c3",
+        "--si5351c",
+        "-n",
+        "15",
+        "-r"
+      ],
+      "returncode": 0,
+      "stdout": "[ 15] -> 0x08\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "hackrf_transfer",
+        "-d",
+        "000000000000000017c467dc2926a0c3",
+        "-r",
+        "/dev/null",
+        "-f",
+        "2410000000",
+        "-s",
+        "4000000",
+        "-n",
+        "400000",
+        "-a",
+        "0",
+        "-p",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "call hackrf_set_sample_rate(4000000 Hz/4.000 MHz)\ncall hackrf_set_hw_sync_mode(0)\ncall hackrf_set_freq(2410000000 Hz/2410.000 MHz)\ncall hackrf_set_amp_enable(0)\ncall hackrf_set_antenna_enable(0)\nsamples_to_xfer 400000/0Mio\nStop with Ctrl-C\n 1.0 MB / 0.132 sec =  7.9 MB/second, average power -29.4 dBfs\n\nExiting...\nTotal time: 0.13231 s\nhackrf_stop_rx() done\nhackrf_close() done\nhackrf_exit() done\nfclose() done\nexit\n"
+    },
+    {
+      "command": [
+        "hackrf_clock",
+        "-d",
+        "000000000000000017c467dc2926a0c3",
+        "-a"
+      ],
+      "returncode": 0,
+      "stdout": "MS0:\n\tclock control = Up, Int Mode, PLL src B, MULTISYNTH SELF, 8 mA\n\tp1 = 12288\n\tp2 = 0\n\tp3 = 1\n\tOutput (800Mhz PLL): 4.0000000000 Mhz\n\toutput divider = 2\nMS1:\n\tclock control = Up, Int Mode, PLL src B, Inverted, MULTISYNTH 0 4, 2 mA\n\tp1 = 0\n\tp2 = 0\n\tp3 = 0\n\toutput divider = 1\nMS2:\n\tclock control = Up, Int Mode, PLL src B, MULTISYNTH 0 4, 2 mA\n\tp1 = 0\n\tp2 = 0\n\tp3 = 0\n\toutput divider = 1\nMS3:\n\tclock control = Down, Int Mode, PLL src A, XTAL, 2 mA\n\tp1 = 0\n\tp2 = 0\n\tp3 = 0\n\toutput divider = 1\nMS4:\n\tclock control = Up, Int Mode, PLL src B, Inverted, MULTISYNTH SELF, 6 mA\n\tp1 = 2048\n\tp2 = 0\n\tp3 = 1\n\tOutput (800Mhz PLL): 40.0000000000 Mhz\n\toutput divider = 1\nMS5:\n\tclock control = Up, Int Mode, PLL src B, MULTISYNTH SELF, 4 mA\n\tp1 = 2048\n\tp2 = 0\n\tp3 = 1\n\tOutput (800Mhz PLL): 40.0000000000 Mhz\n\toutput divider = 1\nMS6:\n\tclock control = Down, Int Mode, PLL src A, XTAL, 2 mA\n\tp1_int = 0\n\toutput divider = 1\nMS7:\n\tclock control = Down, Int Mode, PLL src A, XTAL, 2 mA\n\tp1_int = 0\n\toutput divider = 1\n",
+      "stderr": ""
+    }
+  ],
+  "clock": "external_reference_verified_after_rx_probe",
+  "error": null,
+  "disk": {
+    "free_bytes": 29719851008,
+    "required_raw_bytes": 5040000000
+  }
+}

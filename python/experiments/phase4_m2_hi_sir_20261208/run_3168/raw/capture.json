@@ -1,0 +1,67 @@
+{
+  "manifest_sha256": "d916d5f1aa8a6fbf4c257f2142f57d8685c0cf2e6eb41d5ba2ecd1aedea73bc5",
+  "sample_rate": 4000000,
+  "format": "ci8",
+  "slave_armed": true,
+  "all_devices_ready": true,
+  "error": null,
+  "sides": {
+    "ieee": {
+      "command": [
+        "/usr/bin/hackrf_transfer",
+        "-r",
+        "build/phase4_m2_hi_sir/run_3168/raw/ieee.ci8",
+        "-d",
+        "000000000000000017c467dc3348a6c3",
+        "-f",
+        "2410000000",
+        "-s",
+        "4000000",
+        "-l",
+        "16",
+        "-g",
+        "16",
+        "-a",
+        "0",
+        "-p",
+        "0",
+        "-n",
+        "205000000"
+      ],
+      "first_sample_index": 0,
+      "frequency_hz": 2410000000,
+      "bytes": 410000000,
+      "returncode": 0
+    },
+    "ble": {
+      "command": [
+        "/usr/bin/hackrf_transfer",
+        "-r",
+        "build/phase4_m2_hi_sir/run_3168/raw/ble.ci8",
+        "-d",
+        "000000000000000017c467dc2926a0c3",
+        "-f",
+        "2410000000",
+        "-s",
+        "4000000",
+        "-l",
+        "16",
+        "-g",
+        "16",
+        "-a",
+        "0",
+        "-p",
+        "0",
+        "-n",
+        "205000000",
+        "-H"
+      ],
+      "first_sample_index": 0,
+      "frequency_hz": 2410000000,
+      "bytes": 410000000,
+      "returncode": 0
+    }
+  },
+  "expected_bytes_per_side": 410000000,
+  "usb_drop_counter": "unavailable_file_length_checks_sample_count_only"
+}

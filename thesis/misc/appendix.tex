@@ -9,6 +9,16 @@
 
 逐轮配置、两侧解析与板端统计保存在仓库的 \path{python/experiments/}。主确认性实验的原始归档提交为 \texttt{82d56a5}，表~\ref{tab:p4-main} 的条件合并与逐轮明细来自 \path{python/experiments/p5_freeze_20261124/} 下的 \path{p5_p4_cells.csv}、\path{p5_p4_runs.csv} 和 \path{p5_p4_paired_blocks.csv}，跨尝试离线恢复（LC-X）核验结果保存在 \path{python/experiments/itca_revision_20261201_lcx/}。表~\ref{tab:ch3-diag} 的九轮同载频诊断与五模式分解结果保存在 \path{python/experiments/itca_revision_20261201_ch3_diag/}。
 
+\section{共参考间距与接入吞吐的归档}
+
+实验条件、验收结果与 Run 索引汇总于 \path{doc/thesis/phase4_m1_m2_results_20261208.md}。下列数据路径均相对于仓库中的 \path{python/experiments/}。
+
+\begin{itemize}
+  \item \ref{chap:protocol}和\ref{chap:evaluation}所用的共参考两步校准与留出检验见 \path{phase4_m1_20261207/l1_fit/summary.json}，起点间距、残差与匹配覆盖率见 \path{phase4_m1_20261207/l1_score/runs.csv}。
+  \item 三种模式在同一低速任务节奏下的提交波形及板端生成开销见 \path{phase4_m2_hi_sir_20261208/} 中 Run 3141--3143 各自的 \path{board.board.log} 与 \path{run_result.json}。
+  \item 16~dB 馈线条件下的吞吐扫描与独立确认见 \path{phase4_m2_hi_sir_20261208/analysis_m2_final/runs.csv}。其中 Run 3144--3155 为扫描轮，Run 3156--3170 为三区组确认轮。
+\end{itemize}
+
 \section{复用约定}
 
 学位论文的新采集从 Run 3001 起，以逐轮配置区分负载、调度和接收条件。复核已归档结果时单独保存本次输出，不覆盖既有冻结目录。会议初稿基线由 Git 标签 \path{conf-itca-202611} 标记，返修补充实验使用 2800--2999 号段。

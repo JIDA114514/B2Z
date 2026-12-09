@@ -11,7 +11,7 @@ description: 核验 B2Z 参考文献的书目信息、最终 PDF 的外链和目
 
 1. Ubuntu 可用 `command -v latexmk xelatex bibtex pdfinfo pdftoppm` 查询。Windows PowerShell 用 `Get-Command latexmk,xelatex,bibtex,pdfinfo,pdftoppm`，若选用的 latexmk 发行方式需要 Perl，再检查 `perl`。记录实际工具版本和环境。Python 绘图环境与 TeX、Poppler 命令可用性分别确认。
 2. 硕士工程采用 XeLaTeX、latexmk 和 BibTeX。Linux 按仓库说明确认 `thesis/` 内的字体文件。Windows 依当前模板分支验证 SimSun、SimHei 和 Times New Roman。字体不可用时报告实际缺项。
-3. 在 Ubuntu 运行 `cd thesis`，或在 Windows PowerShell 运行 `Set-Location thesis`，随后用两端共通的命令。交付构建可将 `build/draft` 换为本次专用输出目录，使日志、辅助文件和 PDF 对应同一轮编译。
+3. 在 Ubuntu 运行 `cd thesis`，或在 Windows PowerShell 运行 `Set-Location thesis`，随后用两端共通的命令。硕士工程的 `thesis/build/` 已精简为**唯一编译输出目录 `thesis/build/draft`**，后续所有日常与交付编译均固定使用 `-outdir=build/draft`（不再在 `thesis/build/` 下另建其他子目录；需确保日志、辅助文件和 PDF 严格对应新一轮全量编译时加 `-g`）：
 
    ```text
    latexmk -outdir=build/draft -interaction=nonstopmode -halt-on-error main_multifile.tex

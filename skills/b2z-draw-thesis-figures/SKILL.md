@@ -14,7 +14,7 @@ description: 为 B2Z 中文论文绘制数据图或协议图，用 Matplotlib（
 
 2. 数据图可参考 `paper/scripts/` 下的既有绘图脚本（`plot_fig1_layout*.py`、`plot_fig2_p4_tradeoff*.py`、`plot_fig3_ch3_diag.py`），但硕士中文图源码与矢量产物应在 `thesis/` 下独立维护，勿修改主工作树冻结的 `paper/scripts/`；采用 Matplotlib 的非交互后端并输出 PDF。协议结构、包布局和时序示意适合 TikZ，在论文 XeLaTeX 环境中编译。内嵌 TikZ 时复用论文的中文字体设置，在导言区声明实际使用的库；独立生成时验证预览和正文导入后的字体与缩放。`thesis-uestc.cls` A4 版心宽度为 `150 mm`（约 `5.91 in`），按正文 1:1 目标尺寸设计字号、笔画、线型和色彩；视觉层级优先突出主方案与关键对照趋势，同一指标保持编码一致且灰度下可区分，图内及图注仅保留必要的系列名、单位、分母或区间说明，不堆砌长段局限与免责文字（交由正文与讨论章节承接）。源码与论文需要的矢量文件一并维护，栅格预览用于验收。
 3. 在实际机器上定位支持所需汉字的字体；由脚本参数指定字体文件或按系统检测后选择。Matplotlib 使用 `findfont(..., fallback_to_default=False)` 或显式 `FontProperties` 验证，设置 `plt.rcParams["axes.unicode_minus"] = False`（或验证所选字体覆盖 `U+2212`）以避免 CJK 字体将负号渲染为缺字方块；导出 PDF 时检查字体嵌入与缺字警告，例如对支持的 TrueType 字体使用 `pdf.fonttype = 42`。确认中文、数字、负号和单位都可读。绝对字体路径、盘符和用户目录作为本机参数。
-4. 查看独立矢量图，并将它插入正式正文后重新编译。通过 `pdfinfo` 或 PDF 阅读器确认文档物理页序。在 `thesis/build/` 下已创建的临时预览目录（已被 Git 忽略）内运行以下命令，Ubuntu shell 和 Windows PowerShell 均可使用。将 12 替换为实际物理页码，文件名按本次产物填写。
+4. 查看独立矢量图，并将它插入正式正文后重新编译至唯一构建目录 `thesis/build/draft/`。通过 `pdfinfo` 或 PDF 阅读器确认文档物理页序，随后在 `thesis/build/draft/`（已被 Git 忽略；不再在 `thesis/build/` 下新建其他子目录）内运行以下命令，Ubuntu shell 和 Windows PowerShell 均可使用。将 12 替换为实际物理页码，文件名按本次产物填写，验收后按需清理临时 PNG。
 
    ```text
    pdftoppm -f 12 -l 12 -r 160 -png -singlefile "main_multifile.pdf" "page-12"

@@ -13,7 +13,7 @@ cd thesis
 latexmk -outdir=build/draft -interaction=nonstopmode -halt-on-error main_multifile.tex
 ```
 
-PDF 生成于 `thesis/build/draft/main_multifile.pdf`。封面暂用 `master`，学位类别及待确认字段按个人材料核对后填写。M1/M2 与 M4/L2 定稿数据均已齐备（M3 默认跳过），可用于全六章正文扩写与图表绘制。
+PDF 统一生成于唯一构建目录 `thesis/build/draft/main_multifile.pdf`（后续所有编译与预览均以 `thesis/build/draft` 为唯一入口，不再在 `thesis/build/` 下创建并行子目录）。封面暂用 `master`，学位类别及待确认字段按个人材料核对后填写。M1/M2 与 M4/L2 定稿数据均已齐备（M3 默认跳过），可用于全六章正文扩写与图表绘制。
 
 ## 模板来源
 

@@ -23,7 +23,13 @@
     \setCJKmonofont{fzhei.ttf}
   \fi
 \fi
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
 \newcommand{\usec}{\ensuremath{\mathrm{\mu s}}}
+
+\makeglossaries
+\input{misc/acronyms}
 
 \begin{document}
 \makecover
@@ -32,6 +38,10 @@
 \input{misc/chinese_abstract}
 \input{misc/english_abstract}
 \thesistableofcontents
+\thesisfigurelist
+\thesistablelist
+\glsaddall
+\thesisglossarylist
 
 \input{chapter/c1_exordium}
 \input{chapter/c2}
@@ -40,7 +50,8 @@
 \input{chapter/c5}
 \input{chapter/c6}
 
-% 致谢和攻读学位期间成果待确认后加入。
-\input{misc/appendix}
+% 致谢待答辩定稿阶段补充（使用 \thesisacknowledgement）。
 \thesisbibliography{reference}
+\input{misc/appendix}
+% 攻读学位期间取得的成果待定稿阶段补充（使用 \thesisaccomplish）。
 \end{document}

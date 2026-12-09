@@ -1,0 +1,57 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.33\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \node[anchor=south west, inner sep=0] (devices) at (0,0)
+        {\includegraphics[width=\linewidth]{pic/devices.jpg}};
+      \begin{scope}[x={(devices.south east)}, y={(devices.north west)}]
+        \tikzset{callout/.style={fill=white, draw=black!75, rounded corners=1pt,
+          inner xsep=2pt, inner ysep=2pt, font=\scriptsize}}
+        \node[callout] (left) at (0.25,0.59) {HackRF};
+        \node[callout] (middle) at (0.55,0.59) {HackRF};
+        \node[callout] (right) at (0.84,0.59) {AntSDR};
+        \foreach \labelnode/\tip in {left/{0.25,0.49},middle/{0.55,0.51},right/{0.85,0.50}} {
+          \draw[-{Stealth[length=1.6mm]}, very thick, white] (\labelnode.south) -- (\tip);
+          \draw[-{Stealth[length=1.4mm]}, semithick, black!90] (\labelnode.south) -- (\tip);
+        }
+      \end{scope}
+    \end{tikzpicture}
+    \par\smallskip{\small (a) 设备实物}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.63\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      device/.style={draw, rounded corners=2pt, align=center, inner sep=3pt,
+        minimum height=12mm, font=\small},
+      link/.style={-{Stealth[length=1.7mm]}, semithick},
+      linklabel/.style={align=center, fill=white, inner sep=1pt, font=\scriptsize}
+    ]
+      \path[use as bounding box] (0,-3.29) rectangle (9.10,3.29);
+      \node[device, fill=black!8] (tx) at (1.10,0)
+        {AntSDR E310\\发送板\\独立时钟};
+      \node[device, fill=black!5, minimum width=25mm] (ieee) at (4.85,1.12)
+        {HackRF One\\共参考主机};
+      \node[device, fill=black!5, minimum width=25mm] (ble) at (4.85,-1.12)
+        {HackRF One\\共参考从机};
+      \node[device] (ieeedec) at (7.82,1.12) {IEEE 802.15.4\\软件解码};
+      \node[device] (bledec) at (7.82,-1.12) {BLE\\软件解码};
+
+      \coordinate (rf) at (3.05,0);
+      \draw[semithick] (tx.east) -- node[linklabel, above] {无线} (rf);
+      \draw[link] (rf) |- (ieee.west);
+      \draw[link] (rf) |- (ble.west);
+      \fill (rf) circle[radius=1pt];
+
+      \draw[link] (ieee.east) -- node[linklabel, above] {IQ} (ieeedec.west);
+      \draw[link] (ble.east) -- node[linklabel, above] {IQ} (bledec.west);
+      \draw[link, dashed] ([xshift=-4mm]ieee.south) --
+        node[linklabel, midway, left=1pt] {10 MHz\\参考时钟} ([xshift=-4mm]ble.north);
+      \draw[link, dotted] ([xshift=4mm]ieee.south) --
+        node[linklabel, midway, right=1pt] {P28\\硬件触发} ([xshift=4mm]ble.north);
+    \end{tikzpicture}
+    \par\smallskip{\small (b) 无线采集的信号与参考路径}
+  \end{minipage}
+  \caption{单发送机双协议实验平台及共参考接收路径}
+  \label{fig:platform-setup}
+\end{figure}

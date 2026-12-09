@@ -1,0 +1,51 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    chap/.style={draw=black!80, rounded corners=2pt, align=center, inner sep=4pt, font=\footnotesize},
+    core/.style={draw=black!85, rounded corners=2pt, align=center, inner sep=4pt, font=\footnotesize, minimum width=42mm, minimum height=19mm},
+    arr/.style={-{Stealth[length=1.8mm]}, semithick, black!85}
+  ]
+    % Row 1: Ch1
+    \node[chap, fill=black!5, minimum width=128mm, minimum height=10mm] (c1) at (0, 3.65)
+      {\textbf{第一章 绪论}\\研究背景、国内外研究现状、核心问题提炼与主要贡献};
+
+    % Row 2: Ch2 (common technical & platform foundation)
+    \node[chap, fill=black!5, minimum width=128mm, minimum height=10mm] (c2) at (0, 2.05)
+      {\textbf{第二章 相关技术基础与单发送机双协议平台建模}\\BLE 5.1 扩展广播、BlueBee 跨技术映射、共参考 SDR 平台与标定口径};
+
+    % Row 3: Three progressive core chapters
+    \node[core, fill=blue!6] (c3) at (-4.65, -0.10)
+      {\textbf{第三章 共包机制与时间参考}\\[2pt]UC1 共包与 C3 槽隔离分片\\包内 $(400+8b)\,\usec$ 偏移\\有线、共参考间距与扰动回放};
+    \node[core, fill=orange!8] (c4) at (0, -0.10)
+      {\textbf{第四章 接入代价与共包权衡}\\[2pt]提交波形模型与无线对照\\长负载同载频分解与离散度\\单侧接入开销与受控吞吐};
+    \node[core, fill=green!7] (c5) at (4.65, -0.10)
+      {\textbf{第五章 发送前策略与时间信标}\\[2pt]立即业务的既有选型依据\\稀疏信标的三区组留出验证\\软件时间准入与容差评估};
+
+    % Row 4: Ch6
+    \node[chap, fill=black!7, minimum width=128mm, minimum height=10mm] (c6) at (0, -2.25)
+      {\textbf{第六章 总结与展望}\\全文工作总结 $\cdot$ 工程适用条件与研究边界 $\cdot$ 后续研究工作展望};
+
+    % Logical flow arrows
+    \draw[arr] (c1.south) -- (c2.north);
+
+    % Common foundation Ch2 fans out symmetrically to Ch3, Ch4, Ch5
+    \coordinate (busTop) at (0, 1.22);
+    \draw[semithick, black!85] (c2.south) -- (busTop);
+    \draw[arr] (busTop) -| (c3.north);
+    \draw[arr] (busTop) -- (c4.north);
+    \draw[arr] (busTop) -| (c5.north);
+
+    % Horizontal progression across the three core chapters
+    \draw[arr] (c3.east) -- (c4.west);
+    \draw[arr] (c4.east) -- (c5.west);
+
+    % Symmetric convergence into Ch6
+    \coordinate (busBot) at (0, -1.42);
+    \draw[semithick, black!85] (c3.south) |- (busBot);
+    \draw[semithick, black!85] (c4.south) -- (busBot);
+    \draw[semithick, black!85] (c5.south) |- (busBot);
+    \draw[arr] (busBot) -- (c6.north);
+  \end{tikzpicture}
+  \caption{本文三层研究内容与六章组织架构图}
+  \label{fig:ch1-architecture}
+\end{figure}

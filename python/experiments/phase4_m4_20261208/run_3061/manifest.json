@@ -1,0 +1,2761 @@
+{
+  "schema": "b2z_thesis_config_v1",
+  "mode": "JC",
+  "profile": "sparse",
+  "policy": "k",
+  "board": {
+    "run_id": 3061,
+    "period_ms": 500,
+    "tasks": 16,
+    "ble_extra": 0,
+    "ieee_extra": 0,
+    "mode_code": 1,
+    "policy_code": 0,
+    "value": 2,
+    "profile_code": 1,
+    "task_spacing_slots": 24,
+    "valid_slots": 5,
+    "execute_slots": 6,
+    "aux_offset_us": 300000,
+    "beacon_start_slot": 0,
+    "beacon_interval_slots": 0,
+    "run_budget_us": 400000
+  },
+  "board_command": "b2z_thesis_start? 3061 500 16 0 0 1 0 2 1 24 5 6 300000 0 0 400000",
+  "k": 2,
+  "duration_ms": 197000,
+  "planned_slots": 394,
+  "slot_floor_us": 307522,
+  "auxptr": {
+    "unit_us": 300,
+    "count": 1000
+  },
+  "layout": {
+    "run_id": 3061,
+    "mode": "JC",
+    "period_ms": 500,
+    "ble_extra": 0,
+    "ieee_extra": 0,
+    "ble_channel": 3,
+    "ieee_channel": 12,
+    "marker_offset_valid": true,
+    "ble_application": true,
+    "secondary_payload_bytes": 179,
+    "manufacturer_ad_length": null,
+    "mapped_offset": 43,
+    "marker_offset_us": 400
+  },
+  "burst_table": [
+    {
+      "kind": "primary",
+      "air_us": 136
+    },
+    {
+      "kind": "secondary",
+      "air_us": 1512
+    }
+  ],
+  "cost_per_attempt_us": 1648,
+  "planned_attempts": 32,
+  "beacon_candidates": 0,
+  "beacon_skipped": 0,
+  "planned_time_updates": 0,
+  "planned_waveform_us": 52736,
+  "unused_run_budget_us": 347264,
+  "acquisition": {
+    "sample_rate": 4000000,
+    "samples_per_device": 828000000,
+    "expected_iq_bytes": 3312000000,
+    "ble_serial": "000000000000000017c467dc2926a0c3",
+    "ieee_serial": "000000000000000017c467dc3348a6c3",
+    "capture_ble": true,
+    "clock_master_serial": "000000000000000017c467dc3348a6c3",
+    "lna": 32,
+    "vga": 20,
+    "lead_s": 5,
+    "tail_s": 5,
+    "iq_retention": "full"
+  },
+  "analysis": {
+    "rf_condition": "R1_m4",
+    "stage": "held_out",
+    "block": 3,
+    "calibration_id": null,
+    "tolerance_us": null,
+    "observation_duration_ms": 197000,
+    "sign_convention": "ieee_minus_ble"
+  },
+  "tasks": [
+    {
+      "command_id": 1,
+      "first_slot": 10,
+      "attempts": 2,
+      "valid_until_ms": 7500,
+      "execute_at_ms": 8000
+    },
+    {
+      "command_id": 2,
+      "first_slot": 34,
+      "attempts": 2,
+      "valid_until_ms": 19500,
+      "execute_at_ms": 20000
+    },
+    {
+      "command_id": 3,
+      "first_slot": 58,
+      "attempts": 2,
+      "valid_until_ms": 31500,
+      "execute_at_ms": 32000
+    },
+    {
+      "command_id": 4,
+      "first_slot": 82,
+      "attempts": 2,
+      "valid_until_ms": 43500,
+      "execute_at_ms": 44000
+    },
+    {
+      "command_id": 5,
+      "first_slot": 106,
+      "attempts": 2,
+      "valid_until_ms": 55500,
+      "execute_at_ms": 56000
+    },
+    {
+      "command_id": 6,
+      "first_slot": 130,
+      "attempts": 2,
+      "valid_until_ms": 67500,
+      "execute_at_ms": 68000
+    },
+    {
+      "command_id": 7,
+      "first_slot": 154,
+      "attempts": 2,
+      "valid_until_ms": 79500,
+      "execute_at_ms": 80000
+    },
+    {
+      "command_id": 8,
+      "first_slot": 178,
+      "attempts": 2,
+      "valid_until_ms": 91500,
+      "execute_at_ms": 92000
+    },
+    {
+      "command_id": 9,
+      "first_slot": 202,
+      "attempts": 2,
+      "valid_until_ms": 103500,
+      "execute_at_ms": 104000
+    },
+    {
+      "command_id": 10,
+      "first_slot": 226,
+      "attempts": 2,
+      "valid_until_ms": 115500,
+      "execute_at_ms": 116000
+    },
+    {
+      "command_id": 11,
+      "first_slot": 250,
+      "attempts": 2,
+      "valid_until_ms": 127500,
+      "execute_at_ms": 128000
+    },
+    {
+      "command_id": 12,
+      "first_slot": 274,
+      "attempts": 2,
+      "valid_until_ms": 139500,
+      "execute_at_ms": 140000
+    },
+    {
+      "command_id": 13,
+      "first_slot": 298,
+      "attempts": 2,
+      "valid_until_ms": 151500,
+      "execute_at_ms": 152000
+    },
+    {
+      "command_id": 14,
+      "first_slot": 322,
+      "attempts": 2,
+      "valid_until_ms": 163500,
+      "execute_at_ms": 164000
+    },
+    {
+      "command_id": 15,
+      "first_slot": 346,
+      "attempts": 2,
+      "valid_until_ms": 175500,
+      "execute_at_ms": 176000
+    },
+    {
+      "command_id": 16,
+      "first_slot": 370,
+      "attempts": 2,
+      "valid_until_ms": 187500,
+      "execute_at_ms": 188000
+    }
+  ],
+  "slots": [
+    {
+      "slot": 0,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 1,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 2,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 3,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 4,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 5,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 6,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 7,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 8,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 9,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 10,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 1,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50b0a000000f401010000000200010200c409b80b00b334",
+      "ble_record_hex": "c111f50b0a000000f401010000000100010100c409b80b00fe5d"
+    },
+    {
+      "slot": 11,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 1,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50b0b000000f401010000000200010200d007c409000de5",
+      "ble_record_hex": "c111f50b0b000000f401010000000100010100d007c40900408c"
+    },
+    {
+      "slot": 12,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 13,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 14,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 15,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 16,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 17,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 18,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 19,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 20,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 21,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 22,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 23,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 24,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 25,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 26,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 27,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 28,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 29,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 30,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 31,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 32,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 33,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 34,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 2,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50b22000000f401020000000200010300c409b80b006e6a",
+      "ble_record_hex": "c111f50b22000000f401020000000100010200c409b80b00c063"
+    },
+    {
+      "slot": 35,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 2,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50b23000000f401020000000200010300d007c40900d0bb",
+      "ble_record_hex": "c111f50b23000000f401020000000100010200d007c409007eb2"
+    },
+    {
+      "slot": 36,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 37,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 38,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 39,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 40,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 41,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 42,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 43,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 44,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 45,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 46,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 47,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 48,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 49,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 50,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 51,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 52,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 53,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 54,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 55,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 56,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 57,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 58,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 3,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50b3a000000f401030000000200010400c409b80b00a1de",
+      "ble_record_hex": "c111f50b3a000000f401030000000100010300c409b80b002a76"
+    },
+    {
+      "slot": 59,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 3,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50b3b000000f401030000000200010400d007c409001f0f",
+      "ble_record_hex": "c111f50b3b000000f401030000000100010300d007c4090094a7"
+    },
+    {
+      "slot": 60,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 61,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 62,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 63,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 64,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 65,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 66,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 67,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 68,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 69,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 70,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 71,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 72,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 73,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 74,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 75,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 76,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 77,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 78,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 79,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 80,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 81,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 82,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 4,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50b52000000f401040000000200010500c409b80b00b4c0",
+      "ble_record_hex": "c111f50b52000000f401040000000100010400c409b80b001ac9"
+    },
+    {
+      "slot": 83,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 4,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50b53000000f401040000000200010500d007c409000a11",
+      "ble_record_hex": "c111f50b53000000f401040000000100010400d007c40900a418"
+    },
+    {
+      "slot": 84,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 85,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 86,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 87,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 88,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 89,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 90,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 91,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 92,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 93,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 94,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 95,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 96,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 97,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 98,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 99,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 100,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 101,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 102,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 103,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 104,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 105,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 106,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 5,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50b6a000000f401050000000200010600c409b80b001b63",
+      "ble_record_hex": "c111f50b6a000000f401050000000100010500c409b80b00560a"
+    },
+    {
+      "slot": 107,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 5,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50b6b000000f401050000000200010600d007c40900a5b2",
+      "ble_record_hex": "c111f50b6b000000f401050000000100010500d007c40900e8db"
+    },
+    {
+      "slot": 108,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 109,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 110,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 111,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 112,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 113,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 114,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 115,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 116,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 117,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 118,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 119,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 120,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 121,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 122,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 123,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 124,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 125,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 126,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 127,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 128,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 129,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 130,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 6,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50b82000000f401060000000200010700c409b80b0050ea",
+      "ble_record_hex": "c111f50b82000000f401060000000100010600c409b80b00fee3"
+    },
+    {
+      "slot": 131,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 6,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50b83000000f401060000000200010700d007c40900ee3b",
+      "ble_record_hex": "c111f50b83000000f401060000000100010600d007c409004032"
+    },
+    {
+      "slot": 132,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 133,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 134,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 135,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 136,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 137,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 138,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 139,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 140,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 141,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 142,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 143,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 144,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 145,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 146,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 147,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 148,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 149,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 150,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 151,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 152,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 153,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 154,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 7,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50b9a000000f401070000000200010800c409b80b0032cd",
+      "ble_record_hex": "c111f50b9a000000f401070000000100010700c409b80b0014f6"
+    },
+    {
+      "slot": 155,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 7,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50b9b000000f401070000000200010800d007c409008c1c",
+      "ble_record_hex": "c111f50b9b000000f401070000000100010700d007c40900aa27"
+    },
+    {
+      "slot": 156,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 157,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 158,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 159,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 160,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 161,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 162,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 163,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 164,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 165,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 166,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 167,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 168,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 169,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 170,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 171,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 172,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 173,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 174,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 175,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 176,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 177,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 178,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 8,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50bb2000000f401080000000200010900c409b80b002185",
+      "ble_record_hex": "c111f50bb2000000f401080000000100010800c409b80b008f8c"
+    },
+    {
+      "slot": 179,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 8,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50bb3000000f401080000000200010900d007c409009f54",
+      "ble_record_hex": "c111f50bb3000000f401080000000100010800d007c40900315d"
+    },
+    {
+      "slot": 180,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 181,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 182,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 183,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 184,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 185,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 186,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 187,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 188,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 189,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 190,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 191,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 192,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 193,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 194,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 195,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 196,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 197,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 198,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 199,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 200,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 201,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 202,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 9,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50bca000000f401090000000200010a00c409b80b00e39b",
+      "ble_record_hex": "c111f50bca000000f401090000000100010900c409b80b00aef2"
+    },
+    {
+      "slot": 203,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 9,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50bcb000000f401090000000200010a00d007c409005d4a",
+      "ble_record_hex": "c111f50bcb000000f401090000000100010900d007c409001023"
+    },
+    {
+      "slot": 204,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 205,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 206,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 207,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 208,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 209,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 210,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 211,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 212,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 213,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 214,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 215,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 216,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 217,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 218,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 219,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 220,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 221,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 222,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 223,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 224,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 225,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 226,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 10,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50be2000000f4010a0000000200010b00c409b80b003ec5",
+      "ble_record_hex": "c111f50be2000000f4010a0000000100010a00c409b80b0090cc"
+    },
+    {
+      "slot": 227,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 10,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50be3000000f4010a0000000200010b00d007c409008014",
+      "ble_record_hex": "c111f50be3000000f4010a0000000100010a00d007c409002e1d"
+    },
+    {
+      "slot": 228,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 229,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 230,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 231,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 232,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 233,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 234,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 235,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 236,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 237,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 238,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 239,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 240,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 241,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 242,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 243,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 244,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 245,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 246,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 247,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 248,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 249,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 250,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 11,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50bfa000000f4010b0000000200010c00c409b80b00f171",
+      "ble_record_hex": "c111f50bfa000000f4010b0000000100010b00c409b80b007ad9"
+    },
+    {
+      "slot": 251,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 11,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50bfb000000f4010b0000000200010c00d007c409004fa0",
+      "ble_record_hex": "c111f50bfb000000f4010b0000000100010b00d007c40900c408"
+    },
+    {
+      "slot": 252,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 253,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 254,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 255,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 256,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 257,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 258,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 259,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 260,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 261,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 262,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 263,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 264,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 265,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 266,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 267,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 268,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 269,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 270,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 271,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 272,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 273,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 274,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 12,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50b12010000f4010c0000000200010d00c409b80b0000db",
+      "ble_record_hex": "c111f50b12010000f4010c0000000100010c00c409b80b00aed2"
+    },
+    {
+      "slot": 275,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 12,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50b13010000f4010c0000000200010d00d007c40900be0a",
+      "ble_record_hex": "c111f50b13010000f4010c0000000100010c00d007c409001003"
+    },
+    {
+      "slot": 276,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 277,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 278,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 279,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 280,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 281,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 282,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 283,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 284,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 285,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 286,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 287,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 288,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 289,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 290,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 291,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 292,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 293,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 294,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 295,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 296,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 297,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 298,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 13,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50b2a010000f4010d0000000200010e00c409b80b00af78",
+      "ble_record_hex": "c111f50b2a010000f4010d0000000100010d00c409b80b00e211"
+    },
+    {
+      "slot": 299,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 13,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50b2b010000f4010d0000000200010e00d007c4090011a9",
+      "ble_record_hex": "c111f50b2b010000f4010d0000000100010d00d007c409005cc0"
+    },
+    {
+      "slot": 300,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 301,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 302,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 303,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 304,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 305,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 306,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 307,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 308,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 309,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 310,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 311,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 312,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 313,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 314,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 315,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 316,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 317,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 318,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 319,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 320,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 321,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 322,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 14,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50b42010000f4010e0000000200010f00c409b80b001f9b",
+      "ble_record_hex": "c111f50b42010000f4010e0000000100010e00c409b80b00b192"
+    },
+    {
+      "slot": 323,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 14,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50b43010000f4010e0000000200010f00d007c40900a14a",
+      "ble_record_hex": "c111f50b43010000f4010e0000000100010e00d007c409000f43"
+    },
+    {
+      "slot": 324,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 325,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 326,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 327,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 328,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 329,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 330,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 331,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 332,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 333,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 334,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 335,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 336,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 337,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 338,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 339,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 340,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 341,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 342,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 343,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 344,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 345,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 346,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 15,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50b5a010000f4010f0000000200011000c409b80b00068b",
+      "ble_record_hex": "c111f50b5a010000f4010f0000000100010f00c409b80b005b87"
+    },
+    {
+      "slot": 347,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 15,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50b5b010000f4010f0000000200011000d007c40900b85a",
+      "ble_record_hex": "c111f50b5b010000f4010f0000000100010f00d007c40900e556"
+    },
+    {
+      "slot": 348,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 349,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 350,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 351,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 352,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 353,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 354,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 355,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 356,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 357,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 358,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 359,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 360,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 361,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 362,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 363,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 364,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 365,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 366,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 367,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 368,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 369,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 370,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 16,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f50b72010000f401100000000200011100c409b80b00e205",
+      "ble_record_hex": "c111f50b72010000f401100000000100011000c409b80b004c0c"
+    },
+    {
+      "slot": 371,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 16,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f50b73010000f401100000000200011100d007c409005cd4",
+      "ble_record_hex": "c111f50b73010000f401100000000100011000d007c40900f2dd"
+    },
+    {
+      "slot": 372,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 373,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 374,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 375,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 376,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 377,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 378,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 379,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 380,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 381,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 382,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 383,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 384,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 385,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 386,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 387,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 388,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 389,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 390,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 391,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 392,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 393,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    }
+  ],
+  "sha256": "e3f4a118b80ec55d4bfa1cd0cf23477ff569d778320e983e6078523156106805"
+}

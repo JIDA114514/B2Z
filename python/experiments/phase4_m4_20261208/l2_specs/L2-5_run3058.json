@@ -1,0 +1,52 @@
+{
+  "run": "../run_3058",
+  "calibration": "../l1_fit/summary.json",
+  "seed": 20261208,
+  "clocks": {
+    "ble": {
+      "initial_offset_us": 120,
+      "initial_ppm": 20,
+      "delta_ppm": 10,
+      "ramp_s": [
+        50,
+        150
+      ],
+      "mask_windows_s": [
+        [
+          60,
+          85
+        ]
+      ]
+    },
+    "ieee": {
+      "initial_offset_us": -80,
+      "initial_ppm": -20,
+      "delta_ppm": -10,
+      "ramp_s": [
+        50,
+        150
+      ],
+      "mask_windows_s": [
+        [
+          60,
+          85
+        ]
+      ]
+    }
+  },
+  "policy": {
+    "mode": "strict",
+    "local_margin_us": 50,
+    "drift_bound_ppm": 30,
+    "side_tolerance_us": {
+      "ble": 500,
+      "ieee": 500
+    },
+    "external_reference_bound_ms": null
+  },
+  "required_sides": [
+    "ble",
+    "ieee"
+  ],
+  "cross_tolerance_us": 500
+}

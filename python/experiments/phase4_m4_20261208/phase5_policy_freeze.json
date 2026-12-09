@@ -1,0 +1,145 @@
+{
+  "schema": "b2z_phase5_policy_freeze_v1",
+  "rf_condition": "R1_m4",
+  "calibration": "l1_fit/summary.json",
+  "hardware_offset_us": -0.0007651145569980145,
+  "pilot_without_run": "run_3053",
+  "pilot_evaluations": [
+    {
+      "name": "B2",
+      "beacon_start_slot": 0,
+      "beacon_interval_slots": 2,
+      "qualified": true,
+      "without": {
+        "run_id": 3053,
+        "joint_first": 14,
+        "first_N": 15,
+        "U": 0,
+        "X": 0,
+        "over_all": 0,
+        "usable_all": 0,
+        "outcomes": {
+          "rejected": 15,
+          "not_decoded": 1
+        },
+        "unit_us": null,
+        "submitted_us": 52736,
+        "beacon_us": 0
+      },
+      "with_arm": {
+        "run_id": 3054,
+        "joint_first": 15,
+        "first_N": 15,
+        "U": 15,
+        "X": 0,
+        "over_all": 0,
+        "usable_all": 15,
+        "outcomes": {
+          "rejected": 1,
+          "usable": 15
+        },
+        "unit_us": 23401.6,
+        "submitted_us": 351024,
+        "beacon_us": 298288
+      }
+    },
+    {
+      "name": "B3",
+      "beacon_start_slot": 1,
+      "beacon_interval_slots": 3,
+      "qualified": false,
+      "without": {
+        "run_id": 3053,
+        "joint_first": 14,
+        "first_N": 15,
+        "U": 0,
+        "X": 0,
+        "over_all": 0,
+        "usable_all": 0,
+        "outcomes": {
+          "rejected": 15,
+          "not_decoded": 1
+        },
+        "unit_us": null,
+        "submitted_us": 52736,
+        "beacon_us": 0
+      },
+      "with_arm": {
+        "run_id": 3055,
+        "joint_first": 15,
+        "first_N": 15,
+        "U": 14,
+        "X": 0,
+        "over_all": 1,
+        "usable_all": 14,
+        "outcomes": {
+          "rejected": 1,
+          "usable": 14,
+          "over_tolerance": 1
+        },
+        "unit_us": 17304.0,
+        "submitted_us": 242256,
+        "beacon_us": 189520
+      }
+    },
+    {
+      "name": "B4",
+      "beacon_start_slot": 0,
+      "beacon_interval_slots": 4,
+      "qualified": true,
+      "without": {
+        "run_id": 3053,
+        "joint_first": 14,
+        "first_N": 15,
+        "U": 0,
+        "X": 0,
+        "over_all": 0,
+        "usable_all": 0,
+        "outcomes": {
+          "rejected": 15,
+          "not_decoded": 1
+        },
+        "unit_us": null,
+        "submitted_us": 52736,
+        "beacon_us": 0
+      },
+      "with_arm": {
+        "run_id": 3056,
+        "joint_first": 15,
+        "first_N": 15,
+        "U": 14,
+        "X": 1,
+        "over_all": 0,
+        "usable_all": 14,
+        "outcomes": {
+          "rejected": 1,
+          "usable": 14,
+          "unknown_truth": 1
+        },
+        "unit_us": 15420.57142857143,
+        "submitted_us": 215888,
+        "beacon_us": 163152
+      }
+    }
+  ],
+  "selection_mode": "qualified",
+  "frozen_beacon": {
+    "name": "B4",
+    "beacon_start_slot": 0,
+    "beacon_interval_slots": 4
+  },
+  "frozen_m4_policy": {
+    "minimum_idle_ms": 10000,
+    "local_margin_us": 50.0,
+    "drift_bound_ppm": 20.0,
+    "tolerances_us": [
+      500.0,
+      150.0
+    ],
+    "cross_tolerance_options_us": [
+      null,
+      500.0
+    ]
+  },
+  "frozen_l2_seed": 20261208
+}

@@ -1,0 +1,22 @@
+{
+  "run": "../../phase4_m1_20261207/run_3012",
+  "calibration": "../../phase4_m1_20261207/l1_fit/summary.json",
+  "seed": 20261208,
+  "clocks": {
+    "ble": {},
+    "ieee": {}
+  },
+  "policy": {
+    "mode": "local",
+    "local_margin_us": 50,
+    "drift_bound_ppm": 20,
+    "side_tolerance_us": {
+      "ble": 500,
+      "ieee": 500
+    }
+  },
+  "required_sides": [
+    "ble",
+    "ieee"
+  ]
+}

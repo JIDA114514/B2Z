@@ -1,0 +1,24 @@
+{
+  "calibration": "../l1_fit/summary.json",
+  "minimum_idle_ms": 10000,
+  "policy": {
+    "mode": "local",
+    "local_margin_us": 50.0,
+    "drift_bound_ppm": 20.0,
+    "side_tolerance_us": {
+      "ble": 500,
+      "ieee": 500
+    }
+  },
+  "required_sides": [
+    "ble",
+    "ieee"
+  ],
+  "pairs": [
+    {
+      "without": "../run_3057",
+      "with": "../run_3058"
+    }
+  ],
+  "cross_tolerance_us": 500
+}

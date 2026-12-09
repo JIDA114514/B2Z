@@ -1,0 +1,3355 @@
+{
+  "schema": "b2z_thesis_config_v1",
+  "mode": "JC",
+  "profile": "sparse",
+  "policy": "k",
+  "board": {
+    "run_id": 3062,
+    "period_ms": 500,
+    "tasks": 16,
+    "ble_extra": 0,
+    "ieee_extra": 0,
+    "mode_code": 1,
+    "policy_code": 0,
+    "value": 2,
+    "profile_code": 1,
+    "task_spacing_slots": 24,
+    "valid_slots": 5,
+    "execute_slots": 6,
+    "aux_offset_us": 300000,
+    "beacon_start_slot": 0,
+    "beacon_interval_slots": 4,
+    "run_budget_us": 400000
+  },
+  "board_command": "b2z_thesis_start? 3062 500 16 0 0 1 0 2 1 24 5 6 300000 0 4 400000",
+  "k": 2,
+  "duration_ms": 197000,
+  "planned_slots": 394,
+  "slot_floor_us": 307522,
+  "auxptr": {
+    "unit_us": 300,
+    "count": 1000
+  },
+  "layout": {
+    "run_id": 3062,
+    "mode": "JC",
+    "period_ms": 500,
+    "ble_extra": 0,
+    "ieee_extra": 0,
+    "ble_channel": 3,
+    "ieee_channel": 12,
+    "marker_offset_valid": true,
+    "ble_application": true,
+    "secondary_payload_bytes": 179,
+    "manufacturer_ad_length": null,
+    "mapped_offset": 43,
+    "marker_offset_us": 400
+  },
+  "burst_table": [
+    {
+      "kind": "primary",
+      "air_us": 136
+    },
+    {
+      "kind": "secondary",
+      "air_us": 1512
+    }
+  ],
+  "cost_per_attempt_us": 1648,
+  "planned_attempts": 32,
+  "beacon_candidates": 99,
+  "beacon_skipped": 0,
+  "planned_time_updates": 99,
+  "planned_waveform_us": 215888,
+  "unused_run_budget_us": 184112,
+  "acquisition": {
+    "sample_rate": 4000000,
+    "samples_per_device": 828000000,
+    "expected_iq_bytes": 3312000000,
+    "ble_serial": "000000000000000017c467dc2926a0c3",
+    "ieee_serial": "000000000000000017c467dc3348a6c3",
+    "capture_ble": true,
+    "clock_master_serial": "000000000000000017c467dc3348a6c3",
+    "lna": 32,
+    "vga": 20,
+    "lead_s": 5,
+    "tail_s": 5,
+    "iq_retention": "full"
+  },
+  "analysis": {
+    "rf_condition": "R1_m4",
+    "stage": "held_out",
+    "block": 3,
+    "calibration_id": null,
+    "tolerance_us": null,
+    "observation_duration_ms": 197000,
+    "sign_convention": "ieee_minus_ble"
+  },
+  "tasks": [
+    {
+      "command_id": 1,
+      "first_slot": 10,
+      "attempts": 2,
+      "valid_until_ms": 7500,
+      "execute_at_ms": 8000
+    },
+    {
+      "command_id": 2,
+      "first_slot": 34,
+      "attempts": 2,
+      "valid_until_ms": 19500,
+      "execute_at_ms": 20000
+    },
+    {
+      "command_id": 3,
+      "first_slot": 58,
+      "attempts": 2,
+      "valid_until_ms": 31500,
+      "execute_at_ms": 32000
+    },
+    {
+      "command_id": 4,
+      "first_slot": 82,
+      "attempts": 2,
+      "valid_until_ms": 43500,
+      "execute_at_ms": 44000
+    },
+    {
+      "command_id": 5,
+      "first_slot": 106,
+      "attempts": 2,
+      "valid_until_ms": 55500,
+      "execute_at_ms": 56000
+    },
+    {
+      "command_id": 6,
+      "first_slot": 130,
+      "attempts": 2,
+      "valid_until_ms": 67500,
+      "execute_at_ms": 68000
+    },
+    {
+      "command_id": 7,
+      "first_slot": 154,
+      "attempts": 2,
+      "valid_until_ms": 79500,
+      "execute_at_ms": 80000
+    },
+    {
+      "command_id": 8,
+      "first_slot": 178,
+      "attempts": 2,
+      "valid_until_ms": 91500,
+      "execute_at_ms": 92000
+    },
+    {
+      "command_id": 9,
+      "first_slot": 202,
+      "attempts": 2,
+      "valid_until_ms": 103500,
+      "execute_at_ms": 104000
+    },
+    {
+      "command_id": 10,
+      "first_slot": 226,
+      "attempts": 2,
+      "valid_until_ms": 115500,
+      "execute_at_ms": 116000
+    },
+    {
+      "command_id": 11,
+      "first_slot": 250,
+      "attempts": 2,
+      "valid_until_ms": 127500,
+      "execute_at_ms": 128000
+    },
+    {
+      "command_id": 12,
+      "first_slot": 274,
+      "attempts": 2,
+      "valid_until_ms": 139500,
+      "execute_at_ms": 140000
+    },
+    {
+      "command_id": 13,
+      "first_slot": 298,
+      "attempts": 2,
+      "valid_until_ms": 151500,
+      "execute_at_ms": 152000
+    },
+    {
+      "command_id": 14,
+      "first_slot": 322,
+      "attempts": 2,
+      "valid_until_ms": 163500,
+      "execute_at_ms": 164000
+    },
+    {
+      "command_id": 15,
+      "first_slot": 346,
+      "attempts": 2,
+      "valid_until_ms": 175500,
+      "execute_at_ms": 176000
+    },
+    {
+      "command_id": 16,
+      "first_slot": 370,
+      "attempts": 2,
+      "valid_until_ms": 187500,
+      "execute_at_ms": 188000
+    }
+  ],
+  "slots": [
+    {
+      "slot": 0,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b00000000f4010000000000000000000000000000b971",
+      "ble_record_hex": "c110f60b00000000f4010000000000000000000000000000b971"
+    },
+    {
+      "slot": 1,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 2,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 3,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 4,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b04000000f401000000000000000000000000000075a7",
+      "ble_record_hex": "c110f60b04000000f401000000000000000000000000000075a7"
+    },
+    {
+      "slot": 5,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 6,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 7,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 8,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b08000000f401000000000000000000000000000000cc",
+      "ble_record_hex": "c110f60b08000000f401000000000000000000000000000000cc"
+    },
+    {
+      "slot": 9,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 10,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 1,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60b0a000000f401010000000200010200c409b80b00db82",
+      "ble_record_hex": "c111f60b0a000000f401010000000100010100c409b80b0096eb"
+    },
+    {
+      "slot": 11,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 1,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60b0b000000f401010000000200010200d007c409006553",
+      "ble_record_hex": "c111f60b0b000000f401010000000100010100d007c40900283a"
+    },
+    {
+      "slot": 12,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b0c000000f4010000000000000000000000000000cc1a",
+      "ble_record_hex": "c110f60b0c000000f4010000000000000000000000000000cc1a"
+    },
+    {
+      "slot": 13,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 14,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 15,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 16,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b10000000f4010000000000000000000000000000ea1a",
+      "ble_record_hex": "c110f60b10000000f4010000000000000000000000000000ea1a"
+    },
+    {
+      "slot": 17,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 18,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 19,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 20,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b14000000f401000000000000000000000000000026cc",
+      "ble_record_hex": "c110f60b14000000f401000000000000000000000000000026cc"
+    },
+    {
+      "slot": 21,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 22,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 23,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 24,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b18000000f401000000000000000000000000000053a7",
+      "ble_record_hex": "c110f60b18000000f401000000000000000000000000000053a7"
+    },
+    {
+      "slot": 25,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 26,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 27,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 28,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b1c000000f40100000000000000000000000000009f71",
+      "ble_record_hex": "c110f60b1c000000f40100000000000000000000000000009f71"
+    },
+    {
+      "slot": 29,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 30,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 31,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 32,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b20000000f40100000000000000000000000000001fa7",
+      "ble_record_hex": "c110f60b20000000f40100000000000000000000000000001fa7"
+    },
+    {
+      "slot": 33,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 34,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 2,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60b22000000f401020000000200010300c409b80b0006dc",
+      "ble_record_hex": "c111f60b22000000f401020000000100010200c409b80b00a8d5"
+    },
+    {
+      "slot": 35,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 2,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60b23000000f401020000000200010300d007c40900b80d",
+      "ble_record_hex": "c111f60b23000000f401020000000100010200d007c409001604"
+    },
+    {
+      "slot": 36,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b24000000f4010000000000000000000000000000d371",
+      "ble_record_hex": "c110f60b24000000f4010000000000000000000000000000d371"
+    },
+    {
+      "slot": 37,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 38,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 39,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 40,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b28000000f4010000000000000000000000000000a61a",
+      "ble_record_hex": "c110f60b28000000f4010000000000000000000000000000a61a"
+    },
+    {
+      "slot": 41,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 42,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 43,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 44,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b2c000000f40100000000000000000000000000006acc",
+      "ble_record_hex": "c110f60b2c000000f40100000000000000000000000000006acc"
+    },
+    {
+      "slot": 45,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 46,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 47,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 48,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b30000000f40100000000000000000000000000004ccc",
+      "ble_record_hex": "c110f60b30000000f40100000000000000000000000000004ccc"
+    },
+    {
+      "slot": 49,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 50,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 51,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 52,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b34000000f4010000000000000000000000000000801a",
+      "ble_record_hex": "c110f60b34000000f4010000000000000000000000000000801a"
+    },
+    {
+      "slot": 53,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 54,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 55,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 56,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b38000000f4010000000000000000000000000000f571",
+      "ble_record_hex": "c110f60b38000000f4010000000000000000000000000000f571"
+    },
+    {
+      "slot": 57,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 58,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 3,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60b3a000000f401030000000200010400c409b80b00c968",
+      "ble_record_hex": "c111f60b3a000000f401030000000100010300c409b80b0042c0"
+    },
+    {
+      "slot": 59,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 3,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60b3b000000f401030000000200010400d007c4090077b9",
+      "ble_record_hex": "c111f60b3b000000f401030000000100010300d007c40900fc11"
+    },
+    {
+      "slot": 60,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b3c000000f401000000000000000000000000000039a7",
+      "ble_record_hex": "c110f60b3c000000f401000000000000000000000000000039a7"
+    },
+    {
+      "slot": 61,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 62,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 63,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 64,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b40000000f4010000000000000000000000000000d4cc",
+      "ble_record_hex": "c110f60b40000000f4010000000000000000000000000000d4cc"
+    },
+    {
+      "slot": 65,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 66,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 67,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 68,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b44000000f4010000000000000000000000000000181a",
+      "ble_record_hex": "c110f60b44000000f4010000000000000000000000000000181a"
+    },
+    {
+      "slot": 69,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 70,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 71,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 72,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b48000000f40100000000000000000000000000006d71",
+      "ble_record_hex": "c110f60b48000000f40100000000000000000000000000006d71"
+    },
+    {
+      "slot": 73,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 74,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 75,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 76,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b4c000000f4010000000000000000000000000000a1a7",
+      "ble_record_hex": "c110f60b4c000000f4010000000000000000000000000000a1a7"
+    },
+    {
+      "slot": 77,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 78,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 79,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 80,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b50000000f401000000000000000000000000000087a7",
+      "ble_record_hex": "c110f60b50000000f401000000000000000000000000000087a7"
+    },
+    {
+      "slot": 81,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 82,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 4,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60b52000000f401040000000200010500c409b80b00dc76",
+      "ble_record_hex": "c111f60b52000000f401040000000100010400c409b80b00727f"
+    },
+    {
+      "slot": 83,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 4,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60b53000000f401040000000200010500d007c4090062a7",
+      "ble_record_hex": "c111f60b53000000f401040000000100010400d007c40900ccae"
+    },
+    {
+      "slot": 84,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b54000000f40100000000000000000000000000004b71",
+      "ble_record_hex": "c110f60b54000000f40100000000000000000000000000004b71"
+    },
+    {
+      "slot": 85,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 86,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 87,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 88,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b58000000f40100000000000000000000000000003e1a",
+      "ble_record_hex": "c110f60b58000000f40100000000000000000000000000003e1a"
+    },
+    {
+      "slot": 89,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 90,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 91,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 92,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b5c000000f4010000000000000000000000000000f2cc",
+      "ble_record_hex": "c110f60b5c000000f4010000000000000000000000000000f2cc"
+    },
+    {
+      "slot": 93,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 94,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 95,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 96,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b60000000f4010000000000000000000000000000721a",
+      "ble_record_hex": "c110f60b60000000f4010000000000000000000000000000721a"
+    },
+    {
+      "slot": 97,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 98,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 99,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 100,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b64000000f4010000000000000000000000000000becc",
+      "ble_record_hex": "c110f60b64000000f4010000000000000000000000000000becc"
+    },
+    {
+      "slot": 101,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 102,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 103,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 104,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b68000000f4010000000000000000000000000000cba7",
+      "ble_record_hex": "c110f60b68000000f4010000000000000000000000000000cba7"
+    },
+    {
+      "slot": 105,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 106,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 5,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60b6a000000f401050000000200010600c409b80b0073d5",
+      "ble_record_hex": "c111f60b6a000000f401050000000100010500c409b80b003ebc"
+    },
+    {
+      "slot": 107,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 5,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60b6b000000f401050000000200010600d007c40900cd04",
+      "ble_record_hex": "c111f60b6b000000f401050000000100010500d007c40900806d"
+    },
+    {
+      "slot": 108,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b6c000000f40100000000000000000000000000000771",
+      "ble_record_hex": "c110f60b6c000000f40100000000000000000000000000000771"
+    },
+    {
+      "slot": 109,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 110,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 111,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 112,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b70000000f40100000000000000000000000000002171",
+      "ble_record_hex": "c110f60b70000000f40100000000000000000000000000002171"
+    },
+    {
+      "slot": 113,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 114,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 115,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 116,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b74000000f4010000000000000000000000000000eda7",
+      "ble_record_hex": "c110f60b74000000f4010000000000000000000000000000eda7"
+    },
+    {
+      "slot": 117,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 118,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 119,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 120,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b78000000f401000000000000000000000000000098cc",
+      "ble_record_hex": "c110f60b78000000f401000000000000000000000000000098cc"
+    },
+    {
+      "slot": 121,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 122,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 123,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 124,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b7c000000f4010000000000000000000000000000541a",
+      "ble_record_hex": "c110f60b7c000000f4010000000000000000000000000000541a"
+    },
+    {
+      "slot": 125,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 126,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 127,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 128,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b80000000f4010000000000000000000000000000421b",
+      "ble_record_hex": "c110f60b80000000f4010000000000000000000000000000421b"
+    },
+    {
+      "slot": 129,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 130,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 6,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60b82000000f401060000000200010700c409b80b00385c",
+      "ble_record_hex": "c111f60b82000000f401060000000100010600c409b80b009655"
+    },
+    {
+      "slot": 131,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 6,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60b83000000f401060000000200010700d007c40900868d",
+      "ble_record_hex": "c111f60b83000000f401060000000100010600d007c409002884"
+    },
+    {
+      "slot": 132,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b84000000f40100000000000000000000000000008ecd",
+      "ble_record_hex": "c110f60b84000000f40100000000000000000000000000008ecd"
+    },
+    {
+      "slot": 133,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 134,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 135,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 136,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b88000000f4010000000000000000000000000000fba6",
+      "ble_record_hex": "c110f60b88000000f4010000000000000000000000000000fba6"
+    },
+    {
+      "slot": 137,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 138,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 139,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 140,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b8c000000f40100000000000000000000000000003770",
+      "ble_record_hex": "c110f60b8c000000f40100000000000000000000000000003770"
+    },
+    {
+      "slot": 141,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 142,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 143,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 144,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b90000000f40100000000000000000000000000001170",
+      "ble_record_hex": "c110f60b90000000f40100000000000000000000000000001170"
+    },
+    {
+      "slot": 145,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 146,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 147,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 148,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b94000000f4010000000000000000000000000000dda6",
+      "ble_record_hex": "c110f60b94000000f4010000000000000000000000000000dda6"
+    },
+    {
+      "slot": 149,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 150,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 151,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 152,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b98000000f4010000000000000000000000000000a8cd",
+      "ble_record_hex": "c110f60b98000000f4010000000000000000000000000000a8cd"
+    },
+    {
+      "slot": 153,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 154,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 7,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60b9a000000f401070000000200010800c409b80b005a7b",
+      "ble_record_hex": "c111f60b9a000000f401070000000100010700c409b80b007c40"
+    },
+    {
+      "slot": 155,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 7,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60b9b000000f401070000000200010800d007c40900e4aa",
+      "ble_record_hex": "c111f60b9b000000f401070000000100010700d007c40900c291"
+    },
+    {
+      "slot": 156,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b9c000000f4010000000000000000000000000000641b",
+      "ble_record_hex": "c110f60b9c000000f4010000000000000000000000000000641b"
+    },
+    {
+      "slot": 157,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 158,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 159,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 160,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60ba0000000f4010000000000000000000000000000e4cd",
+      "ble_record_hex": "c110f60ba0000000f4010000000000000000000000000000e4cd"
+    },
+    {
+      "slot": 161,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 162,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 163,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 164,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60ba4000000f4010000000000000000000000000000281b",
+      "ble_record_hex": "c110f60ba4000000f4010000000000000000000000000000281b"
+    },
+    {
+      "slot": 165,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 166,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 167,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 168,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60ba8000000f40100000000000000000000000000005d70",
+      "ble_record_hex": "c110f60ba8000000f40100000000000000000000000000005d70"
+    },
+    {
+      "slot": 169,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 170,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 171,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 172,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bac000000f401000000000000000000000000000091a6",
+      "ble_record_hex": "c110f60bac000000f401000000000000000000000000000091a6"
+    },
+    {
+      "slot": 173,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 174,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 175,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 176,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bb0000000f4010000000000000000000000000000b7a6",
+      "ble_record_hex": "c110f60bb0000000f4010000000000000000000000000000b7a6"
+    },
+    {
+      "slot": 177,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 178,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 8,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60bb2000000f401080000000200010900c409b80b004933",
+      "ble_record_hex": "c111f60bb2000000f401080000000100010800c409b80b00e73a"
+    },
+    {
+      "slot": 179,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 8,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60bb3000000f401080000000200010900d007c40900f7e2",
+      "ble_record_hex": "c111f60bb3000000f401080000000100010800d007c4090059eb"
+    },
+    {
+      "slot": 180,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bb4000000f40100000000000000000000000000007b70",
+      "ble_record_hex": "c110f60bb4000000f40100000000000000000000000000007b70"
+    },
+    {
+      "slot": 181,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 182,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 183,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 184,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bb8000000f40100000000000000000000000000000e1b",
+      "ble_record_hex": "c110f60bb8000000f40100000000000000000000000000000e1b"
+    },
+    {
+      "slot": 185,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 186,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 187,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 188,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bbc000000f4010000000000000000000000000000c2cd",
+      "ble_record_hex": "c110f60bbc000000f4010000000000000000000000000000c2cd"
+    },
+    {
+      "slot": 189,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 190,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 191,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 192,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bc0000000f40100000000000000000000000000002fa6",
+      "ble_record_hex": "c110f60bc0000000f40100000000000000000000000000002fa6"
+    },
+    {
+      "slot": 193,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 194,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 195,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 196,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bc4000000f4010000000000000000000000000000e370",
+      "ble_record_hex": "c110f60bc4000000f4010000000000000000000000000000e370"
+    },
+    {
+      "slot": 197,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 198,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 199,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 200,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bc8000000f4010000000000000000000000000000961b",
+      "ble_record_hex": "c110f60bc8000000f4010000000000000000000000000000961b"
+    },
+    {
+      "slot": 201,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 202,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 9,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60bca000000f401090000000200010a00c409b80b008b2d",
+      "ble_record_hex": "c111f60bca000000f401090000000100010900c409b80b00c644"
+    },
+    {
+      "slot": 203,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 9,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60bcb000000f401090000000200010a00d007c4090035fc",
+      "ble_record_hex": "c111f60bcb000000f401090000000100010900d007c409007895"
+    },
+    {
+      "slot": 204,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bcc000000f40100000000000000000000000000005acd",
+      "ble_record_hex": "c110f60bcc000000f40100000000000000000000000000005acd"
+    },
+    {
+      "slot": 205,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 206,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 207,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 208,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bd0000000f40100000000000000000000000000007ccd",
+      "ble_record_hex": "c110f60bd0000000f40100000000000000000000000000007ccd"
+    },
+    {
+      "slot": 209,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 210,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 211,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 212,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bd4000000f4010000000000000000000000000000b01b",
+      "ble_record_hex": "c110f60bd4000000f4010000000000000000000000000000b01b"
+    },
+    {
+      "slot": 213,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 214,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 215,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 216,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bd8000000f4010000000000000000000000000000c570",
+      "ble_record_hex": "c110f60bd8000000f4010000000000000000000000000000c570"
+    },
+    {
+      "slot": 217,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 218,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 219,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 220,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bdc000000f401000000000000000000000000000009a6",
+      "ble_record_hex": "c110f60bdc000000f401000000000000000000000000000009a6"
+    },
+    {
+      "slot": 221,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 222,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 223,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 224,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60be0000000f40100000000000000000000000000008970",
+      "ble_record_hex": "c110f60be0000000f40100000000000000000000000000008970"
+    },
+    {
+      "slot": 225,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 226,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 10,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60be2000000f4010a0000000200010b00c409b80b005673",
+      "ble_record_hex": "c111f60be2000000f4010a0000000100010a00c409b80b00f87a"
+    },
+    {
+      "slot": 227,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 10,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60be3000000f4010a0000000200010b00d007c40900e8a2",
+      "ble_record_hex": "c111f60be3000000f4010a0000000100010a00d007c4090046ab"
+    },
+    {
+      "slot": 228,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60be4000000f401000000000000000000000000000045a6",
+      "ble_record_hex": "c110f60be4000000f401000000000000000000000000000045a6"
+    },
+    {
+      "slot": 229,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 230,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 231,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 232,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60be8000000f401000000000000000000000000000030cd",
+      "ble_record_hex": "c110f60be8000000f401000000000000000000000000000030cd"
+    },
+    {
+      "slot": 233,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 234,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 235,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 236,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bec000000f4010000000000000000000000000000fc1b",
+      "ble_record_hex": "c110f60bec000000f4010000000000000000000000000000fc1b"
+    },
+    {
+      "slot": 237,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 238,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 239,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 240,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bf0000000f4010000000000000000000000000000da1b",
+      "ble_record_hex": "c110f60bf0000000f4010000000000000000000000000000da1b"
+    },
+    {
+      "slot": 241,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 242,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 243,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 244,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bf4000000f401000000000000000000000000000016cd",
+      "ble_record_hex": "c110f60bf4000000f401000000000000000000000000000016cd"
+    },
+    {
+      "slot": 245,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 246,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 247,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 248,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bf8000000f401000000000000000000000000000063a6",
+      "ble_record_hex": "c110f60bf8000000f401000000000000000000000000000063a6"
+    },
+    {
+      "slot": 249,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 250,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 11,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60bfa000000f4010b0000000200010c00c409b80b0099c7",
+      "ble_record_hex": "c111f60bfa000000f4010b0000000100010b00c409b80b00126f"
+    },
+    {
+      "slot": 251,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 11,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60bfb000000f4010b0000000200010c00d007c409002716",
+      "ble_record_hex": "c111f60bfb000000f4010b0000000100010b00d007c40900acbe"
+    },
+    {
+      "slot": 252,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60bfc000000f4010000000000000000000000000000af70",
+      "ble_record_hex": "c110f60bfc000000f4010000000000000000000000000000af70"
+    },
+    {
+      "slot": 253,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 254,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 255,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 256,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b00010000f4010000000000000000000000000000a6af",
+      "ble_record_hex": "c110f60b00010000f4010000000000000000000000000000a6af"
+    },
+    {
+      "slot": 257,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 258,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 259,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 260,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b04010000f40100000000000000000000000000006a79",
+      "ble_record_hex": "c110f60b04010000f40100000000000000000000000000006a79"
+    },
+    {
+      "slot": 261,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 262,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 263,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 264,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b08010000f40100000000000000000000000000001f12",
+      "ble_record_hex": "c110f60b08010000f40100000000000000000000000000001f12"
+    },
+    {
+      "slot": 265,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 266,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 267,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 268,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b0c010000f4010000000000000000000000000000d3c4",
+      "ble_record_hex": "c110f60b0c010000f4010000000000000000000000000000d3c4"
+    },
+    {
+      "slot": 269,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 270,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 271,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 272,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b10010000f4010000000000000000000000000000f5c4",
+      "ble_record_hex": "c110f60b10010000f4010000000000000000000000000000f5c4"
+    },
+    {
+      "slot": 273,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 274,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 12,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60b12010000f4010c0000000200010d00c409b80b00686d",
+      "ble_record_hex": "c111f60b12010000f4010c0000000100010c00c409b80b00c664"
+    },
+    {
+      "slot": 275,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 12,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60b13010000f4010c0000000200010d00d007c40900d6bc",
+      "ble_record_hex": "c111f60b13010000f4010c0000000100010c00d007c4090078b5"
+    },
+    {
+      "slot": 276,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b14010000f40100000000000000000000000000003912",
+      "ble_record_hex": "c110f60b14010000f40100000000000000000000000000003912"
+    },
+    {
+      "slot": 277,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 278,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 279,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 280,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b18010000f40100000000000000000000000000004c79",
+      "ble_record_hex": "c110f60b18010000f40100000000000000000000000000004c79"
+    },
+    {
+      "slot": 281,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 282,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 283,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 284,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b1c010000f401000000000000000000000000000080af",
+      "ble_record_hex": "c110f60b1c010000f401000000000000000000000000000080af"
+    },
+    {
+      "slot": 285,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 286,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 287,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 288,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b20010000f40100000000000000000000000000000079",
+      "ble_record_hex": "c110f60b20010000f40100000000000000000000000000000079"
+    },
+    {
+      "slot": 289,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 290,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 291,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 292,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b24010000f4010000000000000000000000000000ccaf",
+      "ble_record_hex": "c110f60b24010000f4010000000000000000000000000000ccaf"
+    },
+    {
+      "slot": 293,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 294,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 295,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 296,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b28010000f4010000000000000000000000000000b9c4",
+      "ble_record_hex": "c110f60b28010000f4010000000000000000000000000000b9c4"
+    },
+    {
+      "slot": 297,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 298,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 13,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60b2a010000f4010d0000000200010e00c409b80b00c7ce",
+      "ble_record_hex": "c111f60b2a010000f4010d0000000100010d00c409b80b008aa7"
+    },
+    {
+      "slot": 299,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 13,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60b2b010000f4010d0000000200010e00d007c40900791f",
+      "ble_record_hex": "c111f60b2b010000f4010d0000000100010d00d007c409003476"
+    },
+    {
+      "slot": 300,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b2c010000f40100000000000000000000000000007512",
+      "ble_record_hex": "c110f60b2c010000f40100000000000000000000000000007512"
+    },
+    {
+      "slot": 301,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 302,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 303,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 304,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b30010000f40100000000000000000000000000005312",
+      "ble_record_hex": "c110f60b30010000f40100000000000000000000000000005312"
+    },
+    {
+      "slot": 305,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 306,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 307,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 308,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b34010000f40100000000000000000000000000009fc4",
+      "ble_record_hex": "c110f60b34010000f40100000000000000000000000000009fc4"
+    },
+    {
+      "slot": 309,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 310,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 311,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 312,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b38010000f4010000000000000000000000000000eaaf",
+      "ble_record_hex": "c110f60b38010000f4010000000000000000000000000000eaaf"
+    },
+    {
+      "slot": 313,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 314,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 315,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 316,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b3c010000f40100000000000000000000000000002679",
+      "ble_record_hex": "c110f60b3c010000f40100000000000000000000000000002679"
+    },
+    {
+      "slot": 317,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 318,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 319,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 320,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b40010000f4010000000000000000000000000000cb12",
+      "ble_record_hex": "c110f60b40010000f4010000000000000000000000000000cb12"
+    },
+    {
+      "slot": 321,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 322,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 14,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60b42010000f4010e0000000200010f00c409b80b00772d",
+      "ble_record_hex": "c111f60b42010000f4010e0000000100010e00c409b80b00d924"
+    },
+    {
+      "slot": 323,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 14,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60b43010000f4010e0000000200010f00d007c40900c9fc",
+      "ble_record_hex": "c111f60b43010000f4010e0000000100010e00d007c4090067f5"
+    },
+    {
+      "slot": 324,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b44010000f401000000000000000000000000000007c4",
+      "ble_record_hex": "c110f60b44010000f401000000000000000000000000000007c4"
+    },
+    {
+      "slot": 325,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 326,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 327,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 328,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b48010000f401000000000000000000000000000072af",
+      "ble_record_hex": "c110f60b48010000f401000000000000000000000000000072af"
+    },
+    {
+      "slot": 329,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 330,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 331,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 332,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b4c010000f4010000000000000000000000000000be79",
+      "ble_record_hex": "c110f60b4c010000f4010000000000000000000000000000be79"
+    },
+    {
+      "slot": 333,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 334,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 335,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 336,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b50010000f40100000000000000000000000000009879",
+      "ble_record_hex": "c110f60b50010000f40100000000000000000000000000009879"
+    },
+    {
+      "slot": 337,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 338,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 339,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 340,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b54010000f401000000000000000000000000000054af",
+      "ble_record_hex": "c110f60b54010000f401000000000000000000000000000054af"
+    },
+    {
+      "slot": 341,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 342,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 343,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 344,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b58010000f401000000000000000000000000000021c4",
+      "ble_record_hex": "c110f60b58010000f401000000000000000000000000000021c4"
+    },
+    {
+      "slot": 345,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 346,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 15,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60b5a010000f4010f0000000200011000c409b80b006e3d",
+      "ble_record_hex": "c111f60b5a010000f4010f0000000100010f00c409b80b003331"
+    },
+    {
+      "slot": 347,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 15,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60b5b010000f4010f0000000200011000d007c40900d0ec",
+      "ble_record_hex": "c111f60b5b010000f4010f0000000100010f00d007c409008de0"
+    },
+    {
+      "slot": 348,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b5c010000f4010000000000000000000000000000ed12",
+      "ble_record_hex": "c110f60b5c010000f4010000000000000000000000000000ed12"
+    },
+    {
+      "slot": 349,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 350,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 351,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 352,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b60010000f40100000000000000000000000000006dc4",
+      "ble_record_hex": "c110f60b60010000f40100000000000000000000000000006dc4"
+    },
+    {
+      "slot": 353,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 354,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 355,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 356,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b64010000f4010000000000000000000000000000a112",
+      "ble_record_hex": "c110f60b64010000f4010000000000000000000000000000a112"
+    },
+    {
+      "slot": 357,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 358,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 359,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 360,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b68010000f4010000000000000000000000000000d479",
+      "ble_record_hex": "c110f60b68010000f4010000000000000000000000000000d479"
+    },
+    {
+      "slot": 361,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 362,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 363,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 364,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b6c010000f401000000000000000000000000000018af",
+      "ble_record_hex": "c110f60b6c010000f401000000000000000000000000000018af"
+    },
+    {
+      "slot": 365,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 366,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 367,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 368,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b70010000f40100000000000000000000000000003eaf",
+      "ble_record_hex": "c110f60b70010000f40100000000000000000000000000003eaf"
+    },
+    {
+      "slot": 369,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 370,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 16,
+      "attempt": 1,
+      "valid_offset_ms": 2500,
+      "execute_offset_ms": 3000,
+      "ieee_record_hex": "c111f60b72010000f401100000000200011100c409b80b008ab3",
+      "ble_record_hex": "c111f60b72010000f401100000000100011000c409b80b0024ba"
+    },
+    {
+      "slot": 371,
+      "kind": "command",
+      "beacon_candidate": false,
+      "waveform_us": 1648,
+      "command_id": 16,
+      "attempt": 2,
+      "valid_offset_ms": 2000,
+      "execute_offset_ms": 2500,
+      "ieee_record_hex": "c111f60b73010000f401100000000200011100d007c409003462",
+      "ble_record_hex": "c111f60b73010000f401100000000100011000d007c409009a6b"
+    },
+    {
+      "slot": 372,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b74010000f4010000000000000000000000000000f279",
+      "ble_record_hex": "c110f60b74010000f4010000000000000000000000000000f279"
+    },
+    {
+      "slot": 373,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 374,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 375,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 376,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b78010000f40100000000000000000000000000008712",
+      "ble_record_hex": "c110f60b78010000f40100000000000000000000000000008712"
+    },
+    {
+      "slot": 377,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 378,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 379,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 380,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b7c010000f40100000000000000000000000000004bc4",
+      "ble_record_hex": "c110f60b7c010000f40100000000000000000000000000004bc4"
+    },
+    {
+      "slot": 381,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 382,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 383,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 384,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b80010000f40100000000000000000000000000005dc5",
+      "ble_record_hex": "c110f60b80010000f40100000000000000000000000000005dc5"
+    },
+    {
+      "slot": 385,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 386,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 387,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 388,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b84010000f40100000000000000000000000000009113",
+      "ble_record_hex": "c110f60b84010000f40100000000000000000000000000009113"
+    },
+    {
+      "slot": 389,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 390,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 391,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    },
+    {
+      "slot": 392,
+      "kind": "beacon",
+      "beacon_candidate": true,
+      "waveform_us": 1648,
+      "command_id": 0,
+      "attempt": null,
+      "valid_offset_ms": 0,
+      "execute_offset_ms": 0,
+      "ieee_record_hex": "c110f60b88010000f4010000000000000000000000000000e478",
+      "ble_record_hex": "c110f60b88010000f4010000000000000000000000000000e478"
+    },
+    {
+      "slot": 393,
+      "kind": "silent",
+      "beacon_candidate": false,
+      "waveform_us": 0
+    }
+  ],
+  "sha256": "62e4be215f2679d75abbf085a2d222c0ec8e435cf68786eaacb519a968edf810"
+}

@@ -1,0 +1,2198 @@
+{
+  "calibration_sha256": "298714e78cab2f5ad0418b43b12ac17dabc8c0e98069f6116317a4fbdbc33165",
+  "policy": {
+    "mode": "local",
+    "local_margin_us": 50.0,
+    "drift_bound_ppm": 20.0,
+    "side_tolerance_us": {
+      "ble": 500.0,
+      "ieee": 500.0
+    }
+  },
+  "pairs": [
+    {
+      "block": 2,
+      "first_after_idle_tasks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "without": {
+        "run_id": 3060,
+        "manifest_sha256": "95a6b143f81e52ece1f8129c3232e6665ef09ef7afd19df1eb917174dff19b0f",
+        "usable_first": {
+          "n": 0,
+          "N": 15,
+          "fraction": 0.0
+        },
+        "usable_all": {
+          "n": 0,
+          "N": 16,
+          "fraction": 0.0
+        },
+        "unit_success_waveform_us": null,
+        "submitted_waveform_us": 52736,
+        "planned_waveform_us": 52736,
+        "unused_submitted_budget_us": 347264,
+        "planned_beacons": 0,
+        "outcomes": {
+          "rejected": 16
+        },
+        "ledger": {
+          "planned_active_slots": 32,
+          "processed": 32,
+          "completed": 32,
+          "failed": 0,
+          "skipped": 0,
+          "beacon_submitted": 0,
+          "beacon_completed": 0,
+          "state": "complete",
+          "reached_slots": 394,
+          "deadline_misses": 0,
+          "retune_failures": 0,
+          "submitted_air_us": 52736,
+          "submitted_pad_us": 640,
+          "submitted_beacon_air_us": 0,
+          "generated_bursts": 64,
+          "dma_timeouts": 0,
+          "burst_log_sha256": "9445466ea00c2353038029a93ffcb9d6e859010b564b9160c1dc3fe2940d15db"
+        }
+      },
+      "with": {
+        "run_id": 3059,
+        "manifest_sha256": "5ee85f9767a0572f3dbda96f120699bcbdee9ebb9af89e1fb3ab7fff0b42b103",
+        "usable_first": {
+          "n": 15,
+          "N": 15,
+          "fraction": 1.0
+        },
+        "usable_all": {
+          "n": 15,
+          "N": 16,
+          "fraction": 0.9375
+        },
+        "unit_success_waveform_us": 14392.533333333333,
+        "submitted_waveform_us": 215888,
+        "planned_waveform_us": 215888,
+        "unused_submitted_budget_us": 184112,
+        "planned_beacons": 99,
+        "outcomes": {
+          "rejected": 1,
+          "usable": 15
+        },
+        "ledger": {
+          "planned_active_slots": 131,
+          "processed": 131,
+          "completed": 131,
+          "failed": 0,
+          "skipped": 0,
+          "beacon_submitted": 99,
+          "beacon_completed": 99,
+          "state": "complete",
+          "reached_slots": 394,
+          "deadline_misses": 0,
+          "retune_failures": 0,
+          "submitted_air_us": 215888,
+          "submitted_pad_us": 2620,
+          "submitted_beacon_air_us": 163152,
+          "generated_bursts": 262,
+          "dma_timeouts": 0,
+          "burst_log_sha256": "bc44b41e9d6afe09da8906cd6645b00fe65586d922dfbb906f4f85729cf32490"
+        }
+      },
+      "first_usable_fraction_difference": 1.0
+    }
+  ],
+  "rows": [
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": false,
+      "command_id": 1,
+      "execute_at_ms": 8000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 11,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 24182784.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 11,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 24182784.00306046,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 2,
+      "execute_at_ms": 20000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 35,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 72155136.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 35,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 72220672.00306046,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 3,
+      "execute_at_ms": 32000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 59,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 120193024.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 59,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 120193024.00306046,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 4,
+      "execute_at_ms": 44000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 83,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 168165376.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 83,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 168165376.00306046,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 5,
+      "execute_at_ms": 56000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 107,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 216203264.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 107,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 216203264.00306046,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 6,
+      "execute_at_ms": 68000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 131,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 264175616.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 131,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 264175616.00306046,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 7,
+      "execute_at_ms": 80000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 155,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 312147968.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 155,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 312213504.00306046,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 8,
+      "execute_at_ms": 92000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 179,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 360185856.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 179,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 360185856.00306046,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 9,
+      "execute_at_ms": 104000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 203,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 408158208.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 203,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 408158208.00306046,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 10,
+      "execute_at_ms": 116000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 227,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 456196096.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 227,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 456196096.00306046,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 11,
+      "execute_at_ms": 128000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 251,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 504168448.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 251,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 504168448.00306046,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 12,
+      "execute_at_ms": 140000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 275,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 551944192.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 275,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 551944192.0030605,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 13,
+      "execute_at_ms": 152000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 299,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 599982080.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 299,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 599982080.0030605,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 14,
+      "execute_at_ms": 164000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 323,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 647954432.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 323,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 647954432.0030605,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 15,
+      "execute_at_ms": 176000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 347,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 695992320.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 347,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 695992320.0030605,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3060,
+      "block": 2,
+      "arm": "without",
+      "first_after_idle": true,
+      "command_id": 16,
+      "execute_at_ms": 188000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 371,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 743964672.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 371,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 743964672.0030605,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": false,
+      "command_id": 1,
+      "execute_at_ms": 8000,
+      "deadline": "unknown",
+      "status": "rejected",
+      "cross_difference_us": null,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 11,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 24182784.0,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 11,
+          "accepted": false,
+          "reason": "no_prediction",
+          "available_local_sample": 24248320.00306046,
+          "local_prediction": null,
+          "state": "acquiring",
+          "phase": "tracking",
+          "target_update_age_ms": null,
+          "local_envelope_us": null,
+          "model_version": 0,
+          "training_slots": []
+        },
+        "predicted_sample": null,
+        "truth_sample": null,
+        "error_us": null,
+        "passes_local_tolerance": null
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 2,
+      "execute_at_ms": 20000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": 0.09251769632101059,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 34,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 70189056.0,
+          "local_prediction": 82165380.53058419,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 311.06907216552645,
+          "model_version": 2,
+          "training_slots": [
+            4,
+            8,
+            10,
+            12,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "predicted_sample": 82165380.53058419,
+        "truth_sample": 82165296.0,
+        "error_us": 21.132646046578884,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 34,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 70189056.00306046,
+          "local_prediction": 82165380.90065497,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 311.14793814346194,
+          "model_version": 2,
+          "training_slots": [
+            4,
+            8,
+            10,
+            12,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "predicted_sample": 82165380.90065497,
+        "truth_sample": 82165297.00306046,
+        "error_us": 20.974398627877235,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 3,
+      "execute_at_ms": 32000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": 0.12774106115102768,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 58,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 118226944.0,
+          "local_prediction": 130165631.68109965,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 304.19725085794926,
+          "model_version": 8,
+          "training_slots": [
+            28,
+            32,
+            34,
+            36,
+            44,
+            48,
+            52,
+            56
+          ]
+        },
+        "predicted_sample": 130165631.68109965,
+        "truth_sample": 130164286.0,
+        "error_us": 336.420274913311,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 58,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 118226944.00306046,
+          "local_prediction": 130165632.1920639,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 304.02749140933156,
+          "model_version": 8,
+          "training_slots": [
+            28,
+            32,
+            34,
+            36,
+            44,
+            48,
+            52,
+            56
+          ]
+        },
+        "predicted_sample": 130165632.1920639,
+        "truth_sample": 130164286.00306046,
+        "error_us": 336.5472508594394,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 4,
+      "execute_at_ms": 44000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": 0.16909079253673553,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 82,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 166199296.0,
+          "local_prediction": 178163975.0403267,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 349.53190402686596,
+          "model_version": 13,
+          "training_slots": [
+            48,
+            52,
+            56,
+            58,
+            68,
+            72,
+            76,
+            80
+          ]
+        },
+        "predicted_sample": 178163975.0403267,
+        "truth_sample": 178164058.0,
+        "error_us": -20.73991832137108,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 82,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 166199296.00306046,
+          "local_prediction": 178163975.71668988,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 349.6278713643551,
+          "model_version": 13,
+          "training_slots": [
+            48,
+            52,
+            56,
+            58,
+            68,
+            72,
+            76,
+            80
+          ]
+        },
+        "predicted_sample": 178163975.71668988,
+        "truth_sample": 178164057.00306046,
+        "error_us": -20.321592643857002,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 5,
+      "execute_at_ms": 56000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": 0.033926621079444885,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 106,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 214237184.0,
+          "local_prediction": 226163492.8508591,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 349.93780069053173,
+          "model_version": 19,
+          "training_slots": [
+            76,
+            80,
+            82,
+            84,
+            92,
+            96,
+            100,
+            104
+          ]
+        },
+        "predicted_sample": 226163492.8508591,
+        "truth_sample": 226162308.0,
+        "error_us": 296.21271477639675,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 106,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 214237184.00306046,
+          "local_prediction": 226163492.9865656,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 350.0242267996073,
+          "model_version": 19,
+          "training_slots": [
+            76,
+            80,
+            82,
+            84,
+            92,
+            96,
+            100,
+            104
+          ]
+        },
+        "predicted_sample": 226163492.9865656,
+        "truth_sample": 226162308.00306046,
+        "error_us": 296.24587628245354,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 6,
+      "execute_at_ms": 68000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": 0.3993905484676361,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 130,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 262209536.0,
+          "local_prediction": 274161550.40687287,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 320.517869412899,
+          "model_version": 25,
+          "training_slots": [
+            100,
+            104,
+            106,
+            108,
+            116,
+            120,
+            124,
+            128
+          ]
+        },
+        "predicted_sample": 274161550.40687287,
+        "truth_sample": 274161806.0,
+        "error_us": -63.898281782865524,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 130,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 262209536.00306046,
+          "local_prediction": 274161552.00443506,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 320.513573884964,
+          "model_version": 25,
+          "training_slots": [
+            100,
+            104,
+            106,
+            108,
+            116,
+            120,
+            124,
+            128
+          ]
+        },
+        "predicted_sample": 274161552.00443506,
+        "truth_sample": 274161807.00306046,
+        "error_us": -63.74965634942055,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 7,
+      "execute_at_ms": 80000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": -0.06968161463737488,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 154,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 310181888.0,
+          "local_prediction": 322161915.0171821,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 301.45704466849566,
+          "model_version": 31,
+          "training_slots": [
+            124,
+            128,
+            130,
+            132,
+            140,
+            144,
+            148,
+            152
+          ]
+        },
+        "predicted_sample": 322161915.0171821,
+        "truth_sample": 322161890.0,
+        "error_us": 6.254295527935028,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 154,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 310181888.00306046,
+          "local_prediction": 322161914.73845565,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 301.41151201725006,
+          "model_version": 31,
+          "training_slots": [
+            124,
+            128,
+            130,
+            132,
+            140,
+            144,
+            148,
+            152
+          ]
+        },
+        "predicted_sample": 322161914.73845565,
+        "truth_sample": 322161889.00306046,
+        "error_us": 6.433848798274994,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 8,
+      "execute_at_ms": 92000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": -18.28830960392952,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 178,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 358219776.0,
+          "local_prediction": 370159912.472708,
+          "state": "holdover",
+          "phase": "tracking",
+          "target_update_age_ms": 6000,
+          "local_envelope_us": 277.3471118211746,
+          "model_version": 35,
+          "training_slots": [
+            140,
+            144,
+            148,
+            152,
+            154,
+            164,
+            168,
+            172
+          ]
+        },
+        "predicted_sample": 370159912.472708,
+        "truth_sample": 370159826.0,
+        "error_us": 21.618176996707916,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 178,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 358219776.00306046,
+          "local_prediction": 370159839.3194696,
+          "state": "holdover",
+          "phase": "tracking",
+          "target_update_age_ms": 6000,
+          "local_envelope_us": 297.4799484908581,
+          "model_version": 36,
+          "training_slots": [
+            144,
+            148,
+            152,
+            154,
+            156,
+            164,
+            168,
+            172
+          ]
+        },
+        "predicted_sample": 370159839.3194696,
+        "truth_sample": 370159826.00306046,
+        "error_us": 3.3291022777557373,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 9,
+      "execute_at_ms": 104000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": 0.06396962702274323,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 202,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 406192128.0,
+          "local_prediction": 418159924.1502952,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 272.32984434068203,
+          "model_version": 41,
+          "training_slots": [
+            168,
+            172,
+            178,
+            180,
+            188,
+            192,
+            196,
+            200
+          ]
+        },
+        "predicted_sample": 418159924.1502952,
+        "truth_sample": 418158786.0,
+        "error_us": 284.53757379949093,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 202,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 406192128.00306046,
+          "local_prediction": 418159924.4061737,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 272.4329039156437,
+          "model_version": 42,
+          "training_slots": [
+            168,
+            172,
+            178,
+            180,
+            188,
+            192,
+            196,
+            200
+          ]
+        },
+        "predicted_sample": 418159924.4061737,
+        "truth_sample": 418158787.00306046,
+        "error_us": 284.350778311491,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 10,
+      "execute_at_ms": 116000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": 21.54476734995842,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 226,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 454230016.0,
+          "local_prediction": 466158045.8418605,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 343.79302325844765,
+          "model_version": 46,
+          "training_slots": [
+            192,
+            196,
+            200,
+            202,
+            204,
+            216,
+            220,
+            224
+          ]
+        },
+        "predicted_sample": 466158045.8418605,
+        "truth_sample": 466158168.0,
+        "error_us": -30.539534881711006,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 226,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 454230016.00306046,
+          "local_prediction": 466158132.0209299,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 347.42646047472954,
+          "model_version": 48,
+          "training_slots": [
+            196,
+            200,
+            202,
+            204,
+            212,
+            216,
+            220,
+            224
+          ]
+        },
+        "predicted_sample": 466158132.0209299,
+        "truth_sample": 466158168.00306046,
+        "error_us": -8.995532646775246,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 11,
+      "execute_at_ms": 128000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": 0.3055761158466339,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 250,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 502202368.0,
+          "local_prediction": 514158195.7360825,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 340.05979381501675,
+          "model_version": 52,
+          "training_slots": [
+            220,
+            224,
+            226,
+            228,
+            236,
+            240,
+            244,
+            248
+          ]
+        },
+        "predicted_sample": 514158195.7360825,
+        "truth_sample": 514156752.0,
+        "error_us": 360.9340206235647,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 250,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 502202368.00306046,
+          "local_prediction": 514158196.95838696,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 340.1116838604212,
+          "model_version": 54,
+          "training_slots": [
+            220,
+            224,
+            226,
+            228,
+            236,
+            240,
+            244,
+            248
+          ]
+        },
+        "predicted_sample": 514158196.95838696,
+        "truth_sample": 514156753.00306046,
+        "error_us": 360.9888316243887,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 12,
+      "execute_at_ms": 140000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": 0.0514523983001709,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 274,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 550174720.0,
+          "local_prediction": 562156149.708591,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 370.12233674526215,
+          "model_version": 58,
+          "training_slots": [
+            244,
+            248,
+            250,
+            252,
+            260,
+            264,
+            268,
+            272
+          ]
+        },
+        "predicted_sample": 562156149.708591,
+        "truth_sample": 562155832.0,
+        "error_us": 79.42714774608612,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 274,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 550240256.0030605,
+          "local_prediction": 562156149.9144006,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 370.24948450922966,
+          "model_version": 60,
+          "training_slots": [
+            244,
+            248,
+            250,
+            252,
+            260,
+            264,
+            268,
+            272
+          ]
+        },
+        "predicted_sample": 562156149.9144006,
+        "truth_sample": 562155833.0030605,
+        "error_us": 79.22783502936363,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 13,
+      "execute_at_ms": 152000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": -0.10875427722930908,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 298,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 598212608.0,
+          "local_prediction": 610155260.7430683,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 431.0033887922764,
+          "model_version": 63,
+          "training_slots": [
+            264,
+            268,
+            272,
+            274,
+            276,
+            284,
+            288,
+            296
+          ]
+        },
+        "predicted_sample": 610155260.7430683,
+        "truth_sample": 610156008.0,
+        "error_us": -186.81423291563988,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 298,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 598212608.0030605,
+          "local_prediction": 610155260.3080512,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 430.9342267513275,
+          "model_version": 65,
+          "training_slots": [
+            264,
+            268,
+            272,
+            274,
+            276,
+            284,
+            288,
+            296
+          ]
+        },
+        "predicted_sample": 610155260.3080512,
+        "truth_sample": 610156008.0030605,
+        "error_us": -186.92375230789185,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 14,
+      "execute_at_ms": 164000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": 0.12023413181304932,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 322,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 646184960.0,
+          "local_prediction": 658155193.720354,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 387.23598819971085,
+          "model_version": 69,
+          "training_slots": [
+            288,
+            296,
+            298,
+            300,
+            308,
+            312,
+            316,
+            320
+          ]
+        },
+        "predicted_sample": 658155193.720354,
+        "truth_sample": 658154186.0,
+        "error_us": 251.93008849024773,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 322,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 646184960.0030605,
+          "local_prediction": 658155194.2012905,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 387.32005900144577,
+          "model_version": 71,
+          "training_slots": [
+            288,
+            296,
+            298,
+            300,
+            308,
+            312,
+            316,
+            320
+          ]
+        },
+        "predicted_sample": 658155194.2012905,
+        "truth_sample": 658154187.0030605,
+        "error_us": 251.79955750703812,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 15,
+      "execute_at_ms": 176000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": 0.0007651150226593018,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 346,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 694222848.0,
+          "local_prediction": 706155361.9835051,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 263.385567009449,
+          "model_version": 75,
+          "training_slots": [
+            316,
+            320,
+            322,
+            324,
+            332,
+            336,
+            340,
+            344
+          ]
+        },
+        "predicted_sample": 706155361.9835051,
+        "truth_sample": 706154378.0,
+        "error_us": 245.99587628245354,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 346,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 694222848.0030605,
+          "local_prediction": 706155361.9865656,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 263.385567009449,
+          "model_version": 77,
+          "training_slots": [
+            316,
+            320,
+            322,
+            324,
+            332,
+            336,
+            340,
+            344
+          ]
+        },
+        "predicted_sample": 706155361.9865656,
+        "truth_sample": 706154379.0030605,
+        "error_us": 245.74587628245354,
+        "passes_local_tolerance": true
+      }
+    },
+    {
+      "run_id": 3059,
+      "block": 2,
+      "arm": "with",
+      "first_after_idle": true,
+      "command_id": 16,
+      "execute_at_ms": 188000,
+      "deadline": "unknown",
+      "status": "usable",
+      "cross_difference_us": -0.03445824980735779,
+      "scoped_phase": {
+        "ble": "tracking",
+        "ieee": "tracking"
+      },
+      "ble": {
+        "decoded": true,
+        "decision": {
+          "slot": 370,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 742195200.0,
+          "local_prediction": 754152828.4714776,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 353.395876288414,
+          "model_version": 81,
+          "training_slots": [
+            340,
+            344,
+            346,
+            348,
+            356,
+            360,
+            364,
+            368
+          ]
+        },
+        "predicted_sample": 754152828.4714776,
+        "truth_sample": 754152616.0,
+        "error_us": 53.11786940693855,
+        "passes_local_tolerance": true
+      },
+      "ieee": {
+        "decoded": true,
+        "decision": {
+          "slot": 370,
+          "accepted": true,
+          "reason": "local_gate",
+          "available_local_sample": 742195200.0030605,
+          "local_prediction": 754152828.3336446,
+          "state": "tracking",
+          "phase": "tracking",
+          "target_update_age_ms": 4000,
+          "local_envelope_us": 353.23092782497406,
+          "model_version": 83,
+          "training_slots": [
+            340,
+            344,
+            346,
+            348,
+            356,
+            360,
+            364,
+            368
+          ]
+        },
+        "predicted_sample": 754152828.3336446,
+        "truth_sample": 754152616.0030605,
+        "error_us": 53.082646042108536,
+        "passes_local_tolerance": true
+      }
+    }
+  ],
+  "pooled": {
+    "without": {
+      "initial_usable": 0,
+      "initial_planned": 15,
+      "usable": 0,
+      "planned": 16,
+      "submitted_waveform_us": 52736,
+      "submitted_beacon_waveform_us": 0,
+      "first_usable": {
+        "n": 0,
+        "N": 15,
+        "fraction": 0.0
+      },
+      "all_usable": {
+        "n": 0,
+        "N": 16,
+        "fraction": 0.0
+      },
+      "unit_success_waveform_us": null
+    },
+    "with": {
+      "initial_usable": 15,
+      "initial_planned": 15,
+      "usable": 15,
+      "planned": 16,
+      "submitted_waveform_us": 215888,
+      "submitted_beacon_waveform_us": 163152,
+      "first_usable": {
+        "n": 15,
+        "N": 15,
+        "fraction": 1.0
+      },
+      "all_usable": {
+        "n": 15,
+        "N": 16,
+        "fraction": 0.9375
+      },
+      "unit_success_waveform_us": 14392.533333333333
+    }
+  },
+  "required_sides": [
+    "ble",
+    "ieee"
+  ],
+  "cross_tolerance_us": null,
+  "evidence": "recorded_runs_with_offline_policy_scoring",
+  "analysis": "m4",
+  "spec_sha256": "e89c423703c3aa6066131c21abaa4b61bb0731371e18f3f462bbcb408bf254f4"
+}

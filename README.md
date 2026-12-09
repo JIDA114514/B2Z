@@ -8,7 +8,7 @@
 
 从[文档导航](doc/README.md)查阅硕士研究、会议冻结证据和历史实验。当前研究范围与新增实验见[硕士论文大纲](doc/thesis/master_thesis_outline_20261130.md)，协议字段见 [UC1/C3 设计基准](doc/reference/unified_compact_protocol_proposal.md)。
 
-当前硕士研究已完成阶段①收发联合开发、阶段②实机冒烟与跨启动偏置复测（[冒烟报告](doc/thesis/phase2_hardware_smoke_report_20261204.md)）、阶段③收发版本冻结（[冻结清单](doc/thesis/phase3_transceiver_freeze_20261204.md)）以及阶段④的 **M1（双机共参考 L1 间距验证）** 与 **M2（BLE 接入代价与受控有效吞吐）** 定稿实测，完整结果见[阶段④ M1/M2 统一实验报告](doc/thesis/phase4_m1_m2_results_20261208.md)；后续按[实验执行计划](doc/thesis/master_thesis_experiment_execution_plan_20261204.md)评估 M3 并推进 M4。
+当前硕士研究已完成阶段①收发联合开发、阶段②实机冒烟与跨启动偏置复测（[冒烟报告](doc/thesis/phase2_hardware_smoke_report_20261204.md)）、阶段③收发版本冻结（[冻结清单](doc/thesis/phase3_transceiver_freeze_20261204.md)）、阶段④的 **M1（双机共参考 L1 间距验证）** 与 **M2（BLE 接入代价与受控有效吞吐）** 定稿实测（见[阶段④ M1/M2 统一实验报告](doc/thesis/phase4_m1_m2_results_20261208.md)），以及阶段④/⑤的 **M4（无线稀疏时间信标三区组留出验证）与 L2（受控时钟扰动回放）** 定稿实测与离线评分（见[阶段④/⑤ M4 与 L2 结果报告](doc/thesis/phase4_m4_l2_results_20261208.md)）；M3 默认跳过（按需评估），现已进入论文撰写与成图阶段。
 
 常用工作流有两类：
 
@@ -23,7 +23,7 @@
 
 **会议基线。** UC1/C3 的 P2–P5 已冻结，涵盖原型初验、无线条件先导和 36 轮确认性对照。数值与结论边界见 [P5 冻结结果](doc/results/uc1_p5_frozen_results_20261124.md)。ITCA 返修在相邻工作树使用 `maint/conf-uc1`，原始基线由 `conf-itca-202611` 标记。见[工作流隔离记录](doc/paper/master_thesis_and_repo_organization_plan_20261130.md)。
 
-**硕士新增实验。** 新增采集从 Run 3001 起，独立归档于 `python/experiments/thesis_*` 与 `python/experiments/phase4_*`（详见[实验归档说明](python/experiments/README.md#硕士实验批次run-3001)）。M1 与 M2 定稿结果见[阶段④ M1/M2 统一实验报告](doc/thesis/phase4_m1_m2_results_20261208.md)；M3（按需）与 M4（稀疏时间信标与发送前策略）待开展。
+**硕士新增实验。** 新增采集从 Run 3001 起，独立归档于 `python/experiments/thesis_*` 与 `python/experiments/phase4_*`（详见[实验归档说明](python/experiments/README.md#硕士实验批次run-3001)）。M1 与 M2 定稿结果见[阶段④ M1/M2 统一实验报告](doc/thesis/phase4_m1_m2_results_20261208.md)；M4 固定时间信标与 L2 回放定稿结果见[阶段④/⑤ M4 与 L2 结果报告](doc/thesis/phase4_m4_l2_results_20261208.md)；M3（按需）默认跳过。
 
 ## 接收结果与实验归档
 
@@ -44,7 +44,8 @@ python/experiments/
 ├── thesis_freeze_verify_20261204/   # 阶段③冻结复跑（3082–3083）
 ├── phase4_m1_20261207/              # 阶段④ M1 L1 校准与 JC/SC 间距（3001–3012, 3018–3020, 3085）
 ├── phase4_m2_20261207/              # 阶段④ M2 30 dB 增益先导与低余量对照（3021–3038, 3086–3136）
-└── phase4_m2_hi_sir_20261208/       # 阶段④ M2 衰减探针（3137–3140）及 16 dB 正式批次（3141–3170）
+├── phase4_m2_hi_sir_20261208/       # 阶段④ M2 衰减探针（3137–3140）及 16 dB 正式批次（3141–3170）
+└── phase4_m4_20261208/              # 阶段④/⑤ M4 稀疏时间信标与 L2 回放（3051–3062, 3171–3174）
 ```
 
 每个 `rx.*` 前缀包含 `.summary.json`（完整配置、原始计数及统计）、`.summary.txt`（简短文本）、`.report.md`（可读报告）、`.packets.jsonl`（完整逐包流）及 `.hackrf.log`；BLE 另有 `.events.jsonl`。实时采集默认保存 IQ，可用 `--no-save-iq` 关闭；离线回放默认不复制 IQ。终端显示运行状态、主要结果、数据质量和报告路径，完整计数保留在 JSON 中。

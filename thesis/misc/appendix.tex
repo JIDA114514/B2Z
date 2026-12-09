@@ -19,6 +19,12 @@
   \item 16~dB 馈线条件下的吞吐扫描与独立确认见 \path{phase4_m2_hi_sir_20261208/analysis_m2_final/runs.csv}。其中 Run 3144--3155 为扫描轮，Run 3156--3170 为三区组确认轮。
 \end{itemize}
 
+\section{固定时间信标与受控扰动回放的归档}
+
+M4 三区组留出对照对应 Run 3057--3062，受控扰动回放的实录来自 Run 3058、3059、3062，另以 M1 的 Run 3004、3008、3012 作零扰动对照。实验条件、信标成本与准入结果汇总于 \path{doc/thesis/phase4_m4_l2_results_20261208.md}。
+
+\ref{chap:protocol}和\ref{chap:policy}的相关数据归档在 \path{python/experiments/phase4_m4_20261208/}。固定信标对照见 \path{m4_confirmatory_summary.csv}，回放分段误差、准入数量和更新年龄见 \path{l2_phase_summary.csv}，状态转换时刻和训练槽见 \path{l2_state_transitions.csv}。逐任务评分及回放配置分别见 \path{analysis_m4/}、\path{analysis_l2/}、\path{m4_specs/} 和 \path{l2_specs/}。
+
 \section{复用约定}
 
 学位论文的新采集从 Run 3001 起，以逐轮配置区分负载、调度和接收条件。复核已归档结果时单独保存本次输出，不覆盖既有冻结目录。会议初稿基线由 Git 标签 \path{conf-itca-202611} 标记，返修补充实验使用 2800--2999 号段。

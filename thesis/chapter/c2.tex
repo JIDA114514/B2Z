@@ -2,27 +2,327 @@
 \label{chap:background}
 
 \section{BLE 5.1 广播体系与物理层帧结构}
+\label{sec:ch2-ble}
 
-按 BLE~5.1 规范，传统广播帧（如 \texttt{ADV\_NONCONN\_IND}）仅在主广播信道 37、38 和 39 发送，而扩展广播次信道帧 \texttt{AUX\_ADV\_IND} 使用次信道 0--36，两类合规广播的信道集合互不交集\citing{bluetooth_core51}。本文的标准传统广播对照在主广播信道 39（2480~MHz）上使用单个 Manufacturer AD 结构，其长度、类型和 Company ID 占 4 字节。按传统广播 31 字节的广告数据上限，完整记录可直接占用的空间为 27 字节。
+低功耗蓝牙（BLE）工作在 2.4~GHz 免授权工业、科学与医疗（Industrial, Scientific, and Medical，ISM）频段\citing{bluetooth_core51}。本文采用无连接、不可扫描的广播配置。同一覆盖范围内，监听相应信道并支持所用物理层的接收端，可以在未建立连接时接收广播。以一条 52~B 照明配置记录为例，本节先计算传统广播一帧能装下多少记录数据，再说明扩展广播如何引导接收端找到承载完整记录的次信道包。
 
-扩展广播允许主信道上的 \texttt{ADV\_EXT\_IND} 通过 \texttt{AuxPtr} 指向后续的次信道 PDU\citing{bluetooth_core51}。本文将双侧记录放入次信道 3（2410~MHz）上的一个 \texttt{AUX\_ADV\_IND}，在构造字节预算时将次信道 PDU 载荷上限取为 255 字节。主信道提示和重发波形另作计数。现有无线主结果采用固定次信道接收；为剥离主广播信道 39 与次信道 3 的载频差异，本文还利用 SDR 可编程能力构造了在 2410~MHz 发射传统分片波形的非标准同载频诊断配置。
+\subsection{BLE 物理层频谱划分、调制与空口封装基础}
+\label{sec:ch2-ble-phy}
 
-\section{IEEE 802.15.4 O-QPSK 物理层与 BlueBee 映射}
+BLE 在 2400--2483.5~MHz 频段内以 2~MHz 为间隔划分出 40 个射频信道，第 $k$ 个射频信道的中心频率为
+\begin{equation}
+  f_{\mathrm{BLE}}(k) = 2402 + 2k\;\mathrm{MHz}, \qquad k \in \{0, 1, \dots, 39\} .
+  \label{eq:ble-freq}
+\end{equation}
+式中 $k$ 是按中心频率从低到高排列的序号。以 2410~MHz 为例，它在式中对应 $k=4$，在 BLE 中称为逻辑信道 3，在 IEEE~802.15.4 中称为信道 12。按 BLE 的逻辑编号，这 40 个信道分为两类。
+\begin{itemize}
+  \item \textbf{3 个主广播信道}。逻辑信道 37、38 和 39 分别对应 2402、2426 和 2480~MHz，用于发送传统广播帧，也用于扩展广播的初始发现。
+  \item \textbf{37 个通用信道}。逻辑信道号为 0--36，对应 2404--2478~MHz 内除 2426~MHz 外的频点。这些信道既可用于连接中的数据传输，也可作为扩展广播的次广播信道。
+\end{itemize}
 
-IEEE~802.15.4 在 2.4 GHz PHY 上使用直接序列扩频与 O-QPSK 调制\citing{ieee802154_2020}。BlueBee 根据目标码片序列选择 BLE GFSK 波形的比特模式，使映射区能够由另一协议的接收链解码\citing{jiang2017bluebee}。实验选用的 BLE 数据信道 3 和 IEEE~802.15.4 信道 12 具有相同的中心频率 2410 MHz。
+本文使用 \texttt{LE 1M PHY}，即以 1~Mbit/s 发送的 BLE 物理层模式\citing{bluetooth_core51}。在这一模式下，发送 1 比特的标称时长为 1\,\usec，发送 1 字节对应 8\,\usec。若一帧从前导码到校验字段共有 $N$ 字节，其标称波形时长为 $8N\,\usec$。主、次信道包之间的等待时间单独计算。
 
-在本原型的映射路径中，每字节 IEEE 帧数据对应 4 字节 BLE 侧映射数据。令 $z$ 为 IEEE 侧命令记录的扩展字节数，长度 $26+z$ 字节的记录加上 8 字节封装后占用 $4(34+z)$ 字节映射空间。该开销取决于采用的封装和具体映射路径。
+这一模式采用高斯频移键控（GFSK）。可以把它理解为用频率的升降表达比特。连续的“1”使瞬时频率趋向高于信道中心，连续的“0”使其趋向低于中心，高斯滤波让两种状态之间平滑过渡。相位由瞬时频率随时间累积而成，因此选择一串特定的 BLE 比特，就可以让发出的波形逼近目标相位轨迹。这是后文 BlueBee 映射的物理基础。
 
-\section{单发送机双协议实验平台与共参考标定}
+从网络分层的角度看，本文采用的传统广播和扩展广播帧都有相同的外层结构。接收端先借助前两部分定位帧，再读取协议数据单元（Protocol Data Unit，PDU），最后检查校验字段。
+\begin{enumerate}
+  \item \textbf{前导码（Preamble，1 字节）}。交替出现的 0 和 1 帮助接收端建立比特同步，其首比特由接入地址的最低位决定。
+  \item \textbf{接入地址（Access Address，4 字节）}。本文广播帧使用 \texttt{0x8E89BED6}。接收端用这一固定值识别候选广播帧。
+  \item \textbf{链路层协议数据单元（PDU）}。2 字节的 PDU 头给出帧类型、长度等信息，随后的 PDU 载荷承载该帧的具体内容。长度字段记录的是载荷字节数。
+  \item \textbf{循环冗余校验（CRC-24，3 字节）}。校验覆盖整个 PDU，包括头和载荷。接收端重新计算 CRC，结果与收到的校验值不一致时丢弃该帧。
+\end{enumerate}
 
-图~\ref{fig:platform-setup}展示实物设备和无线采集时的信号路径。AntSDR E310 采用独立时钟发送，两台 HackRF One 分别经 USB 将 IQ 采样交给主机上的软件解码链。共参考采集中，由 IEEE~802.15.4 接收机向 BLE 接收机提供 10~MHz 参考时钟和 P28 硬件触发，用于建立接收侧共同采样轴。
+发送端在调制前还会对 PDU 和 CRC-24 做\textbf{白化（Whitening）}，即按逻辑信道号生成伪随机掩码，再逐比特异或，以减少连续出现的相同比特。BLE 接收端用同一掩码再异或一次即可恢复数据，因为 $x\oplus w\oplus w=x$。IEEE~802.15.4 接收端直接观察空口中的映射波形。为使该区域发出预定的比特序列，发送端在计算 BLE CRC 之前，从完整白化掩码中取出与映射区位置对应的一段，预先异或到映射区。随后按常规对 PDU 和 CRC 白化，映射区的两次异或相互抵消。BLE 接收端仍可对整个帧去白化并校验 CRC。
+
+\subsection{传统无连接广播帧结构与 31 字节载荷上限拆解}
+
+在 BLE~4.x 时代及 BLE~5.1 传统模式中，无连接广播主要使用主广播信道 37、38、39 发送传统广播帧（如可连接的 \texttt{ADV\_IND}，\texttt{PDU Type=0x00}；以及本文传统对照采用的不可连接不可扫描广播 \texttt{ADV\_NONCONN\_IND}，\texttt{PDU Type=0x02}）。如图~\ref{fig:ch2-ble-adv}(a) 所示，尽管 PDU 头的长度字段占 8 比特，传统广播规范明确将 PDU 载荷限制为 6--37 字节，内部固定切分为两部分：
+\begin{itemize}
+  \item \textbf{广播设备地址（\texttt{AdvA}，6 字节）}：标识发送设备的公共或随机 MAC 地址；
+  \item \textbf{广告数据（\texttt{AdvData}，0--31 字节）}：承载实际的应用层广播信息，内部必须按标准的“长度—类型—数值”（Length-Type-Value，即 AD Structure）格式组织。
+\end{itemize}
+
+在本文的标准传统广播基线中，应用数据放入单个厂商自定义数据结构（Manufacturer Specific Data，\texttt{AD Type = 0xFF}），其外层固定占用 4 字节（1 字节 AD 长度、1 字节类型码 \texttt{0xFF}、2 字节厂商标识 Company ID）。由此可以清晰核算出传统广播单帧的精确字节开销：
+\begin{itemize}
+  \item \textbf{单帧固定外层总开销} = 前导码（1~B）+ 接入地址（4~B）+ PDU 头（2~B）+ \texttt{AdvA}（6~B）+ AD 头（4~B）+ CRC-24（3~B）= \textbf{20 字节}（在 LE~1M 下固定耗时 160\,\usec）；
+  \item \textbf{上层控制记录单帧直传上限} = 31~B（\texttt{AdvData} 上限）$-$ 4~B（AD 头）= \textbf{27 字节}。
+\end{itemize}
+
+因此，52~B 照明配置记录超过了本文传统广播基线的 27~B 直传上限。采用本文的 C3 分片方案时，这条记录需要拆成 5 片，每片有 20~B 外层开销，并携带分片头。传统广播的三个主广播频点中没有 2410~MHz。本文的传统广播基线使用信道 39（2480~MHz），另在 2410~MHz 发送传统分片波形作为非标准同载频诊断，以便在\ref{chap:evaluation}考察载频差异。
+
+\subsection{BLE 5.1 扩展广播主/次信道耦合机制与 255 字节载荷空间}
+
+扩展广播自 Bluetooth Core 5.0 引入，本文采用 5.1 规范\citing{bluetooth_core51}。可以把本文的扩展广播看作“指针与正文”。主信道包给出接收下一包所需的信息，次信道包提供承载完整照明配置记录的空间，如图~\ref{fig:ch2-ble-adv}(b) 所示。
+
+\input{pic/ch2_ble_adv_compare}
+
+两段式扩展广播的帧结构与耦合过程如下：
+
+\begin{enumerate}
+  \item \textbf{主信道提示帧（\texttt{ADV\_EXT\_IND}）}。在本文配置中，发送端先在信道 39（2480~MHz）发送提示帧。其 7~B PDU 载荷由长度与模式（1~B）、扩展头标志（1~B）、广播数据标识 \texttt{ADI}（2~B）和辅助指针 \texttt{AuxPtr}（3~B）组成。再加上前导码、接入地址、PDU 头和 CRC 共 10~B，整帧为 17~B，提交波形时长为 136\,\usec。
+  \item \textbf{辅助指针（\texttt{AuxPtr}）}。接收端从指针获知去哪个信道、在什么时间窗口监听、采用哪种物理层。时间窗口以携带指针的包起点为基准，起点偏移由 \texttt{Aux Offset} 乘以单位（30 或 300\,\usec）得到，窗口宽度为一个偏移单位。以本文的 30~ms 名义偏移配置为例，支持跟随的接收端先在 2480~MHz 读到提示，再按指针到信道 3（2410~MHz）用 LE~1M 监听次信道包。本文另采用 300~ms 名义偏移进行调度对照。
+  \item \textbf{次信道承载帧（\texttt{AUX\_ADV\_IND}）}。次信道 PDU 载荷上限为 255~B，包括扩展头和 \texttt{AdvData}。本文次信道载荷首先放置长度与模式（1~B）、扩展头标志（1~B）、\texttt{AdvA}（6~B）和 \texttt{ADI}（2~B），因此按字节预算最多剩下 $255-10=245$~B 的 \texttt{AdvData} 空间。本文共包装入 52~B 照明配置记录时，另为 Flags 和厂商数据结构预留 7~B，并为 IEEE~802.15.4 映射区预留 136~B。三部分共占 195~B，连同前述 10~B 组成 205~B 次信道 PDU 载荷。
+\end{enumerate}
+
+表~\ref{tab:ch2-ble-compare}汇总两种广播方式。本文主要无线对照与时间参考实测固定监听次信道 3（2410~MHz），历史主次指针跟随记录作为独立的功能证据。
+
+\begin{table}[!htb]
+  \centering
+  \caption{BLE~5.1 传统无连接广播与扩展广播核心参数对照（LE~1M PHY）}
+  \label{tab:ch2-ble-compare}
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  {\footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+    \toprule
+    对比维度 & 传统无连接广播（\texttt{ADV\_NONCONN\_IND}） & 扩展广播（\texttt{ADV\_EXT\_IND} + \texttt{AUX\_ADV\_IND}） \\
+    \midrule
+    合规发射信道集合 & 仅主广播信道 37、38、39（2402、2426、2480~MHz） & 主信道 37/38/39 发指针，次信道 0--36 发正文 \\
+    单 PDU 载荷上限 & 37~B（含 6~B \texttt{AdvA} 与至多 31~B \texttt{AdvData}） & 次信道高达 255~B（含长度与模式、扩展头及 \texttt{AdvData}） \\
+    外层固定开销（本文配置） & 单帧 20~B（160\,\usec），单帧记录上限 27~B & 主信道 17~B（136\,\usec）；次信道外层 10~B 与载荷内前 10~B \\
+    长记录承载方式 & 超过 27~B 需拆分为多帧分片，重复付出外层开销 & 单次信道帧即可直接承载 52~B BLE 记录及跨技术映射区 \\
+    能否在 2410~MHz 合规发射 & 2410~MHz 不属于三个主广播频点 & 次信道 3 为 2410~MHz，与 IEEE~802.15.4 信道 12 中心频率相同 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\section{IEEE 802.15.4 2.4 GHz 物理层与帧结构}
+\label{sec:ch2-ieee}
+
+IEEE~802.15.4 是低功耗无线个人区域网络（如 Zigbee、Thread 等协议栈）广泛采用的物理层与媒体访问控制层标准\citing{ieee802154_2020}。与追求高接入灵活性和 1~Mbit/s 传输速率的 BLE~LE~1M 不同，IEEE~802.15.4 在 2.4~GHz ISM 频段优先保证低功耗节点在复杂干扰环境下的可靠接收，其标称数据速率为 250~kbit/s，并通过直接序列扩频（DSSS）与偏移正交相移键控（O-QPSK）提供较强的抗噪与抗干扰能力。本节依次介绍 IEEE~802.15.4 的 2.4~GHz 信道分布及与 BLE 的频谱重叠关系、空口帧结构与本文原型的 8 字节外层封装，以及 DSSS 扩频和半正弦 O-QPSK 调制解调原理，为第~\ref{sec:ch2-bluebee}~节剖析 BlueBee 跨技术波形映射奠定物理层基础。
+
+\subsection{2.4 GHz 信道分布及与 BLE 的频谱重叠关系}
+
+在 2.4~GHz 频段，IEEE~802.15.4 共划分出 16 个射频信道，编号为 $c \in \{11, 12, \dots, 26\}$。第 $c$ 个信道的中心频率由下式给出：
+\begin{equation}
+  f_{\mathrm{IEEE}}(c) = 2405 + 5(c - 11)\;\mathrm{MHz}, \qquad c \in \{11, 12, \dots, 26\} .
+  \label{eq:ieee-freq}
+\end{equation}
+相邻信道的中心频点间隔 5~MHz，单个信道的主瓣带宽约为 2~MHz，与 BLE~LE~1M 物理层的信道宽度处于同一量级。这一频谱宽度相近的特性，使得单台工作在 2~MHz 窄带内的 BLE 射频发送机在频域上天然能够覆盖单个 IEEE~802.15.4 信道。
+
+将式~\eqref{eq:ieee-freq} 与 BLE 信道公式~\eqref{eq:ble-freq}（$f_{\mathrm{BLE}}(k)=2402+2k\;\mathrm{MHz}$）对照，可以直观看出两套协议在 2.4~GHz 频段内的中心频率对齐规律，如图~\ref{fig:ch2-spectrum-overlap} 所示：
+\begin{itemize}
+  \item \textbf{偶数 IEEE 信道与 BLE 中心精确重合}。BLE 的 40 个信道中心频率全为偶数兆赫（2402--2480~MHz），而 IEEE~802.15.4 的 8 个偶数信道（信道 12、14、16、18、20、22、24、26）的中心频率同样为偶数（2410--2480~MHz，每 10~MHz 一对），两者频偏精确为 0~MHz。
+  \item \textbf{7 对可用于扩展广播次信道的重合频点}。在前述 8 个偶数信道中，IEEE 信道 12、14、16、18、20、22 和 24（2410--2470~MHz）分别与 BLE 通用信道 3、8、12、17、22、27 和 32 中心重合，均可作为 BLE~5.1 扩展广播的次广播信道发送至多 255~B 载荷的 \texttt{AUX\_ADV\_IND} 帧。最顶端的 IEEE 信道 26（2480~MHz）虽然与 BLE 主广播信道 39 中心重合，但主广播信道仅能发送传统广播帧或主提示帧 \texttt{ADV\_EXT\_IND}，无法发送次信道承载帧。
+  \item \textbf{奇数 IEEE 信道存在 1~MHz 频偏}。IEEE 信道 11、13、$\dots$、25 的中心频率为奇数兆赫（2405、2415、$\dots$、2475~MHz），与距离最近的 BLE 信道中心均相差 1~MHz，跨技术直接同频承载会引入额外的载频偏差。
+\end{itemize}
+
+据此，本文原型选定 \textbf{2410~MHz} 作为共包与同载频对照的工作频点：它同时对应 BLE 逻辑次信道 3（式~\eqref{eq:ble-freq} 中 $k=4$）和 IEEE~802.15.4 信道 12（式~\eqref{eq:ieee-freq} 中 $c=12$），满足 BLE~5.1 次信道规范要求且双侧中心频率零偏差。其余 6 对次信道精确对齐频点遵循相同的物理原理；多频点信道占用扫描与自适应选频不在本文固定频点研究范围内。
+
+\input{pic/ch2_spectrum_overlap}
+
+\subsection{IEEE 802.15.4 空口帧结构与本文 8 字节外层封装}
+\label{sec:ch2-ieee-frame}
+
+与 BLE 类似，IEEE~802.15.4 物理层在发送应用数据前，同样需要在外层添加同步、长度和校验信息，组成完整的物理层协议数据单元（Physical Protocol Data Unit，PPDU），如图~\ref{fig:ch2-ieee-phy-chain}(a) 所示。一帧完整的 2.4~GHz PPDU 依次包含三部分：
+\begin{enumerate}
+  \item \textbf{同步头（Synchronization Header，SHR，5 字节）}。由 4 字节全零的\textbf{前导码（Preamble，\texttt{0x00000000}）}和 1 字节\textbf{帧起始定界符（Start-of-Frame Delimiter，SFD，固定值 \texttt{0xA7}）}组成。接收端先通过重复出现的全零前导码锁定码片和符号边界，再检测到 \texttt{0xA7} 后确认后续紧跟帧长度字段。
+  \item \textbf{物理层头（Physical Header，PHR，1 字节）}。低 7 比特给出紧随其后的物理层服务数据单元（Physical Service Data Unit，PSDU）字节数，最高 1 比特保留为 0。因此，标准 IEEE~802.15.4 单帧 PSDU 的长度上限为 \textbf{127 字节}。
+  \item \textbf{物理层服务数据单元（PSDU，至多 127 字节）}。在完整商用 Zigbee 协议栈中，PSDU 依次封装 MAC 头、网络层与上层载荷，并在帧尾附加 2 字节\textbf{帧校验序列（Frame Check Sequence，FCS）}。为使 IEEE~802.15.4 侧与 BLE 侧携带语义对等的紧凑控制记录并聚焦物理层跨技术承载机制，本文原型不实现完整的 MAC/NWK/APS/ZCL 协议栈，而是将长度为 $(26+z)$ 字节的应用控制记录直接置入 PSDU，并在尾部附加标准 2 字节 FCS（采用反射式 CRC-16-CCITT，初始值 \texttt{0x0000}，小端序存放）。
+\end{enumerate}
+
+由此可以直接核算出本文 IEEE~802.15.4 帧的精确字节开销与标称空口时长：
+\begin{itemize}
+  \item \textbf{固定外层封装开销} = 前导码（4~B）+ \texttt{SFD}（1~B）+ \texttt{PHR}（1~B）+ \texttt{FCS}（2~B）= \textbf{8 字节}；
+  \item \textbf{完整 PPDU 字节长度} = $(26+z)+8 = \mathbf{34+z}$ \textbf{字节}（其中 \texttt{PHR} 字段填入 $28+z$）；
+  \item \textbf{标称空口时长}：按 250~kbit/s 数据速率换算，每发送 1 比特需 4\,\usec，每发送 1 字节需 32\,\usec。对于基础控制记录（$z=0$，记录长 26~B，整帧 34~B），其标准空口发射时长恰好为 $34 \times 32 = \mathbf{1\,088\,\usec}$。
+\end{itemize}
+
+在比特发送顺序上，IEEE~802.15.4 采用\textbf{低位优先（LSB-first）}规则：每个字节先发送低 4 比特构成的半字节，再发送高 4 比特构成的半字节。例如 \texttt{SFD}（\texttt{0xA7}）在空口中先进入物理层映射的是低半字节 \texttt{0x7}，随后才是高半字节 \texttt{0xA}。
+
+\input{pic/ch2_ieee_phy_chain}
+
+\subsection{DSSS 32 码片扩频与半正弦 O-QPSK 调制解调原理}
+
+为在干扰复杂的 2.4~GHz 频段以低发射功率维持高可靠性，IEEE~802.15.4 并不把上述比特流直接送入射频调制，而是依次经过“字节分半 $\rightarrow$ DSSS 查表扩频 $\rightarrow$ 奇偶分路与半正弦 O-QPSK 偏移调制”三个步骤，如图~\ref{fig:ch2-ieee-phy-chain}(b) 所示：
+
+\begin{enumerate}
+  \item \textbf{字节分半与 DSSS 32 码片扩频}。按低位优先规则，每字节被拆为两个 4 比特\textbf{符号（Symbol）}，取值范围为 \texttt{0x0}--\texttt{0xF}（共 16 种可能）。发送端通过一张标准的 16 项查找表，将每个 4 比特符号替换为一段长度为 32 比特的伪随机\textbf{码片（Chip）}序列，即 8 倍扩频。全链路速率关系随之确定：
+  \begin{equation}
+    R_b = 250\;\mathrm{kbit/s}
+    \;\xrightarrow{\div 4}\;
+    R_s = 62.5\;\mathrm{ksymbol/s}
+    \;\xrightarrow{\times 32}\;
+    R_c = 2\;\mathrm{Mchip/s} .
+    \label{eq:ieee-rates}
+  \end{equation}
+  对应的时间粒度为：1 字节占 32\,\usec，1 个 4 比特符号占 16\,\usec，单个码片时长为 $T_c = 0.5\,\usec$。这 16 条 32 码片参考序列具有良好的准正交特性：任意两条不同参考序列之间的\textbf{汉明距离（Hamming Distance）}至少为 12。这相当于在物理层内置了可观的冗余纠错余量——即使无线信道噪声或跨技术波形近似导致 32 个码片中出现数位翻转，接收端仍可通过比较汉明距离准确还原出原 4 比特符号。
+  \item \textbf{奇偶分路与半正弦 O-QPSK 调制}。扩频得到的 32 码片序列（$c_0, c_1, \dots, c_{31}$）先将“1”映射为 $+1$、“0”映射为 $-1$，再按奇偶下标分成两路并行送入正交调制器：偶数号码片（$c_0, c_2, \dots, c_{30}$）送入\textbf{同相支路（I 路）}，奇数号码片（$c_1, c_3, \dots, c_{31}$）送入\textbf{正交支路（Q 路）}，每路单个码片脉冲持续时间拉宽为 $2T_c = 1\,\usec$。与普通 QPSK 两路同时跳变不同，O-QPSK 将 Q 路整体延迟半个脉宽（$T_c = 0.5\,\usec$），并对每个脉宽为 $2T_c$ 的码片采用平滑的\textbf{半正弦脉冲}成形：
+  \begin{equation}
+    p(t) = \sin\!\left(\frac{\pi t}{2 T_c}\right), \qquad 0 \le t \le 2T_c .
+    \label{eq:ieee-halfsine}
+  \end{equation}
+  这种“半脉宽偏移 + 半正弦成形”的组合带来两项关键物理效果：第一，I 路与 Q 路永远不会在同一时刻翻转，彻底消除了复基带矢量穿过原点的 $180^\circ$ 相位跳变；第二，由于一路正弦脉冲达到峰值时另一路恰好过零（$\sin^2\theta + \cos^2\theta = 1$），合成后的复基带信号幅度保持恒定（恒包络），其相位在每个码片周期 $T_c = 0.5\,\usec$ 内沿单位圆平滑且匀速地旋转 $+\pi/2$ 或 $-\pi/2$，旋转方向由当前 I/Q 码片的符号组合决定。
+  \item \textbf{标准接收端解调与校验流程}。接收端无需知晓发送机是否采用跨技术方式产生波形，仅按标准流程工作：对下变频后的 IQ 基带采样根据相位变化和 O-QPSK 调制关系恢复码片判决，在码片流中搜索连续 4 字节 \texttt{0x00} 前导码与 \texttt{0xA7} 帧起始定界符；完成帧对齐后，每 32 个码片为一组计算与 16 条标准码片序列的汉明距离，选取距离最小者还原为 4 比特符号并按低位优先拼回字节；最后按 \texttt{PHR} 指示长度截取 \texttt{PSDU}，重新计算 2 字节 CRC-16 \texttt{FCS}，校验通过才向上层输出合法帧。
+\end{enumerate}
+
+表~\ref{tab:ch2-ieee-params} 汇总了 IEEE~802.15.4 2.4~GHz 物理层的关键参数，并与前文 BLE~LE~1M 物理层参数并列对照。可以看到，两者同为 2.4~GHz 频段约 2~MHz 带宽的恒包络连续相位调制体制，且在 2410~MHz 处中心频率完全重合。更值得注意的是时间换算关系：在 IEEE~802.15.4 发送 1 个 4 比特符号（32 码片）所用的 16\,\usec 内，1~Mbit/s 的 BLE~LE~1M 物理层恰好可以发送 16 比特（2 字节）。这一“16\,\usec 对应 4 比特 IEEE 符号与 16 比特 BLE 数据”的速率比，连同 DSSS 32 码片映射带来的汉明距离容错空间，正是下一节介绍的 BlueBee 跨技术波形映射能够成立的物理根源。
+
+\begin{table}[!htb]
+  \centering
+  \caption{IEEE~802.15.4 2.4~GHz 物理层与 BLE~LE~1M 物理层核心参数对照}
+  \label{tab:ch2-ieee-params}
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  {\footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+    \toprule
+    参数维度 & IEEE~802.15.4（2.4~GHz O-QPSK PHY） & BLE~5.1（LE~1M PHY） \\
+    \midrule
+    工作频段与信道划分 & 16 个信道（ch11--ch26），5~MHz 间隔 & 40 个信道（ch0--ch39），2~MHz 间隔 \\
+    本文选用重合频点 & 信道 12（2410~MHz，约 2~MHz 带宽） & 次广播信道 3（2410~MHz，约 2~MHz 带宽） \\
+    调制与包络特性 & DSSS + 半正弦 O-QPSK，恒包络连续相位 & GFSK（高斯滤波），恒包络连续相位 \\
+    数据速率与字节时长 & 250~kbit/s（1 符号 4~bit = 16\,\usec，1~B = 32\,\usec） & 1~Mbit/s（1~bit = 1\,\usec，1~B = 8\,\usec） \\
+    码片/相位演化粒度 & 2~Mchip/s（每 $T_c=0.5\,\usec$ 相位旋转 $\pm\pi/2$） & 1~Mbit/s（每 1\,\usec 依比特平滑升降频移） \\
+    本文原型外层封装 & 8~B（4~B 前导 + \texttt{SFD} + \texttt{PHR} + 2~B \texttt{FCS}） & 次信道外层 10~B + 载荷前导 10~B（见表~\ref{tab:ch2-ble-compare}） \\
+    单帧净载荷上限 & \texttt{PSDU} 至多 127~B（含 2~B \texttt{FCS}） & 次信道 PDU 载荷至多 255~B \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\section{BlueBee 跨技术波形映射机理与字节膨胀核算}
+\label{sec:ch2-bluebee}
+
+前两节分别介绍了 BLE~LE~1M（1~Mbit/s，GFSK 调制）与 IEEE~802.15.4（250~kbit/s，DSSS + 半正弦 O-QPSK 调制）的物理层原理。BlueBee 通过选择 BLE 载荷字节，使其 GFSK 波形可被 IEEE~802.15.4 接收机解码\citing{jiang2017bluebee}。这一设计利用了三个条件：接收机可以从相位变化中识别符号；DSSS 译码允许接收序列与参考序列有一定差异；发送端可提前补偿 BLE 白化，使映射区在空口保留指定比特模式。本节按这三条主线展开分析，并给出本文原型的 $4\times$ 字节膨胀定量核算。
+
+\subsection{BLE GFSK 与 IEEE 802.15.4 O-QPSK 的相位变化与半速率逼近}
+
+要理解 BLE 为何能模拟 IEEE~802.15.4 波形，可以对比“BLE 发送端如何生成相位”与“IEEE~802.15.4 接收端如何读取相位”\citing{jiang2017bluebee}：
+
+\begin{enumerate}
+  \item \textbf{两端都以连续相位旋转承载信息}。在 BLE~LE~1M 发射链中，每个 1\,\usec{} 的比特先映射为 $+1$（比特“1”）或 $-1$（比特“0”）的双极性脉冲，经高斯低通滤波平滑后对时间积分得到瞬时相位，再由余弦和正弦分别生成 I、Q 基带波形送入射频前端。忽略相邻比特的滤波过渡时，对于标称调制指数 $h=0.5$ 的 GFSK，发送 1 个比特“1”会使载波相位在 1\,\usec{} 内累计顺滑旋转约 $+\pi/2$，发送比特“0”则旋转约 $-\pi/2$。而在 IEEE~802.15.4 接收端，下变频后的时域复基带采样序列为 $s[n] = I[n] + jQ[n]$，标准非相干差分鉴相器通过复共轭相乘计算相邻时刻的相位旋转量：
+  \begin{equation}
+    \Delta\theta[n] = \arg\!\big(s[n]\cdot s^*[n-d]\big) ,
+    \label{eq:bluebee-phasediff}
+  \end{equation}
+  其中 $d$ 为两次取样之间的样点数。图~\ref{fig:ch2-bluebee-mapping}(a) 以相邻两个半比特窗口说明鉴相原理：将每个窗口内的正、负相移分别记作 1、0。在原生半正弦 O-QPSK 中，旋转方向由相邻码片及其奇偶位置共同决定。
+  \item \textbf{同向相移的近似}。在图示的理想条件下，原生 IEEE 波形连续两个窗口各正转 $\pi/2$；BLE 比特 1 在两个窗口各正转约 $\pi/4$。两段波形转过的角度不同，方向判决同为 \texttt{11}。同理，连续负转记为 \texttt{00}。
+  \item \textbf{半速率带来的取舍}。在上述模型中，一个 BLE 比特给两个窗口指定同一方向。若目标序列要求先正转再负转（\texttt{10}），选 1 只能匹配前一窗口，选 0 只能匹配后一窗口；目标为 \texttt{01} 时同样有一位不同。实际各窗口的相移还受高斯滤波和相邻比特影响。
+\end{enumerate}
+
+\input{pic/ch2_bluebee_mapping}
+
+\subsection{DSSS 汉明距离优化映射与 BLE 白化预补偿}
+
+BlueBee 在符号一级选择映射码\citing{jiang2017bluebee}。为核算固件码表，以下采用理想硬判决模型：将每个 BLE 比特重复两次，把得到的 32 位序列与各符号的参考序列逐位比较。
+
+\begin{enumerate}
+  \item \textbf{符号内距离恒定，通过符号间距离最大化争取安全裕度}。将 16 个标准 IEEE~802.15.4 符号对应的 32 码片参考序列 $S_i$（$i \in \{0, 1, \dots, 15\}$）逐一按相邻两位切成 16 组码片对，可以验证每一条标准参考序列都恰好包含 \textbf{8 组一致码片对}（\texttt{11} 或 \texttt{00}）和 \textbf{8 组不一致码片对}（\texttt{01} 或 \texttt{10}）。因此，用 16 比特 BLE 序列（按低位优先逐比特展开为 32 个模拟码片 $E_i$）去模拟任意符号 $S_i$ 时，8 组一致对精确匹配（0 误差），8 组不一致对各错 1 码片，使得\textbf{符号内汉明距离}恒为 $\mathrm{Dist}(E_i, S_i) = 8$。但关键在于，这 8 组不一致对各自都可以自由选择映射为 BLE 比特 \texttt{1}（输出 \texttt{11}）或 \texttt{0}（输出 \texttt{00}），共有 $2^8 = 256$ 种合法候选序列。不同选法虽然到自身理想符号 $S_i$ 的距离同为 8，但到其余 15 个错误符号 $S_j$（$j \neq i$）的\textbf{符号间汉明距离} $\mathrm{Dist}(E_i, S_j)$ 截然不同。为此，BlueBee 离线求解如下最大最小化问题，为每个符号选出离所有错误符号最远的 16 比特映射码：
+  \begin{equation}
+    E_i^* = \arg\max_{E_i} \min_{j \neq i} \mathrm{Dist}(E_i, S_j), \qquad i \in \{0, 1, \dots, 15\} .
+    \label{eq:bluebee-opt}
+  \end{equation}
+  在本文原型固件固化的 16 项 BlueBee 映射表中，全部 16 个符号均达到 $\mathrm{Dist}(E_i^*, S_i) = 8$ 且 $\min_{j \neq i} \mathrm{Dist}(E_i^*, S_j) = 14$。以图~\ref{fig:ch2-bluebee-mapping}(b) 所示的前导码符号 \texttt{0x0} 为例：其理想 32 码片序列 $S_0$ 经优化映射到 16 比特 BLE 序列 \texttt{11111001\,10000010}（按低位优先封装为 16 位码字 \texttt{0x419F}），在接收端产生的理想模拟序列 $E_0$ 距 $S_0$ 为 8 码片，距其余 15 个标准符号至少 14 码片，两者的\textbf{距离差为 6}。每额外翻转一位，到目标的距离至多增加 1，到竞争符号的距离至多减少 1。因此在此模型中，即使任意两位再翻转，目标仍是唯一最近的符号；三位翻转时可能出现平局。由于该 16 项映射表完全静态，发送端运行时无需在线优化，只需对每个 4 比特半字节查表输出 2 字节即可。
+  \item \textbf{映射区的白化预补偿与双侧独立校验}。如第~\ref{sec:ch2-ble-phy}~节所述，BLE 发送机在 GFSK 调制前会对 PDU 和 CRC-24 施加基于信道号的伪随机白化掩码 $w$（由规范规定的 7 位线性反馈移位寄存器 $x^7+x^4+1$ 以逻辑信道号初始化生成）。若直接把查表得到的 16 比特映射序列填入 \texttt{AdvData}，白化异或会彻底打乱目标相移模式。由于在已知逻辑信道号（本文次信道 3）和映射区起始字节偏移的前提下，白化掩码切片 $w_{\mathrm{map}}$ 完全确定且满足自反性 $x \oplus w \oplus w = x$，发送端只需按如下三步构造次信道帧：先将目标映射字节 $m_{\mathrm{target}}$ 与对应偏移的白化掩码切片做预异或 $m_{\mathrm{pre}} = m_{\mathrm{target}} \oplus w_{\mathrm{map}}$ 并写入 \texttt{AdvData}；接着对包含 $m_{\mathrm{pre}}$ 的完整次信道 PDU 正常计算 3 字节 BLE \texttt{CRC-24}；最后按标准 BLE 流程对整个 PDU 和 CRC 施加白化。空口映射区因此保留指定比特模式，IEEE 接收链可从中恢复内层帧并校验其 FCS。BLE 接收链按信道去白化后，可对包含预补偿字节的 PDU 独立完成 CRC-24 校验。
+\end{enumerate}
+
+上述距离描述理想序列的判决关系。实际无线接收还受到高斯滤波、噪声、载波频偏与采样相位的影响，后文以逐帧校验结果衡量解析率。
+
+\subsection{\texorpdfstring{$4\times$}{4 倍} 字节膨胀定量核算与单包承载约束}
+
+上述映射机制在实现单发送机跨技术承载的同时，也在 BLE 载荷空间中引入了精确可算的\textbf{$4\times$ 字节膨胀开销}。这一膨胀系数可以从查表结构和空口时间守恒两个角度相互印证：
+\begin{itemize}
+  \item \textbf{从查表映射角度}：1 字节 IEEE~802.15.4 帧数据（8 比特）由 2 个 4 比特符号组成，每个符号经 BlueBee 查表映射为 16 比特（2 字节）BLE 数据，因此每 1 字节 IEEE 帧数据在 BLE 载荷中精确占用 $2 \times 2 = \mathbf{4}$ \textbf{字节}。
+  \item \textbf{从空口时间守恒角度}：250~kbit/s 的 IEEE~802.15.4 发送 1 字节需 32\,\usec，而 1~Mbit/s 的 BLE~LE~1M 在同样 32\,\usec{} 内恰好发送 32 比特即 \textbf{4 字节}。换言之，BlueBee 并没有压缩 IEEE 帧的空口发射时长，而是以 4 倍的 BLE 比特数填满等长的空口时间窗口。
+\end{itemize}
+
+结合第~\ref{sec:ch2-ieee-frame}~节核算的本文 IEEE~802.15.4 空口帧结构（4~B 前导码 + 1~B \texttt{SFD} + 1~B \texttt{PHR} + $(26+z)$~B 控制记录 + 2~B \texttt{FCS}，总计 $34+z$ 字节），本文共包中 BlueBee 映射区占用的 BLE 载荷字节数与标称波形时长分别为：
+\begin{equation}
+  L_{\mathrm{BB}}(z) = 4\times(26 + z + 8) = 136 + 4z\;\text{字节},
+  \label{eq:bluebee-bytes}
+\end{equation}
+\begin{equation}
+  T_{\mathrm{BB}}(z) = 8\,L_{\mathrm{BB}}(z) = 1088 + 32z\;\usec .
+  \label{eq:bluebee-time}
+\end{equation}
+以基础 IEEE 控制记录为例，26~B 记录加上前导码、长度和校验等 8~B 字段构成 34~B 的 IEEE 帧。发送端用 136~B 的 BLE 载荷模拟该帧，再把映射区与 BLE 控制记录装入同一个次信道包。按 LE~1M 计算，这 136~B 占用 1\,088\,\usec，与原生 IEEE 帧等长。计算整项任务的提交波形成本时，还要计入 BLE 记录、次信道包的外层字段、主信道提示帧以及各次发送尝试。
+
+传统 BLE 广播的 \texttt{AdvData} 至多 31~B，无法容纳上述映射区。扩展广播在本文 10~B 扩展头布局下有 245~B 的 \texttt{AdvData} 空间。取 $z=0$，扣除 136~B 映射区和 7~B 的 Flags 与厂商 AD 头，按字节预算尚余 102~B。本文实现限定 $0\le b\le26$、$0\le z\le6$ 且 $b+4z\le26$，其中 $b$、$z$ 分别为 BLE 和 IEEE 记录的扩展字节数。因此，$z=0$ 时实际采用的 BLE 记录最长为 52~B；以该记录共包，\texttt{AdvData} 合计 195~B，次信道 PDU 载荷为 205~B。同时需要说明，式~\eqref{eq:bluebee-bytes} 中的 8~B 外层封装对应本文精简控制记录封装路径；若引入完整的商用 MAC/NWK/APS/ZCL 协议栈头，所增字节同样会按 $4\times$ 比例线性放大映射区开销。
+
+\section{单发送机—双独立接收链 SDR 实验平台与共参考台架标定}
+\label{sec:ch2-platform}
+
+在明确 BLE~5.1 扩展广播、IEEE~802.15.4 物理层与 BlueBee 映射机理后，需要构建一套可重复、可审计且严格区分证据层级的软件无线电（SDR）实验平台，以验证后续章节的共包协议、集成代价、吞吐边界与稀疏定时策略。如图~\ref{fig:platform-setup} 所示，本文实验平台采用“单发送机—双独立软件接收链”架构：发射端由单台 AntSDR~E310 承担全部 BLE 与 IEEE~802.15.4 波形合成与发射；接收端由两台 HackRF~One 分别独立采集射频信号并交由主机上的两条独立软件接收链解调校验。两台接收机之间的 10~MHz 参考线提供共同的采样频率基准，触发线使两路采集从共同的触发事件开始。两条接收路径仍可能引入固定偏置，因此需要用两侧均可观测的射频标记校准。本节依次介绍整体系统架构与发送端板端软件框架、接收端共参考采集与双独立软件处理框架，以及两步校准方法、证据层级划分和截止期审计口径。
 
 \input{pic/platform_setup}
 
-发送板以 Zynq-7020 和 AD9363 为核心。按任务与时隙生成的基带波形经共享 DMA 路径提交，完成状态由有界轮询核查。两路接收数据分别解调和校验，主机依据通过校验的记录关联任务。
+\subsection{发送端硬件架构与板端软件框架}
+\label{sec:ch2-tx}
 
-时间测量分别记录板端计划时间、DMA 软件事件和接收端 IQ 采样索引。提交波形时长以有效样本数和采样率计量。正式共参考间距测量先用共同射频标记标定接收通道偏置，再用同一路 IQ 的双解码估计标记偏置，并用独立留出轮检验补偿。在 2410~MHz、4~Msps 的独立留出轮中，补偿后的接收通道绝对残差第 95 百分位数为 0.127\,\usec（38 个有效观测），双解码器标记的对应值为 0.250\,\usec（39 个有效观测）。发送端计划时基到空口的绝对误差界，以及物理执行器动作时刻，需要独立测量。
+发送端采用 AntSDR~E310 平台，其核心由 Xilinx Zynq-7020 片上系统（System on Chip，SoC，包含双核 ARM 处理系统 PS 与可编程逻辑 PL）以及 Analog Devices AD9363 射频收发芯片构成。发送板完全依赖自身板载晶振运行，与两台接收机之间不存在共享时钟或硬件触发连线，以真实反映低成本单射频控制器的部署形态。
+
+为在单块发送板上同时支持纯 BlueBee（\texttt{pure}）、BLE 承载 BlueBee（\texttt{carried}）、联合共包（\texttt{JC}）、分离扩展广播（\texttt{SC}）及传统广播加独立 IEEE 突发（\texttt{LC}）五类发送路径，并保证逐槽时序可追踪，本文在 Zynq-7020 上基于 FreeRTOS 构建了三层板端软件框架，如图~\ref{fig:ch2-tx-fw-arch} 所示：
+
+\input{pic/ch2_tx_fw_arch}
+
+\begin{enumerate}
+  \item \textbf{控制与调度层（FreeRTOS）}。主机通过 115\,200~bit/s 串口向板端下发单轮实验参数（包括传输模式、负载扩展字节 $(b,z)$、含首次的计划尝试次数 $K$、主/次信道偏移、槽周期与稀疏信标间隔等）。发送任务启动前首先执行\textbf{静态时间可行性预检}，校验槽周期是否覆盖波形合成与射频调频耗时、整轮计划提交波形是否超过预算上限，以及定时任务的截止期约束；确认合法后按固定时隙推进调度（稀疏定时场景下命令槽优先于周期信标槽），并将逐槽波形生成耗时、直接存储器访问（Direct Memory Access，DMA）启动与完成状态、调度违约（\texttt{deadline\_miss}）及超时计数通过串口日志实时回传主机，形成可对拍的板端账本。
+  \item \textbf{双协议封包与基带波形合成层}。以图示的联合共包（JC）路径为例，该层实现第~\ref{sec:ch2-ble}--\ref{sec:ch2-bluebee}~节的物理层机制：IEEE 支路先将 $(26+z)$~B 控制记录封装为 $(34+z)$~B 空口帧（4~B 前导码 + 1~B \texttt{SFD} + 1~B \texttt{PHR} + 载荷 + 2~B CRC-16 \texttt{FCS}），经固化的 16 项 BlueBee 优化表映射为 $(136+4z)$~B，并与次信道 3 对应偏移的白化掩码切片预异或；随后与 BLE 支路的 $(26+b)$~B 控制记录及扩展头合装为次信道 \texttt{AUX\_ADV\_IND} PDU，统一计算 BLE \texttt{CRC-24} 并施加常规白化（映射区两次异或抵消）；同时按需构造 17~B 主信道提示帧 \texttt{ADV\_EXT\_IND}。传统广播基线（LC）通过 \texttt{ADV\_NONCONN\_IND} 发送 BLE 长记录的 C3 分片，IEEE 记录另用独立突发发送。最后，所有链路层比特流送入统一的 LE~1M GFSK 基带调制器（标称调制指数 $h=0.5$，高斯滤波器带宽时间积 $BT=0.5$），经相角积分以 30.72~Msps 采样率生成复基带 IQ 字，写入 64 字节对齐的 DMA 缓冲区。
+  \item \textbf{硬件抽象与有界主动轮询发射层}。基带 IQ 写入内存后，先刷新处理系统数据缓存以确保 PL 侧直接存储器访问控制器（AXI-DMAC）读取最新样本，再通过 AD9363 驱动完成发射衰减设定与本振切换（如主信道 2480~MHz 与次信道 2410~MHz 之间调频实测耗时约 0.83~ms）。在实机调试中发现该硬件平台的 DMA 完成中断存在偶发丢失风险，因此本文所有发送模式统一摒弃不可靠的中断等待，改为\textbf{有限超时主动轮询}：提交 DMA 描述符后在有界超时窗内主动查询传输状态，超时则立即记录错误并安全中止该次突发，避免系统死锁。需要强调的是，板端记录的“DMA 完成”仅是基带样本提交完成的代理指标，并不自动证明空口射频已完整辐射或被接收端正确解调。
+\end{enumerate}
+
+\subsection{接收端共参考采集与双独立软件处理框架}
+\label{sec:ch2-rx}
+
+接收端使用两台 HackRF~One 软件无线电设备，在主机统一编排下分别服务于 IEEE~802.15.4 与 BLE~5.1 接收链。为兼顾基带带宽与长时稳定录盘，全部正式采集统一采用 \textbf{4~Msps} 采样率（单样点周期 0.25\,\usec）和 8 位有符号复数（\texttt{ci8}）格式（单路数据率 8~MB/s，双路合计 16~MB/s），关闭射频前置放大器（\texttt{amp=0}）与天线馈电，低噪声放大器（Low-Noise Amplifier，LNA）与可变增益放大器（Variable-Gain Amplifier，VGA）增益在同批次内冻结不变。
+
+按时钟与触发方式，本论文涉及的实机录制明确区分为两类配置：早期历史批次采用两台 HackRF 各自独立晶振自由运行录制；本文新增的时间参考与共参考对照批次（简称 L1 台架）则在两台 HackRF 之间建立硬件同步通路（见图~\ref{fig:platform-setup}(b)）：由 IEEE 接收机作为\textbf{主机}经 SMA 同轴线通过 \texttt{CLKOUT} 向 BLE 接收机（\textbf{从机}）的 \texttt{CLKIN} 端口提供 10~MHz 共享参考时钟（并实现双机共地），同时拆机通过杜邦线将主机 \texttt{P28 Pin 15}（触发输出）连至从机 \texttt{P28 Pin 16}（触发输入）。每轮双收前，主机预检程序自动开启主机 10~MHz 输出并检查从机 Si5351C 时钟芯片状态寄存器，确认外部时钟已检测且锁相环 B（\texttt{PLL B}）成功锁定后，先以 \texttt{-H} 硬件触发模式挂起从机，再启动主机采集以同步触发双端录盘。由于当前 HackRF 工具链未向用户空间暴露独立的 USB 丢样计数器，采集完整性通过核对实录文件字节数与计划采样总数是否一致、进程退出码以及 8 位量化幅值端点（削波）计数来审计，并在后续章节如实披露这一监测边界。
+
+\input{pic/ch2_rx_sw_arch}
+
+采集落盘的原始双路 IQ 流进入主机软件处理框架，如图~\ref{fig:ch2-rx-sw-arch} 所示。整个接收流水线严格遵守\textbf{“先本侧独立解码校验，再跨链匹配与时间投影”}原则——两条解码链在物理层与链路层完全隔离，确定性测试载荷仅作事后核验，绝不用于跨链修补或重构另一侧漏收的数据包：
+\begin{itemize}
+  \item \textbf{IEEE~802.15.4 标准软件接收链}。连续读入 4~Msps 基带样本后，先经 1~kHz 一阶高通滤波器消除 HackRF 直流与本振泄漏，再经 1.3~MHz 通道低通滤波抑噪；随后按第~\ref{sec:ch2-bluebee}~节式~\eqref{eq:bluebee-phasediff} 对复基带采样做共轭差分鉴相，以 2~Mchip/s 节拍提取相位方向判决；接着搜索 4 字节全零前导码与 \texttt{0xA7} 帧起始定界符完成帧同步，将每组 32 个判决与对应解调方式的符号模板比较，选出匹配度最高的符号；最后按 \texttt{PHR} 截取 \texttt{PSDU} 并校验 2 字节 CRC-16 \texttt{FCS}，仅对通过物理层校验的帧进一步解析 \texttt{UC1} 记录并核验应用 CRC-16。
+  \item \textbf{BLE~5.1 软件接收链}。同样先经 1~kHz 去直流与 850~kHz 信道低通滤波，抽取至 2~Msps（每 BLE 比特 2 样点）；通过前导码与广播接入地址（\texttt{0x8E89BED6}）相关搜索捕获候选帧起点，并对单帧估计与补偿载波频偏；经 GFSK 差分鉴频与符号定时判决得到链路层比特流后，按逻辑信道号去白化并重新校验 3 字节 BLE \texttt{CRC-24}；校验通过后解析 \texttt{AUX\_ADV\_IND} 或传统广播 PDU 及 AD 结构（长记录传统基线另经 C3 槽隔离重组器还原完整记录），最后核验 \texttt{UC1} 应用 CRC-16。
+  \item \textbf{逐包时间戳记录与跨链审计层}。两条接收链各自独立输出逐包日志文件，为每条合法记录标注本侧的\textbf{包起始采样索引}与\textbf{负载可用采样索引}。后续分析模块先按逻辑任务键 \texttt{(run\_id, command\_id)} 直接匹配两侧解码结果，输出双侧成功、仅 BLE 成功、仅 IEEE 成功与双侧失败四类统计并核算提交波形成本；例如，一项任务尝试两次，BLE 在第一次收到、IEEE 在第二次收到，即可计为任务双侧解析成功。测量包内起点间距则须选取同一次发送的两侧观测。在具备共参考标定的批次中，将匹配的两侧起始采样索引投影至共同采样时间轴检验跨协议时间间距，或送入 L2 受控扰动回放引擎评估接收侧时间模型与准入门控。
+\end{itemize}
+
+\subsection{共参考台架两步标定、证据层级与截止期审计口径}
+\label{sec:ch2-calib}
+
+共包中两个前导码起点的理论间距为 $(400+8b)\,\usec$。为检验这一数百微秒的间距并分辨其亚微秒量级的偏差，需要先估计两台接收机及两条软件解码链引入的固定偏置。
+
+\textbf{（1）协议参考点与两步校准—独立留出验证。}本文统一约定共同采样轴上的观测时间差符号为\textbf{“IEEE 起点减去 BLE 起点”}（单位 \usec，4~Msps 下每采样点为 0.25\,\usec），其中 BLE 参考点取帧前导码起点，IEEE 参考点取映射帧前导码起点。台架标定采用\textbf{两步校准 + 独立留出轮检验}流程：
+\begin{enumerate}
+  \item \textbf{硬件通道偏置标定（$\Delta t_{\mathrm{HW}}$）}。在正式工作频点、采样率与增益配置下，令两台共参考 HackRF 同步采集同一批空口突发，对去直流后的双路 IQ 做复数互相关与抛物线亚采样峰值插值，拟合两接收通道间的固定硬件偏置 $\Delta t_{\mathrm{HW}}$。
+  \item \textbf{解码器标记偏置标定（$\Delta t_{\mathrm{DEC}}$）}。将\textbf{同一路}录制 IQ 文件同时送入 BLE 与 IEEE~802.15.4 两条独立软件解码链，剔除理论包内设计偏移 $400+8b\,\usec$ 后估计两条解码器标记定义之间的固定偏差 $\Delta t_{\mathrm{DEC}}$。
+  \item \textbf{独立留出检验与冻结使用}。将上述拟合得到的 $(\Delta t_{\mathrm{HW}}, \Delta t_{\mathrm{DEC}})$ 施加于未参与拟合的独立留出轮，分别检验硬件通道和解码器标记的残差。时间间距批次与稀疏信标批次均要求每项至少有 10 个有效观测，绝对残差 P95 小于 1\,\usec；留出轮实测值见表~\ref{tab:ch2-l1-calib}。通过后，正式轮沿用本批次冻结的补偿值。每轮再以共同射频标记核对通道偏置；相对冻结值偏离超过 2\,\usec 的轮次记为粗检未通过，保留原记录并按计划补采。
+\end{enumerate}
+
+表~\ref{tab:ch2-l1-calib} 汇总了双 HackRF 共参考台架从底层初校到后续两阶段正式无线实验配置下的全部标定与留出检验结果。可见，在 2410~MHz 回环测试中，0.75~s 持续采样内的最大表观漂移仅 0.021\,\usec（折合 0.0285~ppm），轮间触发重复性标准差为 0.0665\,\usec；在两批次 2410~MHz 正式无线接收配置下，独立留出轮的硬件通道校正绝对残差 P95 分别为 0.127\,\usec{} 与 0.069\,\usec，解码器同 IQ 校正绝对残差 P95 均为 0.250\,\usec（1 个采样点），证实该共参考接收台架具备稳定的亚微秒级相对时间分辨能力。
+
+\begin{table}[!htb]
+  \centering
+  \caption{双 HackRF One 共参考（10~MHz + P28 触发）台架校准条件与留出残差汇总（4~Msps）}
+  \label{tab:ch2-l1-calib}
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.15}
+  {\footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+    \toprule
+    标定阶段与配置 & 频点与接收模式 & 拟合偏置 / 重复性指标 & 独立留出检验 / 样本范围 \\
+    \midrule
+    底层初校：宽带双脉冲回环（5 轮） & 2410~MHz，主发从收（0.75~s 间隔） & 首脉冲轮间标准差 0.0665\,\usec，峰峰值 0.1591\,\usec & 0.75~s 最大表观漂移 0.021\,\usec（0.0285~ppm），5/5 轮满样 \\
+    底层初校：同源环境突发双收（5 轮） & 2480~MHz，双收并行（LNA/VGA 32/32） & 5 轮中位偏置均值 $-0.009$\,\usec，轮间标准差 0.0822\,\usec & 共匹配 55 个突发，单次估计范围 $-0.285$ 至 $+0.108$\,\usec \\
+    时间间距批次正式两步校准（无线 R1） & 2410~MHz，双收并行（LNA/VGA 32/20） & 拟合 $\Delta t_{\mathrm{HW}}=-0.103$\,\usec，$\Delta t_{\mathrm{DEC}}=0$\,\usec & 留出轮硬件（38 观测）与解码（39 观测）绝对残差 P95 为 0.127 / 0.250\,\usec \\
+    稀疏信标批次正式两步重校（重校无线条件） & 2410~MHz，双收并行（LNA/VGA 32/20） & 拟合 $\Delta t_{\mathrm{HW}}=-0.001$\,\usec，$\Delta t_{\mathrm{DEC}}=0$\,\usec & 留出轮硬件（47 观测）与解码（49 观测）绝对残差 P95 为 0.069 / 0.250\,\usec \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\textbf{（2）证据层级划分与截止期 $V$ 区间审计口径。}为避免混淆不同实验平台的测量能力，全书将全部结果严格划分为四类证据层级并在对应章节显式标注：
+\begin{itemize}
+  \item \textbf{确定性模型推算}：基于第~\ref{sec:ch2-ble}--\ref{sec:ch2-bluebee}~节帧格式给出的理论字节预算、提交波形成本解析式与包内设计偏移 $400+8b\,\usec$；
+  \item \textbf{独立时钟双收与同 IQ 双解码}：分别用于评估双侧独立接收解析率、成本对比与单路 IQ 内的纯布局解码验证（独立时钟双收的样本零点不可直接相减）；
+  \item \textbf{L1（接收机共参考硬件触发实测）}：依托表~\ref{tab:ch2-l1-calib} 标定的共同采样时间轴，实测空口到达的跨协议时间标记间距及离散度。由于两台接收机共享 10~MHz 参考时钟，L1 反映接收侧观测到的射频标记对齐精度，\textbf{不等同于}两台独立未校准晶振节点间的跨设备绝对同步精度；
+  \item \textbf{L2（实录时间戳受控扰动回放）}：在 L1 真实解码时间戳上施加预登记的初始偏移、频率偏差、训练后慢变斜率及遮蔽时段，独立评价接收侧软件时基的跟踪（\texttt{tracking}）、保持（\texttt{holdover}）、失更拒绝（\texttt{stale}）与重获（\texttt{reacquiring}）状态机及容差门控。评分程序单独持有逆映射与留出真值，射频频偏对物理层解调本身的影响不在 L2 评价范围内。
+\end{itemize}
+
+在此基础上，对于定时任务携带的绝对截止期 $V$（\texttt{valid\_until\_ms}），本文采用严格的\textbf{区间包含审计口径}：仅当截止期 $V$ 与被审计事件（如末个必需射频采样到达时刻或已映射的软件完成事件）均能独立映射到同一时间轴并给出经校准的误差上界时，才作确定性判定——若事件最晚可能时刻不晚于 $V$ 的最早可能时刻则记为按时，若事件最早可能时刻晚于 $V$ 的最晚可能时刻则记为超期；凡区间边界重叠或缺少端到端参考上界者均如实记为 \texttt{unknown}，未联合解析的任务单列为 \texttt{not\_decoded}。
+
+特别需要说明的是，表~\ref{tab:ch2-l1-calib} 中的双接收机亚微秒校准残差\textbf{不可直接填入}单侧控制引擎的外部参考误差界参数（\texttt{external\_reference\_bound\_ms}）。原因是该参数必须同时包络“发送板计划时刻 $\to$ 实际射频空口起点”的板端延迟抖动与“空口起点 $\to$ 接收检测标记”的接收偏差；而在当前平台中，发送板采用自身独立时钟且与接收机间未部署硬件触发标定线，发送侧到空口的绝对参考误差界未知。因此，本文在未知外部参考界条件下保持严格门控的保守拒绝语义，并将已解码任务的绝对截止期审计如实记为 \texttt{unknown}，留待具备发送端硬触发标定条件后再行闭合。
 
 \section{本章小结}
+\label{sec:ch2-summary}
 
-本章阐述了 BLE~5.1 传统广播与扩展广播的主次信道结构、IEEE~802.15.4 物理层与 BlueBee 跨技术码片映射的 4 倍字节膨胀关系，以及本文采用的单发送机—双独立软件接收链 SDR 平台与时间审计基础，为后续协议共包设计、性能评估与策略验证奠定技术前提。
+BLE 扩展广播为两侧控制记录提供了共包空间。通过 BlueBee 映射和白化预补偿，发送端可使次信道包中的一段波形承载完整的 IEEE 帧，同时保留 BLE 外层的独立校验。双 HackRF 平台分别检验两侧记录的解析结果；在共参考、共触发并完成偏置校准的条件下，还能测量同一次发送中两个前导码的起点间距。\ref{chap:protocol}在此基础上给出共包字段布局、发送流程与接收规则。

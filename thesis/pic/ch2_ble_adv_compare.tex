@@ -1,0 +1,62 @@
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[
+    seg/.style={draw=black!80, minimum height=7.4mm, align=center, inner sep=1.5pt, font=\scriptsize},
+    band/.style={draw=black!45, dashed, rounded corners=2pt, fill=black!2},
+    arr/.style={-{Stealth[length=1.8mm]}, semithick, black!85}
+  ]
+    % === Panel (a): Legacy Advertising ===
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 2.85)
+      {(a) 传统无连接广播（\texttt{ADV\_NONCONN\_IND}，主广播信道 37/38/39，如 ch39 / 2480~MHz）};
+
+    \node[band, minimum width=142mm, minimum height=22mm] (legbox) at (7.1, 1.58) {};
+
+    % Legacy frame segments inside legbox (x: 0.4 .. 13.6)
+    \node[seg, fill=black!10, minimum width=12mm] (lpre) at (1.0, 1.88) {前导码\\1~B};
+    \node[seg, fill=black!10, minimum width=18mm] (laa)  at (2.5, 1.88) {接入地址\\4~B};
+    \node[seg, fill=black!15, minimum width=16mm] (lhdr) at (4.2, 1.88) {PDU 头\\2~B};
+    \node[seg, fill=blue!8,   minimum width=18mm] (ladva) at (5.9, 1.88) {\texttt{AdvA}\\6~B};
+    \node[seg, fill=blue!14,  minimum width=16mm] (ladh) at (7.6, 1.88) {AD 头\\4~B};
+    \node[seg, fill=orange!18,minimum width=36mm] (lpay) at (10.2, 1.88) {控制记录\\至多 27~B};
+    \node[seg, fill=black!10, minimum width=16mm] (lcrc) at (12.8, 1.88) {CRC-24\\3~B};
+
+    \draw[|-|, thin] (ladh.west |- 0,1.27) -- (lpay.east |- 0,1.27)
+      node[midway, below, font=\scriptsize] {\texttt{AdvData} 至多 31~B};
+    \node[font=\scriptsize] at (3.6, 0.83) {固定开销 20~B（160\,\usec）};
+
+    % === Panel (b): BLE 5.1 Extended Advertising ===
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 0.19)
+      {(b) BLE~5.1 扩展广播两段式主/次信道耦合（\texttt{ADV\_EXT\_IND} + \texttt{AUX\_ADV\_IND}）};
+
+    \node[band, minimum width=142mm, minimum height=38mm] (extbox) at (7.1, -1.95) {};
+
+    % Row 1 inside extbox: Primary ch39 (y = -0.78)
+    \node[font=\scriptsize\bfseries, align=left, anchor=west] at (0.30, -0.78)
+      {主信道\\（ch39, 2480~MHz）};
+    \node[seg, fill=black!10, minimum width=13mm] (ppre) at (3.75, -0.78) {前导+AA\\5~B};
+    \node[seg, fill=black!15, minimum width=13mm] (phdr) at (5.05, -0.78) {PDU 头\\2~B};
+    \node[seg, fill=blue!10,  minimum width=21mm] (pext) at (6.75, -0.78) {长度/模式、标志\\+ \texttt{ADI}~4~B};
+    \node[seg, fill=green!16, minimum width=15mm] (pptr) at (8.55, -0.78) {\textbf{\texttt{AuxPtr}}\\3~B};
+    \node[seg, fill=black!10, minimum width=12mm] (pcrc) at (9.90, -0.78) {CRC\\3~B};
+    \node[font=\scriptsize, anchor=west] at (10.65, -0.78) {共 17~B（136\,\usec）};
+
+    % Row 2 inside extbox: Secondary ch3 (y = -2.75)
+    \node[font=\scriptsize\bfseries, align=left, anchor=west] at (0.30, -2.75)
+      {次信道\\（ch3, 2410~MHz）};
+    \node[seg, fill=black!10, minimum width=13mm] (spre) at (3.75, -2.75) {前导+AA\\5~B};
+    \node[seg, fill=black!15, minimum width=13mm] (shdr) at (5.05, -2.75) {PDU 头\\2~B};
+    \node[seg, fill=blue!10,  minimum width=24mm] (sext) at (6.90, -2.75) {长度/模式及\\扩展头~10~B};
+    \node[seg, fill=orange!18,minimum width=43mm] (spay) at (10.25, -2.75) {\texttt{AdvData}\\本文布局至多 245~B};
+    \node[seg, fill=black!10, minimum width=12mm] (scrc) at (13.00, -2.75) {CRC\\3~B};
+
+    % AuxPtr arrow from primary to secondary with ample breathing room
+    \draw[arr, thick, green!45!black] (pptr.south) -- (8.55, -1.78) -- (3.75, -1.78) -- (spre.north);
+    \node[font=\scriptsize, text=green!35!black, fill=white, inner sep=1.5pt] at (7.35, -1.78)
+      {\texttt{AuxPtr} 指向 ch3，给出相对主包起点的偏移和物理层（LE~1M）};
+
+    \draw[|-|, thin] (sext.west |- 0,-3.24) -- (spay.east |- 0,-3.24)
+      node[midway, below, font=\scriptsize] {次信道 PDU 载荷至多 255~B};
+  \end{tikzpicture}
+  \caption{BLE~5.1 传统广播与扩展广播主/次信道时频耦合及帧结构对比图}
+  \label{fig:ch2-ble-adv}
+\end{figure}

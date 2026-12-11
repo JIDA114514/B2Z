@@ -1,0 +1,135 @@
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[
+    band/.style={draw=black!45, dashed, rounded corners=2pt, fill=black!1.5},
+    subbox/.style={draw=black!35, rounded corners=2pt, fill=white},
+    cellok/.style={draw=green!55!black, fill=green!14, minimum width=6.6mm, minimum height=4.4mm, inner sep=0.5pt, font=\tiny\ttfamily},
+    cellerr/.style={draw=orange!75!black, fill=orange!18, minimum width=6.6mm, minimum height=4.4mm, inner sep=0.5pt, font=\tiny\ttfamily},
+    cellble/.style={draw=blue!55!black, fill=blue!10, minimum width=6.6mm, minimum height=4.4mm, inner sep=0.5pt, font=\tiny\ttfamily\bfseries},
+    arr/.style={-{Stealth[length=1.6mm]}, semithick}
+  ]
+    % =========================================================
+    % Panel (a): Phase-shift sign equivalence (1 us window)
+    % =========================================================
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 4.18)
+      {(a) 理想相位方向判决（单个 1\,\usec{} BLE 比特对应连续 2 个 0.5\,\usec{} 判决窗口）};
+    \node[band, minimum width=144mm, minimum height=39mm] at (7.2, 2.00) {};
+
+    % --- Sub-panel 1: Native IEEE '11' (center x=2.55, y=2.00) ---
+    \node[subbox, minimum width=43mm, minimum height=34mm] at (2.55, 2.00) {};
+    \node[font=\scriptsize\bfseries] at (2.55, 3.46) {原生 IEEE 同向相移 \texttt{11}};
+    \begin{scope}[shift={(2.55, 1.98)}]
+      \draw[very thin, black!30] (-1.05, 0) -- (1.08, 0);
+      \draw[very thin, black!30] (0, -0.82) -- (0, 1.00);
+      \draw[thin, black!25, dashed] (0,0) circle (0.70);
+      \node[font=\tiny, black!60] at (1.18, 0.0) {I};
+      \node[font=\tiny, black!60] at (0.0, 1.12) {Q};
+      % Vectors T1 (0 deg), T2 (90 deg), T3 (180 deg)
+      \draw[arr, green!50!black] (0,0) -- (0.70, 0);
+      \draw[arr, green!50!black] (0,0) -- (0, 0.70);
+      \draw[arr, green!50!black] (0,0) -- (-0.70, 0);
+      \node[font=\tiny, text=green!45!black] at (0.82, -0.18) {$T_1$};
+      \node[font=\tiny, text=green!45!black] at (0.16, 0.84) {$T_2$};
+      \node[font=\tiny, text=green!45!black] at (-0.86, -0.18) {$T_3$};
+      % Arcs +pi/2 and +pi/2
+      \draw[arr, red!75!black] (0.44, 0.04) arc[start angle=6, end angle=84, radius=0.44];
+      \draw[arr, red!75!black] (-0.04, 0.44) arc[start angle=96, end angle=174, radius=0.44];
+      \node[font=\tiny, text=red!75!black] at (0.60, 0.52) {$+\pi/2$};
+      \node[font=\tiny, text=red!75!black] at (-0.60, 0.52) {$+\pi/2$};
+    \end{scope}
+    \node[font=\tiny, align=center] at (2.55, 0.66)
+      {两次正相移（$>0$）$\Rightarrow$ 判为 \texttt{11}};
+
+    % --- Sub-panel 2: BLE bit '1' emulating '11' (center x=7.20, y=2.00) ---
+    \node[subbox, minimum width=43mm, minimum height=34mm] at (7.20, 2.00) {};
+    \node[font=\scriptsize\bfseries, text=blue!70!black] at (7.20, 3.46) {BLE 比特 \texttt{1} 的方向判决 \texttt{11}};
+    \begin{scope}[shift={(7.20, 1.98)}]
+      \draw[very thin, black!30] (-1.05, 0) -- (1.08, 0);
+      \draw[very thin, black!30] (0, -0.82) -- (0, 1.00);
+      \draw[thin, black!25, dashed] (0,0) circle (0.70);
+      \node[font=\tiny, black!60] at (1.18, 0.0) {I};
+      \node[font=\tiny, black!60] at (0.0, 1.12) {Q};
+      % Vectors T1 (0 deg), T2 (45 deg), T3 (90 deg)
+      \draw[arr, blue!70!black] (0,0) -- (0.70, 0);
+      \draw[arr, blue!70!black] (0,0) -- (0.495, 0.495);
+      \draw[arr, blue!70!black] (0,0) -- (0, 0.70);
+      \node[font=\tiny, text=blue!70!black] at (0.82, -0.18) {$T_1$};
+      \node[font=\tiny, text=blue!70!black] at (0.66, 0.66) {$T_2$};
+      \node[font=\tiny, text=blue!70!black] at (-0.18, 0.84) {$T_3$};
+      % Arcs +pi/4 and +pi/4
+      \draw[arr, red!75!black] (0.46, 0.04) arc[start angle=5, end angle=39, radius=0.46];
+      \draw[arr, red!75!black] (0.30, 0.35) arc[start angle=50, end angle=84, radius=0.46];
+      \node[font=\tiny, text=red!75!black] at (0.94, 0.25) {$+\pi/4$};
+      \node[font=\tiny, text=red!75!black] at (0.28, 0.90) {$+\pi/4$};
+    \end{scope}
+    \node[font=\tiny, text=blue!70!black, align=center] at (7.20, 0.66)
+      {转角减半但符号仍为正 $\Rightarrow$ 仍判为 \texttt{11}};
+
+    % --- Sub-panel 3: Inconsistent pair '10' -> 1 chip error (center x=11.85, y=2.00) ---
+    \node[subbox, minimum width=43mm, minimum height=34mm] at (11.85, 2.00) {};
+    \node[font=\scriptsize\bfseries, text=orange!75!black] at (11.85, 3.46) {目标方向 \texttt{10}};
+    \begin{scope}[shift={(11.85, 1.98)}]
+      \draw[very thin, black!30] (-1.05, 0) -- (1.08, 0);
+      \draw[very thin, black!30] (0, -0.82) -- (0, 1.00);
+      \draw[thin, black!25, dashed] (0,0) circle (0.70);
+      \node[font=\tiny, black!60] at (1.18, 0.0) {I};
+      \node[font=\tiny, black!60] at (0.0, 1.12) {Q};
+      % Native 10: T1(0) -> T2(+90) -> T3(0)
+      \draw[arr, green!50!black] (0,0) -- (0.70, 0);
+      \draw[arr, green!50!black] (0,0) -- (0, 0.70);
+      \node[font=\tiny, text=green!45!black] at (0.82, -0.18) {$T_1,T_3$};
+      \node[font=\tiny, text=green!45!black] at (0.16, 0.84) {$T_2$};
+      \draw[arr, green!50!black] (0.50, 0.04) arc[start angle=5, end angle=84, radius=0.50];
+      \draw[arr, orange!80!black, densely dashed] (-0.03, 0.34) arc[start angle=95, end angle=6, radius=0.34];
+      \node[font=\tiny, text=green!45!black] at (0.64, 0.52) {$+\pi/2$};
+      \node[font=\tiny, text=orange!80!black] at (-0.64, 0.36) {理想反转};
+      \node[font=\tiny, text=orange!80!black] at (-0.64, 0.12) {$-\pi/2$};
+    \end{scope}
+    \node[font=\tiny, text=orange!80!black, align=center] at (11.85, 0.66)
+      {模型输出 \texttt{11} 或 \texttt{00} $\Rightarrow$ 相差一位};
+
+    % =========================================================
+    % Panel (b): Concrete symbol 0x0 mapping & 4x byte expansion
+    % =========================================================
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, -0.18)
+      {(b) 符号 \texttt{0x0}（前导码）的 16 比特优化查表映射与 $4\times$ 字节膨胀核算};
+    \node[band, minimum width=144mm, minimum height=51mm] at (7.2, -2.92) {};
+
+    % Row labels on left (x = 0.25 .. 2.75)
+    \node[font=\scriptsize\bfseries, anchor=west] at (0.22, -1.05) {理想 32 码片 $S_0$};
+    \node[font=\scriptsize\bfseries, text=blue!70!black, anchor=west] at (0.22, -1.82) {BLE 16 比特};
+    \node[font=\scriptsize\bfseries, text=green!45!black, anchor=west] at (0.22, -2.59) {模拟 32 码片 $E_0$};
+
+    % 16 pairs for symbol 0x0 (x = 3.20 + idx * 0.69, spans 3.20..13.55)
+    % S_0 = 11 01 10 01 11 00 00 11 01 01 00 10 00 10 11 10
+    % BLE = 1  1  1  1  1  0  0  1  1  0  0  0  0  0  1  0  (0x419F LSB-first)
+    \foreach \idx/\sp/\bb/\ep/\sty in {
+      0/11/1/11/cellok,  1/01/1/11/cellerr, 2/10/1/11/cellerr, 3/01/1/11/cellerr,
+      4/11/1/11/cellok,  5/00/0/00/cellok,  6/00/0/00/cellok,  7/11/1/11/cellok,
+      8/01/1/11/cellerr, 9/01/0/00/cellerr, 10/00/0/00/cellok, 11/10/0/00/cellerr,
+      12/00/0/00/cellok, 13/10/0/00/cellerr, 14/11/1/11/cellok, 15/10/0/00/cellerr} {
+      \pgfmathsetmacro{\xx}{3.25 + \idx * 0.69}
+      \node[\sty] at (\xx, -1.05) {\sp};
+      \node[cellble] at (\xx, -1.82) {\bb};
+      \node[\sty] at (\xx, -2.59) {\ep};
+    }
+
+    % Legend row cleanly separated from distance summary row
+    \draw[green!55!black, fill=green!14] (0.45, -3.22) rectangle (0.75, -3.02);
+    \node[font=\scriptsize, anchor=west] at (0.82, -3.12) {8 组一致码片对（0 误差）};
+    \draw[orange!75!black, fill=orange!18] (4.85, -3.22) rectangle (5.15, -3.02);
+    \node[font=\scriptsize, anchor=west] at (5.22, -3.12) {8 组不一致码片对（各差 1 码片）};
+
+    % Dedicated centered distance summary line
+    \node[font=\scriptsize\bfseries, text=black!85] at (7.20, -3.65)
+      {固件映射码 \texttt{0x419F}（低位优先）：$\mathrm{Dist}(E_0,S_0)=8$，$\min_{j\neq 0}\mathrm{Dist}(E_0,S_j)=14$（距离差为 6）};
+
+    % Bottom 4x expansion bar
+    \node[draw=blue!50!black, fill=blue!6, rounded corners=2pt, minimum width=138mm, minimum height=10mm,
+          align=center, font=\scriptsize] at (7.20, -4.65)
+      {\textbf{时间守恒与 $4\times$ 字节膨胀}：1~B IEEE（2 符号 = 32\,\usec）$\longleftrightarrow$ 4~B BLE 映射区（32~bit = 32\,\usec）\\[1pt]
+       本文 IEEE 帧 $(34+z)$~B（含 8~B 外层封装）$\;\Longrightarrow\;$ BLE 映射区占 $4(34+z)=136+4z$~B（$z=0$ 时为 136~B / 1\,088\,\usec）};
+  \end{tikzpicture}
+  \caption{BlueBee 以 BLE GFSK 波形模拟 IEEE~802.15.4 O-QPSK 符号的理想相位方向判决、码表距离与 $4\times$ 字节膨胀示意图}
+  \label{fig:ch2-bluebee-mapping}
+\end{figure}

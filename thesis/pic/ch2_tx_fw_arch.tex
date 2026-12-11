@@ -1,0 +1,114 @@
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[
+    band/.style={draw=black!40, dashed, rounded corners=2pt, fill=black!1.5},
+    blk/.style={draw=black!80, rounded corners=2pt, align=center, inner sep=2.2pt, font=\scriptsize},
+    seg/.style={draw=black!80, minimum height=6.2mm, align=center, inner sep=1pt, font=\tiny},
+    xor/.style={draw=black!85, circle, fill=white, inner sep=0.5pt, font=\scriptsize\bfseries, minimum size=4.6mm},
+    arr/.style={-{Stealth[length=1.6mm]}, semithick, black!85}
+  ]
+    % =========================================================
+    % Panel (a): 3-Layer Board Firmware Control & Polling DMA
+    % =========================================================
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 3.72)
+      {(a) 板端三层软件架构（FreeRTOS 调度 + 有界主动轮询发射）};
+    \node[band, minimum width=144mm, minimum height=29mm] at (7.2, 2.04) {};
+
+    % Row 1: FreeRTOS control & schedule (y = 2.75)
+    \node[font=\tiny\bfseries, text=blue!65!black, anchor=west] at (0.20, 2.75) {PS / FreeRTOS};
+    \node[blk, fill=blue!10, minimum width=22mm, minimum height=8mm] (c1) at (3.20, 2.75) {串口配置};
+    \node[blk, fill=blue!12, minimum width=24mm, minimum height=8mm] (c2) at (6.05, 2.75) {可行性预检};
+    \node[blk, fill=blue!14, minimum width=24mm, minimum height=8mm] (c3) at (9.00, 2.75) {多槽/信标调度};
+    \node[blk, fill=blue!8,  minimum width=22mm, minimum height=8mm] (c4) at (12.15, 2.75) {板端账本};
+
+    \draw[arr] (c1.east) -- (c2.west);
+    \draw[arr] (c2.east) -- (c3.west);
+    \draw[arr] (c3.east) -- (c4.west);
+
+    % Row 2: PL DMA Polling + AD9363 (y = 1.48)
+    \node[font=\tiny\bfseries, text=red!65!black, anchor=west] at (0.20, 1.48) {PL / 射频层};
+    \node[blk, fill=purple!12, minimum width=26mm, minimum height=8.5mm] (h0) at (3.40, 1.48) {基带 IQ 合成（图 b）};
+    \node[blk, fill=red!8,     minimum width=23mm, minimum height=8.5mm] (h1) at (6.45, 1.48) {64~B 对齐缓存};
+    \node[blk, fill=red!14,    minimum width=26mm, minimum height=8.5mm] (h2) at (9.55, 1.48) {AXI-DMAC 轮询};
+    \node[blk, fill=orange!18, minimum width=18mm, minimum height=8.5mm] (h3) at (12.35, 1.48) {AD9363};
+
+    % Mini polling loop arc cleanly above its label under h2
+    \draw[-{Stealth[length=1.1mm]}, red!70!black, thin] (9.28, 1.02) .. controls (9.42, 0.86) and (9.68, 0.86) .. (9.82, 1.02);
+    \node[font=\tiny, text=red!70!black] at (9.55, 0.72) {有界超时查状态};
+
+    % TX Antenna at right of AD9363
+    \draw[semithick] (h3.east) -- (13.78, 1.48) -- (13.78, 1.85);
+    \draw[semithick] (13.63, 2.02) -- (13.78, 1.85) -- (13.93, 2.02);
+    \foreach \r in {0.16, 0.28} {
+      \draw[orange!80!black, thin] (13.92, 1.92) ++(-35:\r) arc[start angle=-35, end angle=35, radius=\r];
+    }
+
+    \draw[arr, blue!65!black] (c3.south) -- ++(0, -0.22) -| (h0.north);
+    \draw[arr] (h0.east) -- (h1.west);
+    \draw[arr] (h1.east) -- (h2.west);
+    \draw[arr] (h2.east) -- (h3.west);
+    \draw[arr, densely dashed, black!60] (h2.north) -- ++(0, 0.22) -| ([xshift=-4mm]c4.south);
+
+    % =========================================================
+    % Panel (b): Visual Dual-Protocol & BlueBee/GFSK Signal Chain
+    % =========================================================
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 0.42)
+      {(b) 双协议帧装配、BlueBee 波形映射与 GFSK 基带合成示意（引用第~\ref{sec:ch2-ble}--\ref{sec:ch2-bluebee}~节）};
+    \node[band, minimum width=144mm, minimum height=44mm] at (7.2, -2.02) {};
+
+    % --- Top visual rail: IEEE -> +8 B -> BlueBee 4x -> XOR pre-whiten ---
+    \node[font=\tiny\bfseries, text=green!45!black, anchor=west] at (0.18, -0.45) {IEEE 支路};
+    \node[seg, fill=green!14, minimum width=15mm] (s_ir) at (1.15, -1.00) {记录\\$26+z$~B};
+    \node[seg, fill=green!22, minimum width=18mm] (s_if) at (3.25, -1.00) {+8~B 封装\\$34+z$~B};
+    \node[seg, fill=orange!20, minimum width=24mm] (s_bb) at (6.05, -1.00) {BlueBee 查表\\$136+4z$~B};
+    \node[xor] (x1) at (8.25, -1.00) {$\oplus$};
+    \node[font=\tiny, text=orange!75!black] (w1) at (8.25, -0.35) {掩码 $w_{\mathrm{map}}$};
+    \draw[arr, orange!75!black] (w1.south) -- (x1.north);
+
+    \draw[arr] (s_ir.east) -- (s_if.west);
+    \draw[arr] (s_if.east) -- node[above, font=\tiny, text=orange!75!black] {$4\times$} (s_bb.west);
+    \draw[arr] (s_bb.east) -- (x1.west);
+
+    % --- Bottom visual rail: BLE record -> Co-pack Frame Bar -> +CRC-24 -> XOR whiten -> GFSK ---
+    \node[font=\tiny\bfseries, text=blue!65!black, anchor=west] at (0.18, -2.15) {BLE 支路};
+    \node[seg, fill=blue!12, minimum width=15mm] (s_br) at (1.15, -2.85) {记录\\$26+b$~B};
+
+    % Visual co-packed Secondary PDU strip (x = 2.65 .. 7.35)
+    \node[seg, fill=black!12, minimum width=9mm]  (p_h) at (3.10, -2.85) {头};
+    \node[seg, fill=blue!14,  minimum width=14mm] (p_b) at (4.25, -2.85) {BLE 区};
+    \node[seg, fill=orange!22,minimum width=19mm] (p_z) at (5.90, -2.85) {预白化映射区};
+    \node[seg, fill=black!16, minimum width=10mm] (p_c) at (7.35, -2.85) {CRC24};
+    \node[font=\tiny, text=black!70] at (5.25, -3.45) {次信道 \texttt{AUX\_ADV\_IND}（主提示帧 17~B 另发）};
+
+    % Standard BLE Whitening XOR gate
+    \node[xor] (x2) at (8.75, -2.85) {$\oplus$};
+    \node[font=\tiny, text=blue!65!black] (w2) at (8.75, -2.18) {全帧白化 $w$};
+    \draw[arr, blue!65!black] (w2.south) -- (x2.north);
+    \node[font=\tiny, text=orange!75!black] at (8.75, -3.50) {映射区抵消};
+
+    % Gaussian pulse-shaping icon box (x = 10.45)
+    \node[draw=purple!70!black, fill=purple!8, rounded corners=2pt, minimum width=17mm, minimum height=14mm] (gbox) at (10.50, -2.85) {};
+    \draw[thick, purple!75!black, domain=-0.65:0.65, samples=25]
+      plot ({10.50 + \x}, {-3.05 + 0.55*exp(-12*\x*\x)});
+    \node[font=\tiny\bfseries, text=purple!75!black] at (10.50, -2.36) {高斯滤波};
+    \node[font=\tiny, text=purple!75!black] at (10.50, -3.32) {$h=0.5$};
+
+    % IQ Wave icon box (x = 13.00)
+    \node[draw=red!65!black, fill=white, rounded corners=2pt, minimum width=21mm, minimum height=14mm] (iqbox) at (12.95, -2.85) {};
+    \draw[thick, blue!70!black, domain=0:1.6, samples=30]
+      plot ({12.15 + \x}, {-2.85 + 0.28*cos(450*\x)});
+    \draw[thick, red!70!black, densely dashed, domain=0:1.6, samples=30]
+      plot ({12.15 + \x}, {-2.85 + 0.28*sin(450*\x)});
+    \node[font=\tiny\bfseries] at (12.95, -2.34) {30.72~Msps IQ};
+    \node[font=\tiny, text=black!65] at (12.95, -3.34) {I / Q 连续相位};
+
+    % Routing arrows in Panel (b)
+    \draw[arr] (s_br.east) -- (p_h.west);
+    \draw[arr, orange!75!black] (x1.south) -- ++(0, -0.45) -| (p_z.north);
+    \draw[arr] (p_c.east) -- (x2.west);
+    \draw[arr] (x2.east) -- (gbox.west);
+    \draw[arr] (gbox.east) -- (iqbox.west);
+  \end{tikzpicture}
+  \caption{AntSDR E310 发送端板端软件架构与 JC 共包基带波形合成示意图}
+  \label{fig:ch2-tx-fw-arch}
+\end{figure}

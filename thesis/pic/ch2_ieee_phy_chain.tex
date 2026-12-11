@@ -1,0 +1,96 @@
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[
+    seg/.style={draw=black!80, minimum height=7.6mm, align=center, inner sep=1.5pt, font=\scriptsize},
+    blk/.style={draw=black!75, rounded corners=2pt, align=center, inner sep=2.5pt, font=\scriptsize},
+    band/.style={draw=black!45, dashed, rounded corners=2pt, fill=black!1.5},
+    arr/.style={-{Stealth[length=1.8mm]}, semithick, black!80}
+  ]
+    % === Panel (a): IEEE 802.15.4 PPDU & 8 B wrapper ===
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 3.72)
+      {(a) IEEE~802.15.4 空口帧（PPDU）与本文 8~B 外层封装结构};
+    \node[band, minimum width=144mm, minimum height=31mm] at (7.2, 1.95) {};
+
+    % Segments inside Panel (a) (x: 0.45 .. 13.95, total 135 mm)
+    \node[seg, fill=black!10,  minimum width=24mm] (zpre) at (1.65, 2.02) {前导码\\4~B（\texttt{0x00}$\times$4）};
+    \node[seg, fill=black!16,  minimum width=16mm] (zsfd) at (3.65, 2.02) {\texttt{SFD}\\1~B（\texttt{0xA7}）};
+    \node[seg, fill=blue!12,   minimum width=17mm] (zphr) at (5.30, 2.02) {\texttt{PHR}\\1~B（长度）};
+    \node[seg, fill=orange!18, minimum width=56mm] (zrec) at (8.95, 2.02) {控制记录载荷\\$(26+z)$~B（基础 26~B）};
+    \node[seg, fill=black!12,  minimum width=22mm] (zfcs) at (12.85, 2.02) {\texttt{FCS}（CRC-16）\\2~B};
+
+    % Top brackets: SHR (5 B) & PSDU (28+z B)
+    \draw[|-|, thin] (zpre.west |- 0, 2.66) -- (zsfd.east |- 0, 2.66)
+      node[midway, above, font=\scriptsize] {同步头 \texttt{SHR}（5~B）};
+    \draw[|-|, thin] (zrec.west |- 0, 2.66) -- (zfcs.east |- 0, 2.66)
+      node[midway, above, font=\scriptsize] {\texttt{PSDU}：$(28+z)$~B（标准上限 127~B）};
+
+    % Bottom summary line
+    \draw[|-|, thin] (zpre.west |- 0, 1.38) -- (zfcs.east |- 0, 1.38)
+      node[midway, below, font=\scriptsize]
+      {完整 \texttt{PPDU} 共 $(34+z)$~B（外层固定开销 8~B）；基础点 $z=0$ 为 34~B，250~kbit/s 下标称耗时 1\,088\,\usec};
+
+    % === Panel (b): DSSS & Half-Sine O-QPSK Tx Pipeline ===
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 0.08)
+      {(b) 物理层发送流水线：字节分半、DSSS 32 码片扩频与半正弦 O-QPSK 偏移调制};
+    \node[band, minimum width=144mm, minimum height=46mm] at (7.2, -2.42) {};
+
+    % Stage 1: Byte -> 2 nibbles (x: 0.25 .. 2.45)
+    \node[blk, fill=orange!14, minimum width=22mm, minimum height=15mm] (st1) at (1.35, -1.85)
+      {\textbf{1. 字节分半}\\LSB 优先\\1~B $\rightarrow$ 2 符号\\（每符号 4~bit）};
+    \node[font=\tiny, text=black!75, align=center] at (1.35, -3.15)
+      {250~kbit/s\\1~B = 32\,\usec};
+
+    % Stage 2: DSSS Lookup (x: 3.00 .. 5.50)
+    \node[blk, fill=blue!10, minimum width=25mm, minimum height=15mm] (st2) at (4.25, -1.85)
+      {\textbf{2. DSSS 查表扩频}\\16 项 PN 码表\\4~bit $\rightarrow$ 32 码片\\（8 倍扩频）};
+    \node[font=\tiny, text=black!75, align=center] at (4.25, -3.15)
+      {62.5~ksymbol/s\\1 符号 = 16\,\usec};
+
+    % Stage 3: Half-sine I/Q offset mini-plot (x: 6.10 .. 11.60, width 55 mm)
+    \node[blk, fill=white, minimum width=55mm, minimum height=38mm] (st3) at (8.85, -2.35) {};
+    \node[font=\scriptsize\bfseries] at (8.85, -0.78) {3. 奇偶分路与半正弦 O-QPSK};
+
+    % Left track labels (x: 6.22 .. 7.45), cleanly separated from waveforms (x >= 7.75)
+    \node[font=\tiny\bfseries, text=blue!70!black, align=left, anchor=west] at (6.22, -1.78)
+      {I 路\\（偶码片）};
+    \node[font=\tiny\bfseries, text=green!45!black, align=left, anchor=west] at (6.22, -3.18)
+      {Q 路\\（奇码片）};
+
+    % Draw I-channel half-sine waves (3 pulses of width 0.90 cm = 2Tc = 1 us)
+    \draw[->, very thin, black!55] (7.65, -1.78) -- (11.35, -1.78);
+    \draw[thick, blue!70!black, domain=0:0.9, samples=25] plot ({7.80 + \x}, {-1.78 + 0.36*sin(200*\x)});
+    \draw[thick, blue!70!black, domain=0:0.9, samples=25] plot ({8.70 + \x}, {-1.78 - 0.36*sin(200*\x)});
+    \draw[thick, blue!70!black, domain=0:0.9, samples=25] plot ({9.60 + \x}, {-1.78 + 0.36*sin(200*\x)});
+    \node[font=\tiny, text=blue!70!black] at (8.25, -1.24) {$c_0(+1)$};
+    \node[font=\tiny, text=blue!70!black] at (9.15, -2.30) {$c_2(-1)$};
+    \node[font=\tiny, text=blue!70!black] at (10.05, -1.24) {$c_4(+1)$};
+
+    % Draw Q-channel half-sine waves shifted right by 0.45 cm (= Tc = 0.5 us)
+    \draw[->, very thin, black!55] (7.65, -3.18) -- (11.35, -3.18);
+    \draw[thick, green!50!black, domain=0:0.9, samples=25] plot ({8.25 + \x}, {-3.18 + 0.36*sin(200*\x)});
+    \draw[thick, green!50!black, domain=0:0.9, samples=25] plot ({9.15 + \x}, {-3.18 + 0.36*sin(200*\x)});
+    \draw[thick, green!50!black, domain=0:0.9, samples=25] plot ({10.05 + \x}, {-3.18 - 0.36*sin(200*\x)});
+    \node[font=\tiny, text=green!45!black] at (8.70, -2.64) {$c_1(+1)$};
+    \node[font=\tiny, text=green!45!black] at (9.60, -2.64) {$c_3(+1)$};
+    \node[font=\tiny, text=green!45!black] at (10.50, -3.72) {$c_5(-1)$};
+
+    % Highlight Tc = 0.5 us offset between I start (7.80) and Q start (8.25)
+    \draw[red!70!black, densely dashed, thin] (7.80, -1.78) -- (7.80, -3.75);
+    \draw[red!70!black, densely dashed, thin] (8.25, -1.78) -- (8.25, -3.75);
+    \draw[<->, very thin, red!70!black] (7.80, -3.68) -- (8.25, -3.68);
+    \node[font=\tiny, text=red!70!black] at (8.02, -3.98) {延 $T_c=0.5\,\usec$};
+
+    % Stage 4: Constant-envelope RF output (x: 12.15 .. 14.25)
+    \node[blk, fill=green!14, minimum width=21mm, minimum height=18mm] (st4) at (13.20, -1.85)
+      {\textbf{4. 恒包络射频}\\每 0.5\,\usec\\相位平滑旋转\\$\pm\pi/2$\\无 $180^\circ$ 跳变};
+    \node[font=\tiny, text=black!75, align=center] at (13.20, -3.20)
+      {2~Mchip/s\\约 2~MHz 带宽};
+
+    % Arrows connecting stages
+    \draw[arr] (st1.east) -- (st2.west);
+    \draw[arr] (st2.east) -- (st3.west |- st2.east);
+    \draw[arr] (st3.east |- st4.west) -- (st4.west);
+  \end{tikzpicture}
+  \caption{IEEE~802.15.4 空口帧结构与 DSSS/半正弦 O-QPSK 物理层发送链路示意图}
+  \label{fig:ch2-ieee-phy-chain}
+\end{figure}

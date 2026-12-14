@@ -13,6 +13,14 @@ description: 为 B2Z 中文论文绘制数据图或协议图，用 Matplotlib（
    - M4 稀疏时间信标三区组对照（Run 3057–3062，`B4` vs. 无信标）读 `m4_confirmatory_summary.csv`（区分 500/150 µs 与跨侧容差列，保留缺真值上下界，零成功单位成本标 N/A）；L2 受控扰动回放（3058/3059/3062 及 M1 3004/3008/3012）的分段误差、容差—可用率曲线与状态转换分别读 `l2_phase_summary.csv` 与 `l2_state_transitions.csv`，图注显式标明“实录时间戳受控扰动回放”。绘制 L2-3 容差—可用率曲线时，对每个容差场景只取一条 `run=合并`、`phase=all` 的记录（固定选 `side=ble`），以 `usable / planned` 计算确认可用率，并单列 `unknown_truth`。联合任务分类在两侧记录中重复，汇总以一次计数为准。[M4/L2 结果报告](../../doc/thesis/phase4_m4_l2_results_20261208.md) · [M4 汇总表](../../python/experiments/phase4_m4_20261208/m4_confirmatory_summary.csv) · [L2 分段表](../../python/experiments/phase4_m4_20261208/l2_phase_summary.csv) · [L2 状态序列](../../python/experiments/phase4_m4_20261208/l2_state_transitions.csv)
 
 2. 数据图可参考 `paper/scripts/` 下的既有绘图脚本（`plot_fig1_layout*.py`、`plot_fig2_p4_tradeoff*.py`、`plot_fig3_ch3_diag.py`），但硕士中文图源码与矢量产物应在 `thesis/` 下独立维护，勿修改主工作树冻结的 `paper/scripts/`；采用 Matplotlib 的非交互后端并输出 PDF。协议结构、包布局和时序示意适合 TikZ，在论文 XeLaTeX 环境中编译。内嵌 TikZ 时复用论文的中文字体设置，在导言区声明实际使用的库；独立生成时验证预览和正文导入后的字体与缩放。`thesis-uestc.cls` A4 版心宽度为 `150 mm`（约 `5.91 in`），按正文 1:1 目标尺寸设计字号、笔画、线型和色彩；视觉层级优先突出主方案与关键对照趋势，同一指标保持编码一致且灰度下可区分，图内及图注仅保留必要的系列名、单位、分母或区间说明，不堆砌长段局限与免责文字（交由正文与讨论章节承接）。源码与论文需要的矢量文件一并维护，栅格预览用于验收。
+
+   - **全书统一配色与多面板框图排版规范（强制遵循，避免各图间距与色系漂移）**：
+     - **统一色板**：所有 TikZ 图必须使用 `thesis/pic/figure_palette.tex` 中的 `thesis diagram` 样式与语义色（`figInk #243B53`、`figBLE #2878B5`、`figIEEE #169B88`、`figAccent #E58B32`、`figAlert #CC554E`、`figSlate #485A79` 及对应的 `*Text` 深色文字变体）；后续 Matplotlib 数据图同步复用相同十六进制色号，确保全书视觉风格一致且黑白打印清晰。淡色块填充保持在 `15%–26%` 低饱和区间，辅助小字明度不低于 `figInk!82`（保证纸质打印锐度）。
+     - **多面板框图统一尺寸与垂直间距**：凡包含 `(a)`/`(b)` 等上下堆叠浅底外框（`band`）的结构图/框架图，统一遵守：
+       - 外框样式与宽度：`band/.style={draw=figInk!27, rounded corners=2pt, fill=figInk!3}`，固定宽度 **`144 mm`**（居中 `x=7.2`，左对齐标题置于 `x=0`）；
+       - 子图标题至所属外框顶边距离：**`Δ_title = 2.8 mm`（`0.28 cm`）**，即 `y_title = y_box_top + 0.28`（`\footnotesize\bfseries, anchor=west`）；
+       - 上一面板外框底边至下一面板标题中心距离：**`Δ_panel = 5.8 mm`（`0.58 cm`）**，即 `y_title_next = y_prev_box_bottom - 0.58`（等价于两外框之间垂直间距 `8.6 mm`）；
+       - 框内元素最外沿距外框顶/底边框至少留 **`2.0 mm`** 安全边距；图内尽量以简短标签配合工程示意图（波形、符号、门电路、时间轴、状态机等）替代大段文字。
 3. 在实际机器上定位支持所需汉字的字体；由脚本参数指定字体文件或按系统检测后选择。Matplotlib 使用 `findfont(..., fallback_to_default=False)` 或显式 `FontProperties` 验证，设置 `plt.rcParams["axes.unicode_minus"] = False`（或验证所选字体覆盖 `U+2212`）以避免 CJK 字体将负号渲染为缺字方块；导出 PDF 时检查字体嵌入与缺字警告，例如对支持的 TrueType 字体使用 `pdf.fonttype = 42`。确认中文、数字、负号和单位都可读。绝对字体路径、盘符和用户目录作为本机参数。
 4. 查看独立矢量图，并将它插入正式正文后重新编译至唯一构建目录 `thesis/build/draft/`。通过 `pdfinfo` 或 PDF 阅读器确认文档物理页序，随后在 `thesis/build/draft/`（已被 Git 忽略；不再在 `thesis/build/` 下新建其他子目录）内运行以下命令，Ubuntu shell 和 Windows PowerShell 均可使用。将 12 替换为实际物理页码，文件名按本次产物填写，验收后按需清理临时 PNG。
 

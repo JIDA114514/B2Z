@@ -1,0 +1,34 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[thesis diagram,
+    band/.style={draw=figInk!27, rounded corners=2pt, fill=figInk!3},
+    title/.style={font=\footnotesize\bfseries,anchor=west,inner sep=0pt},
+    field/.style={font=\scriptsize,align=center,inner sep=0pt,minimum height=10mm,
+      anchor=west,draw=figInk!72,fill=#1!20}]
+    \node[title] at (0,.28) {(a) 两侧各自封装一条 UC1 记录};
+    \draw[band] (0,0) rectangle (14.4,-2.34);
+    \node[field=figSlate,minimum width=42mm] at (.4,-.88) {类型、轮次、槽号与周期\\10~B};
+    \node[field=figBLE,minimum width=40mm] at (4.6,-.88) {命令、时间偏移与长度\\14~B};
+    \node[field=figAccent,minimum width=32mm] at (8.6,-.88) {本侧扩展数据\\$n$~B};
+    \node[field=figSlate,minimum width=22mm] at (11.8,-.88) {CRC-16\\2~B};
+    \draw[|<->|] (.4,-1.83) -- node[fill=figInk!3,font=\scriptsize] {固定字段 24~B} (8.6,-1.83);
+    \node[font=\scriptsize] at (11.32,-1.83) {全长 $(26+n)$~B};
+    \node[title] at (0,-2.92) {(b) 共包次信道波形中的两个接收标记};
+    \draw[band] (0,-3.20) rectangle (14.4,-6.46);
+    \node[field=figSlate,minimum width=21mm] at (.4,-4.84) {前导至包头\\7~B};
+    \node[field=figSlate,minimum width=24mm] at (2.5,-4.84) {扩展与 AD\\17~B};
+    \node[field=figBLE,minimum width=29mm] at (4.9,-4.84) {BLE 记录\\$(26+b)$~B};
+    \node[field=figIEEE,minimum width=47mm] at (7.8,-4.84) {IEEE 帧经 BlueBee 映射\\$(136+4z)$~B};
+    \node[field=figSlate,minimum width=15mm] at (12.5,-4.84) {CRC\\3~B};
+    \foreach \x/\tone/\name in {.4/figBLE/BLE 前导码,7.8/figIEEE/IEEE 前导码}{
+      \draw[thick,\tone] (\x,-4.34) -- (\x,-3.71);
+      \fill[\tone] (\x,-3.71) circle (1.6pt);
+      \node[anchor=west,text=\tone Text,font=\scriptsize\bfseries] at (\x+.05,-3.71) {\name};
+    }
+    \draw[|<->|,figAccentText] (.4,-5.91) -- node[fill=figInk!3,font=\scriptsize]
+      {$50+b$~B，间距 $(400+8b)$\,\usec} (7.8,-5.91);
+    \node[font=\scriptsize] at (10.86,-5.91) {载荷范围从扩展头至映射区末尾};
+  \end{tikzpicture}
+  \caption{UC1 记录与共包次信道布局（字段宽度示意）}
+  \label{fig:uc1-layout}
+\end{figure}

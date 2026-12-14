@@ -1,0 +1,37 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[thesis diagram,font=\scriptsize,
+    band/.style={draw=figInk!27, rounded corners=2pt, fill=figInk!3},
+    title/.style={font=\footnotesize\bfseries,anchor=west,inner sep=0pt},
+    part/.style={anchor=west,align=center,draw=figInk!75,fill=#1!20,minimum height=10mm,inner sep=1pt},
+    state/.style={draw=#1,fill=#1!16,minimum height=10mm,minimum width=29mm,rounded corners=2pt,align=center},
+    flow/.style={-{Stealth[length=1.65mm]},semithick}]
+    \node[title] at (0,.28) {(a) 传统广播中的 C3 分片};
+    \draw[band] (0,0) rectangle (14.4,-2.22);
+    \node[part=figSlate,minimum width=21mm] at (.4,-.85) {标识与版本\\2~B};
+    \node[part=figBLE,minimum width=45mm] at (2.5,-.85) {轮次、槽号、命令编号\\$2+4+4$~B};
+    \node[part=figSlate,minimum width=36mm] at (7,-.85) {片号、片数、总长\\$1+1+1$~B};
+    \node[part=figAccent,minimum width=34mm] at (10.6,-.85) {记录片段\\1--12~B};
+    \draw[|<->|] (.4,-1.78) -- node[fill=figInk!3] {每片重复的 15~B 头部} (10.6,-1.78);
+    \node[title] at (0,-2.80) {(b) 以广播地址、轮次、槽号和命令编号为键的重组过程};
+    \draw[band] (0,-3.08) rectangle (14.4,-7.86);
+    \node[circle,fill=figInk,inner sep=1.5pt] (start) at (1.97,-3.56) {};
+    \node[state=figSlate] (new) at (1.97,-4.85) {新键首片\\头部合法};
+    \node[state=figBLE] (pending) at (7.18,-4.85) {待收集\\\texttt{pending}};
+    \node[state=figIEEE] (check) at (12.4,-4.85) {整条校验\\通过才交付};
+    \node[state=figAlert] (reject) at (1.97,-6.84) {拒绝新键\\保留原有项};
+    \node[state=figSlate] (closed) at (12.4,-6.84) {已关闭\\\texttt{closed}};
+    \draw[flow] (start) -- node[right] {分片到达} (new);
+    \draw[flow] (new) -- node[above] {容量足够} (pending);
+    \draw[flow] (pending) -- node[above] {全部到齐} (check);
+    \draw[flow] (check) -- node[right] {释放片段} (closed);
+    \draw[flow,figAlertText] (new) -- node[right] {容量不足} (reject);
+    \draw[flow] (pending) |- node[pos=.24,right] {冲突或超时} (closed);
+    \draw[flow] ([xshift=-7mm]pending.north) -- ++(0,.45)
+      -- ++(1.4,0) -- ([xshift=7mm]pending.north);
+    \node at (7.18,-3.59) {乱序归位，相同片去重};
+    \node[text=figInk!85] at (12.4,-7.56) {同键不再重开};
+  \end{tikzpicture}
+  \caption{C3 分片头结构与同槽重组状态转换}
+  \label{fig:c3-state}
+\end{figure}

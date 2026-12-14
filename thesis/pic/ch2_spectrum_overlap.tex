@@ -1,15 +1,15 @@
 \begin{figure}[!htb]
   \centering
-  \begin{tikzpicture}[
-    blegen/.style={draw=black!35, fill=black!8, rounded corners=0.6pt},
-    blepri/.style={draw=blue!65!black, fill=blue!22, rounded corners=0.6pt},
-    blealn/.style={draw=orange!75!black, fill=orange!26, rounded corners=0.6pt},
-    bleuse/.style={draw=orange!80!black, fill=orange!55, thick, rounded corners=0.6pt},
-    ieodd/.style={draw=black!40, fill=black!10, rounded corners=0.8pt},
-    ieevn/.style={draw=green!55!black, fill=green!18, rounded corners=0.8pt},
-    ieuse/.style={draw=green!55!black, fill=green!45, thick, rounded corners=0.8pt},
-    iepri/.style={draw=blue!55!black, fill=cyan!18, rounded corners=0.8pt},
-    bandbox/.style={draw=black!40, dashed, rounded corners=2pt, fill=black!1.5}
+  \begin{tikzpicture}[thesis diagram,
+    blegen/.style={draw=figInk!35, fill=figInk!8, rounded corners=0.6pt},
+    blepri/.style={draw=figBLE, fill=figBLE!26, rounded corners=0.6pt},
+    blealn/.style={draw=figAccent, fill=figAccent!40, rounded corners=0.6pt},
+    bleuse/.style={draw=figAccent, fill=figAccent!73, thick, rounded corners=0.6pt},
+    ieodd/.style={draw=figInk!40, fill=figInk!10, rounded corners=0.8pt},
+    ieevn/.style={draw=figIEEE, fill=figIEEE!24, rounded corners=0.8pt},
+    ieuse/.style={draw=figIEEE, fill=figIEEE!62, thick, rounded corners=0.8pt},
+    iepri/.style={draw=figBLE, fill=figBLE!24, rounded corners=0.8pt},
+    bandbox/.style={draw=figInk!27, rounded corners=2pt, fill=figInk!3}
   ]
     % =========================================================
     % Panel (a): Full 2.4 GHz overview (2400 -- 2484 MHz)
@@ -26,11 +26,11 @@
     % Dashed alignment guides for 7 secondary-aligned channels + ch26/39
     \foreach \f in {2410, 2420, 2430, 2440, 2450, 2460, 2470, 2480} {
       \pgfmathsetmacro{\xx}{1.75 + (\f - 2400)*0.150}
-      \draw[black!30, densely dotted] (\xx, 1.10) -- (\xx, 3.45);
+      \draw[figInk!30, densely dotted] (\xx, 1.10) -- (\xx, 3.45);
     }
     % Strong highlight vertical line at 2410 MHz (between tracks only)
     \pgfmathsetmacro{\xten}{1.75 + 10*0.150}
-    \draw[red!70!black, semithick, dashed] (\xten, 1.68) -- (\xten, 2.72);
+    \draw[figAlert, semithick, dashed] (\xten, 1.68) -- (\xten, 2.72);
 
     % BLE 40 channels: f = 2402 + 2k, k = 0..39
     \foreach \k in {0,...,39} {
@@ -61,22 +61,22 @@
     }
 
     % Key BLE channel labels above
-    \node[font=\tiny, text=blue!70!black]   at (1.75 + 2*0.150,  3.52) {37};
-    \node[font=\tiny\bfseries, text=orange!75!black] at (1.75 + 10*0.150, 3.52) {ch3};
-    \node[font=\tiny, text=orange!70!black] at (1.75 + 20*0.150, 3.52) {8};
-    \node[font=\tiny, text=blue!70!black]   at (1.75 + 26*0.150, 3.52) {38};
-    \node[font=\tiny, text=orange!70!black] at (1.75 + 30*0.150, 3.52) {12};
-    \node[font=\tiny, text=orange!70!black] at (1.75 + 40*0.150, 3.52) {17};
-    \node[font=\tiny, text=orange!70!black] at (1.75 + 50*0.150, 3.52) {22};
-    \node[font=\tiny, text=orange!70!black] at (1.75 + 60*0.150, 3.52) {27};
-    \node[font=\tiny, text=orange!70!black] at (1.75 + 70*0.150, 3.52) {32};
-    \node[font=\tiny, text=blue!70!black]   at (1.75 + 80*0.150, 3.52) {39};
+    \node[font=\tiny, text=figBLEText]   at (1.75 + 2*0.150,  3.52) {37};
+    \node[font=\tiny\bfseries, text=figAccentText] at (1.75 + 10*0.150, 3.52) {ch3};
+    \node[font=\tiny, text=figAccentText] at (1.75 + 20*0.150, 3.52) {8};
+    \node[font=\tiny, text=figBLEText]   at (1.75 + 26*0.150, 3.52) {38};
+    \node[font=\tiny, text=figAccentText] at (1.75 + 30*0.150, 3.52) {12};
+    \node[font=\tiny, text=figAccentText] at (1.75 + 40*0.150, 3.52) {17};
+    \node[font=\tiny, text=figAccentText] at (1.75 + 50*0.150, 3.52) {22};
+    \node[font=\tiny, text=figAccentText] at (1.75 + 60*0.150, 3.52) {27};
+    \node[font=\tiny, text=figAccentText] at (1.75 + 70*0.150, 3.52) {32};
+    \node[font=\tiny, text=figBLEText]   at (1.75 + 80*0.150, 3.52) {39};
 
     % Frequency axis in middle of Panel (a)
-    \draw[->, thin, black!75] (1.65, 2.25) -- (14.20, 2.25);
+    \draw[->, thin, figInk!75] (1.65, 2.25) -- (14.20, 2.25);
     \foreach \f in {2400, 2410, 2420, 2430, 2440, 2450, 2460, 2470, 2480} {
       \pgfmathsetmacro{\xx}{1.75 + (\f - 2400)*0.150}
-      \draw[thin, black!75] (\xx, 2.18) -- (\xx, 2.32);
+      \draw[thin, figInk!75] (\xx, 2.18) -- (\xx, 2.32);
       \node[font=\tiny, fill=white, inner sep=0.5pt] at (\xx, 2.25) {\f};
     }
 
@@ -87,23 +87,23 @@
       \pgfmathsetmacro{\iseven}{int(mod(\c,2))}
       \ifnum\c=12
         \draw[ieuse] (\xx-0.16, 1.12) rectangle (\xx+0.16, 1.66);
-        \node[font=\tiny\bfseries, text=green!45!black] at (\xx, 0.90) {12};
+        \node[font=\tiny\bfseries, text=figIEEEText] at (\xx, 0.90) {12};
       \else\ifnum\c=26
         \draw[iepri] (\xx-0.16, 1.14) rectangle (\xx+0.16, 1.64);
-        \node[font=\tiny, text=blue!65!black] at (\xx, 0.90) {26};
+        \node[font=\tiny, text=figBLEText] at (\xx, 0.90) {26};
       \else\ifnum\iseven=0
         \draw[ieevn] (\xx-0.16, 1.14) rectangle (\xx+0.16, 1.64);
-        \node[font=\tiny, text=green!45!black] at (\xx, 0.90) {\c};
+        \node[font=\tiny, text=figIEEEText] at (\xx, 0.90) {\c};
       \else
         \draw[ieodd] (\xx-0.15, 1.18) rectangle (\xx+0.15, 1.60);
-        \node[font=\tiny, text=black!65] at (\xx, 0.90) {\c};
+        \node[font=\tiny, text=figInk!82] at (\xx, 0.90) {\c};
       \fi\fi\fi
     }
 
     % Callout for 2410 MHz in Panel (a)
-    \node[font=\tiny\bfseries, text=red!70!black, fill=white, inner sep=1pt, anchor=west]
+    \node[font=\tiny\bfseries, text=figAlertText, fill=white, inner sep=1pt, anchor=west]
       at (3.55, 0.52) {本文选用 2410~MHz（BLE 次信道 3 / IEEE 信道 12，0~MHz 频偏）};
-    \draw[-{Stealth[length=1.4mm]}, thin, red!70!black] (3.52, 0.52) -- (\xten, 0.52) -- (\xten, 0.76);
+    \draw[-{Stealth[length=1.4mm]}, thin, figAlert] (3.52, 0.52) -- (\xten, 0.52) -- (\xten, 0.76);
 
     % =========================================================
     % Panel (b): Zoomed view (2400 -- 2428 MHz)
@@ -128,17 +128,17 @@
     }
 
     % Zoomed frequency axis
-    \draw[->, thin, black!75] (1.45, -1.95) -- (14.15, -1.95);
+    \draw[->, thin, figInk!75] (1.45, -1.95) -- (14.15, -1.95);
     \foreach \f in {2402, 2405, 2410, 2415, 2420, 2425, 2426} {
       \pgfmathsetmacro{\xx}{1.60 + (\f - 2400)*0.440}
-      \draw[thin, black!75] (\xx, -2.02) -- (\xx, -1.88);
+      \draw[thin, figInk!75] (\xx, -2.02) -- (\xx, -1.88);
     }
     \node[font=\tiny] at (1.60 + 2*0.440,  -1.72) {2402};
     \node[font=\tiny] at (1.60 + 5*0.440,  -2.18) {2405};
-    \node[font=\tiny\bfseries, text=red!70!black] at (1.60 + 10*0.440, -1.95)
+    \node[font=\tiny\bfseries, text=figAlertText] at (1.60 + 10*0.440, -1.95)
       {\colorbox{white}{2410}};
     \node[font=\tiny] at (1.60 + 15*0.440, -2.18) {2415};
-    \node[font=\tiny\bfseries, text=green!45!black] at (1.60 + 20*0.440, -1.95)
+    \node[font=\tiny\bfseries, text=figIEEEText] at (1.60 + 20*0.440, -1.95)
       {\colorbox{white}{2420}};
     \node[font=\tiny] at (1.60 + 25*0.440, -2.18) {2425};
     \node[font=\tiny] at (1.60 + 26*0.440, -1.72) {2426};
@@ -154,16 +154,16 @@
     \pgfmathsetmacro{\xzten}{1.60 + 10*0.440}
     \pgfmathsetmacro{\xztw}{1.60 + 20*0.440}
     \pgfmathsetmacro{\xzft}{1.60 + 15*0.440}
-    \draw[<->, semithick, red!70!black] (\xzten, -1.37) -- (\xzten, -2.53);
-    \draw[<->, thin, green!50!black] (\xztw, -1.37) -- (\xztw, -2.53);
+    \draw[<->, semithick, figAlert] (\xzten, -1.37) -- (\xzten, -2.53);
+    \draw[<->, thin, figIEEE] (\xztw, -1.37) -- (\xztw, -2.53);
 
     % Offset annotation at ch13 (2415 MHz) vs BLE ch5 (2414) / ch6 (2416)
-    \draw[black!50, densely dotted] (\xzft, -1.37) -- (\xzft, -2.53);
-    \node[font=\tiny, text=black!75, align=center] at (\xzft, -3.72)
+    \draw[figInk!50, densely dotted] (\xzft, -1.37) -- (\xzft, -2.53);
+    \node[font=\tiny, text=figInk!88, align=center] at (\xzft, -3.72)
       {奇数信道距最近\\BLE 中心偏 1~MHz};
-    \node[font=\tiny\bfseries, text=red!70!black, align=center] at (\xzten, -3.72)
+    \node[font=\tiny\bfseries, text=figAlertText, align=center] at (\xzten, -3.72)
       {中心精确重合\\（0~MHz 频偏）};
-    \node[font=\tiny, text=green!45!black, align=center] at (\xztw, -3.72)
+    \node[font=\tiny, text=figIEEEText, align=center] at (\xztw, -3.72)
       {次信道对齐对\\（ch8 / ch14）};
 
     % Legend bar below Panel (b)

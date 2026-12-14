@@ -1,159 +1,82 @@
 \begin{figure}[!htb]
   \centering
-  % =========================================================
-  % Panel (a): Clean Iconic Overall System Architecture
-  % =========================================================
-  \begin{tikzpicture}[
-    band/.style={draw=black!40, dashed, rounded corners=2pt, fill=black!1.5},
-    blk/.style={draw=black!80, rounded corners=2pt, align=center, inner sep=2.5pt, font=\scriptsize},
-    arr/.style={-{Stealth[length=1.7mm]}, semithick, black!85},
-    lbl/.style={font=\tiny, fill=white, inner sep=1pt, align=center}
+  \begin{tikzpicture}[thesis diagram,
+    title/.style={font=\footnotesize\bfseries,anchor=west,inner sep=0pt},
+    unit/.style={rounded corners=2pt,align=center,font=\scriptsize,
+      minimum width=28mm,minimum height=14mm,inner sep=2pt},
+    flow/.style={-{Stealth[length=1.8mm]},line width=.75pt},
+    tag/.style={font=\scriptsize\bfseries,text=white,fill=#1!74!black,
+      circle,minimum size=5mm,inner sep=0pt,draw=white,line width=.7pt},
+    port/.style={font=\scriptsize\ttfamily,fill=white,draw=#1,
+      minimum width=16mm,minimum height=5mm,rounded corners=1pt}
   ]
-    \node[font=\footnotesize\bfseries, anchor=west] at (0, 2.38)
-      {(a) 整体系统端到端架构};
-    \node[band, minimum width=144mm, minimum height=41mm] at (7.2, 0.12) {};
-
-    % 1. Host PC icon + box
-    \node[blk, fill=blue!10, minimum width=20mm, minimum height=11mm] (host) at (1.35, 1.15)
-      {\textbf{主机控制}\\参数与清单};
-    % 2. AntSDR E310 with XO badge
-    \node[blk, fill=orange!16, minimum width=22mm, minimum height=14mm] (tx) at (1.35, -0.78)
-      {\textbf{AntSDR E310}\\单发送板};
-    \node[draw=orange!75!black, fill=white, rounded corners=1pt, font=\tiny, inner sep=1pt]
-      at (1.35, -1.52) {独立晶振};
-
-    % TX Antenna + radio waves (x = 3.15..4.55)
-    \draw[semithick] (tx.east) -- (3.25, -0.78) -- (3.25, 0.15);
-    \draw[semithick] (3.08, 0.38) -- (3.25, 0.15) -- (3.42, 0.38);
-    \draw[semithick] (3.25, 0.15) -- (3.25, 0.42);
-    % Radio wave arcs
-    \foreach \r in {0.26, 0.44, 0.62} {
-      \draw[orange!80!black, semithick] (3.45, 0.25) ++(-35:\r) arc[start angle=-35, end angle=35, radius=\r];
+    \node[title] at (0,0) {(a) 共包信号的发送、接收与联合分析};
+    \draw[figInk!28] (7.1,0) -- (14.5,0);
+    \foreach \x/\name in {1.45/发送控制,5.25/双路采集,9.45/独立解码,13.05/跨链分析}{
+      \node[font=\scriptsize\bfseries] at (\x,-.62) {\name};
     }
-    \node[font=\tiny\bfseries, text=orange!75!black, align=center] at (3.92, -0.62)
-      {2480 / 2410\\MHz};
-    \node[font=\tiny, text=black!70, align=center] at (3.92, -1.25)
-      {无线空口\\或衰减馈线};
+    \node[unit,fill=figInk!6,draw=figInk!45] (pc) at (1.45,-1.72)
+      {\textbf{Linux 主机}\\实验参数与清单};
+    \node[unit,fill=figAccent!17,draw=figAccent] (tx) at (1.45,-4.02)
+      {\textbf{AntSDR E310}\\2410~MHz 共包};
+    \draw[flow] (pc) -- node[right,font=\scriptsize] {串口} (tx);
+    \node[tag=figAccent] at (tx.north west) {T};
 
-    % Two RX Antennas feeding HackRF Master (top) and Slave (bottom)
-    \foreach \yy in {1.10, -0.86} {
-      \draw[semithick] (4.88, \yy+0.22) -- (5.03, \yy) -- (5.18, \yy+0.22);
-      \draw[semithick] (5.03, \yy+0.26) -- (5.03, \yy) -- (5.42, \yy);
+    \foreach \y/\tone/\id/\role/\channel/\method/\check in {
+      -1.72/figIEEE/M/主/IEEE 信道 12/DSSS 译码/FCS,
+      -4.02/figBLE/S/从/BLE 信道 3/GFSK 解调/CRC-24}{
+      \node[unit,draw=\tone,fill=\tone!20] (rx\id) at (5.25,\y)
+        {\textbf{HackRF \role 机}\\\channel};
+      \node[tag=\tone] at (rx\id.north west) {\id};
+      \node[unit,draw=\tone,fill=\tone!14] (dec\id) at (9.45,\y)
+        {\textbf{\method}\\\check{} 校验};
+      \draw[flow,\tone] (rx\id) -- node[above,font=\tiny] {USB}
+        node[below,font=\tiny] {IQ} (dec\id);
     }
+    \draw[flow,figAccent] (tx.east) -- (rxS.west);
+    \draw[flow,figAccent] (3.34,-4.02) |- (rxM.west);
+    \fill[figAccent] (3.34,-4.02) circle (1.5pt);
+    \node[font=\scriptsize,text=figIEEEText] at (5.25,-2.87) {共参考与共触发};
+    \node[font=\scriptsize] at (9.45,-2.87) {各自校验控制记录};
+    \node[unit,fill=figInk,text=white,minimum height=37mm] (audit) at (13.05,-2.87)
+      {\textbf{逐任务匹配}\\[4pt]双侧解析统计\\[9pt]\textbf{时间参考检验}\\[4pt]L1 间距实测\\L2 扰动回放};
+    \draw[flow,figIEEE] (decM.east) -- (audit.west |- decM.east);
+    \draw[flow,figBLE] (decS.east) -- (audit.west |- decS.east);
 
-    % 3. Dual HackRF One RX
-    \node[blk, fill=green!14, minimum width=22mm, minimum height=12mm] (hrf_m) at (6.52, 1.10)
-      {\textbf{HackRF 主机}\\IEEE ch12};
-    \node[blk, fill=blue!12, minimum width=22mm, minimum height=12mm] (hrf_s) at (6.52, -0.86)
-      {\textbf{HackRF 从机}\\BLE ch3};
-
-    % Clock square wave & Trigger step icons between HackRFs
-    \draw[arr, densely dashed, red!70!black] ([xshift=-5mm]hrf_m.south) -- ([xshift=-5mm]hrf_s.north);
-    % Mini square wave icon left of red arrow
-    \draw[red!70!black, semithick] (5.38, 0.04) -- (5.48, 0.04) -- (5.48, 0.20) -- (5.58, 0.20) -- (5.58, 0.04) -- (5.68, 0.04) -- (5.68, 0.20) -- (5.78, 0.20);
-    \node[font=\tiny, text=red!70!black] at (5.58, -0.10) {10~MHz};
-
-    \draw[arr, dotted, thick, orange!75!black] ([xshift=5mm]hrf_m.south) -- ([xshift=5mm]hrf_s.north);
-    % Mini rising-edge step icon right of orange arrow
-    \draw[orange!75!black, semithick] (7.28, 0.08) -- (7.46, 0.08) -- (7.46, 0.26) -- (7.66, 0.26);
-    \node[font=\tiny, text=orange!75!black, anchor=west] at (7.14, -0.10) {P28 触发};
-
-    % 4. Two Independent SW Decoders
-    \node[blk, fill=green!8, minimum width=22mm, minimum height=12mm] (dec_i) at (10.00, 1.10)
-      {\textbf{IEEE 解码链}\\差分 + DSSS};
-    \node[blk, fill=blue!6, minimum width=22mm, minimum height=12mm] (dec_b) at (10.00, -0.86)
-      {\textbf{BLE 解码链}\\GFSK + C3};
-
-    % 5. Audit & Evaluation
-    \node[blk, fill=purple!12, minimum width=21mm, minimum height=28mm] (audit) at (13.05, 0.12)
-      {\textbf{跨链审计}\\[3pt]任务匹配\\L1 标定\\L2 回放};
-
-    % Arrows
-    \draw[arr] (host.south) -- node[lbl, right=1pt] {串口} (tx.north);
-    \draw[arr] (hrf_m.east) -- node[lbl, above=1.5pt] {4~Msps IQ} (dec_i.west);
-    \draw[arr] (hrf_s.east) -- node[lbl, above=1.5pt] {4~Msps IQ} (dec_b.west);
-    \draw[arr] (dec_i.east) -- ++(0.30, 0) |- ([yshift=5mm]audit.west);
-    \draw[arr] (dec_b.east) -- ++(0.30, 0) |- ([yshift=-5mm]audit.west);
+    \node[title] at (0,-5.38) {(b) 台架实物与双接收机同步接线};
+    \draw[figInk!28] (6.5,-5.38) -- (14.5,-5.38);
+    % Device positions in the original photograph, from left to right.
+    \node[anchor=north west,inner sep=0pt] (photo) at (0,-5.84)
+      {\includegraphics[width=54mm]{pic/devices.jpg}};
+    \foreach \x/\tone/\id in {1.34/figBLE/S,2.91/figIEEE/M,4.55/figAccent/T}{
+      \draw[white,line width=1.7pt] (\x,-8.73) -- (\x,-9.6);
+      \draw[\tone,thick] (\x,-8.73) -- (\x,-9.6);
+      \filldraw[fill=\tone,draw=white] (\x,-9.6) circle (1.6pt);
+      \node[tag=\tone] at (\x,-8.73) {\id};
+    }
+    \foreach \y/\tone/\id/\name in {
+      -6.45/figAccent/T/AntSDR E310（独立晶振）,
+      -7.95/figIEEE/M/HackRF One 主机（IEEE 802.15.4）,
+      -12.43/figBLE/S/HackRF One 从机（BLE）}{
+      \filldraw[rounded corners=2pt,fill=\tone!18,draw=\tone!90]
+        (5.95,\y-.61) rectangle (14.5,\y+.61);
+      \node[tag=\tone] at (6.52,\y) {\id};
+      \node[anchor=west,font=\scriptsize\bfseries] at (6.95,\y) {\name};
+    }
+    \node[port=figIEEE] (clkout) at (8.05,-8.56) {CLKOUT};
+    \node[port=figIEEE] (trigout) at (12.36,-8.56) {P28-15};
+    \node[port=figBLE] (clkin) at (8.05,-11.82) {CLKIN};
+    \node[port=figBLE] (trigin) at (12.36,-11.82) {P28-16};
+    \draw[flow] (clkout) -- (clkin);
+    \draw[flow,dashed] (trigout) -- (trigin);
+    \foreach \x/\signal/\cable in {8.05/10~MHz 参考/SMA 同轴线,12.36/3.3~V 触发/杜邦线}{
+      \node[fill=white,align=center,font=\scriptsize,inner sep=3pt] at (\x,-10.19)
+        {\textbf{\signal}\\[2pt]\cable};
+    }
+    \draw[figInk,thick] (6.32,-10.18) -| (6.48,-9.93) -| (6.70,-10.18)
+      -| (6.92,-9.93) -- (7.05,-9.93);
+    \draw[figInk,thick] (10.67,-10.18) -| (11.00,-9.93) -- (11.35,-9.93);
   \end{tikzpicture}
-
-  \vspace{2mm}
-
-  % =========================================================
-  % Panel (b): Hardware Photo + Pure Physical Wiring Schematic
-  % =========================================================
-  \begin{minipage}[c]{0.42\textwidth}
-    \centering
-    \begin{tikzpicture}
-      \node[anchor=south west, inner sep=0] (devices) at (0,0)
-        {\includegraphics[width=\linewidth]{pic/devices.jpg}};
-      \begin{scope}[x={(devices.south east)}, y={(devices.north west)}]
-        \tikzset{callout/.style={fill=white, draw=black!75, rounded corners=1pt,
-          inner xsep=2pt, inner ysep=1.5pt, font=\scriptsize}}
-        \node[callout] (left) at (0.24,0.62) {HackRF 从};
-        \node[callout] (middle) at (0.55,0.62) {HackRF 主};
-        \node[callout] (right) at (0.84,0.62) {AntSDR};
-        \foreach \labelnode/\tip in {left/{0.24,0.49},middle/{0.55,0.51},right/{0.85,0.50}} {
-          \draw[-{Stealth[length=1.6mm]}, very thick, white] (\labelnode.south) -- (\tip);
-          \draw[-{Stealth[length=1.4mm]}, semithick, black!90] (\labelnode.south) -- (\tip);
-        }
-      \end{scope}
-    \end{tikzpicture}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.55\textwidth}
-    \centering
-    \begin{tikzpicture}[
-      board/.style={draw=black!80, rounded corners=2.5pt, thick},
-      port/.style={draw=black!75, fill=white, rounded corners=1pt, font=\tiny\ttfamily, inner sep=1.5pt},
-      arr/.style={-{Stealth[length=1.5mm]}, semithick}
-    ]
-      \node[draw=black!40, dashed, rounded corners=2pt, fill=black!1.5,
-            minimum width=77mm, minimum height=56mm] at (3.85, 0) {};
-      \node[font=\footnotesize\bfseries, anchor=west] at (0.15, 2.52)
-        {(b) 实验台架实物与物理接口连线示意};
-
-      % Left board: AntSDR E310 (x: 0.20 .. 2.20)
-      \node[board, fill=orange!12, minimum width=20mm, minimum height=26mm] (b_tx) at (1.20, 0.35) {};
-      \node[font=\scriptsize\bfseries] at (1.20, 1.35) {AntSDR E310};
-      \node[port, fill=orange!25] at (1.20, 0.65) {Zynq-7020};
-      \node[port, fill=orange!25] at (1.20, 0.08) {AD9363};
-      \node[port] (tx_xo) at (1.20, -0.52) {独立 XO};
-      % TX Antenna on top
-      \draw[semithick] (1.20, 1.65) -- (1.20, 2.15);
-      \draw[semithick] (1.06, 2.10) -- (1.20, 1.90) -- (1.34, 2.10);
-
-      % No-sync indicator cleanly centered in the wide gap (x: 2.20 .. 4.00) at y = 1.18
-      \draw[black!40, dashed] (2.25, 1.18) -- (3.95, 1.18);
-      \node[font=\tiny, text=red!70!black, fill=black!1.5, inner sep=1pt, align=center] at (3.10, 1.18)
-        {$\times$\\无共时钟};
-
-      % Top-right board: HackRF Master (x: 4.00 .. 7.40)
-      \node[board, fill=green!12, minimum width=34mm, minimum height=15mm] (b_m) at (5.70, 1.18) {};
-      \node[font=\scriptsize\bfseries] at (5.70, 1.62) {HackRF 主机（IEEE）};
-      \node[port] (m_clk) at (4.85, 0.86) {CLKOUT};
-      \node[port] (m_p28) at (6.55, 0.86) {P28-15};
-      \draw[semithick] (5.70, 1.93) -- (5.70, 2.25);
-      \draw[semithick] (5.58, 2.20) -- (5.70, 2.04) -- (5.82, 2.20);
-
-      % Bottom-right board: HackRF Slave (ports on top edge for clean direct cable routing!)
-      \node[board, fill=blue!10, minimum width=34mm, minimum height=15mm] (b_s) at (5.70, -1.18) {};
-      \node[port] (s_clk) at (4.85, -0.78) {CLKIN};
-      \node[port] (s_p28) at (6.55, -0.78) {P28-16};
-      \node[font=\scriptsize\bfseries] at (5.70, -1.52) {HackRF 从机（BLE）};
-
-      % Cables between Master & Slave (clean open gap y = -0.60 .. +0.68)
-      \draw[arr, thick, red!70!black] (m_clk.south) --
-        node[midway, left=1.5pt, font=\tiny, text=red!70!black, align=right] {10~MHz\\SMA 同轴} (s_clk.north);
-      \draw[arr, thick, orange!75!black, densely dashed] (m_p28.south) --
-        node[midway, left=1.5pt, font=\tiny, text=orange!75!black, align=right] {3.3~V 触发\\杜邦线} (s_p28.north);
-
-      % Bottom host bar
-      \node[draw=blue!55!black, fill=blue!8, rounded corners=2pt,
-            minimum width=68mm, minimum height=6.5mm, font=\scriptsize\bfseries] (b_pc) at (3.85, -2.35)
-        {Linux 主机（串口控制 + 双路 USB 4~Msps 录盘）};
-      \draw[arr, black!70] (1.20, -0.95) -- (1.20, -2.02);
-      \draw[arr, black!70] (5.70, -1.93) -- (5.70, -2.02);
-    \end{tikzpicture}
-  \end{minipage}
   \caption{单发送机双协议整体系统框架与实验台架实物图}
   \label{fig:platform-setup}
 \end{figure}

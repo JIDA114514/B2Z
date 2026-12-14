@@ -2,14 +2,14 @@
   \centering
   \begin{tikzpicture}[thesis diagram,
     seg/.style={draw=figInk!80, minimum height=7.4mm, align=center, inner sep=1.5pt, font=\scriptsize},
-    band/.style={draw=figInk!27, rounded corners=2pt, fill=figInk!2},
+    band/.style={draw=figInk!27, rounded corners=2pt, fill=figInk!3},
     arr/.style={-{Stealth[length=1.8mm]}, semithick, figInk!85}
   ]
     % === Panel (a): Legacy Advertising ===
-    \node[font=\footnotesize\bfseries, anchor=west] at (0, 2.85)
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 2.96)
       {(a) 传统无连接广播（\texttt{ADV\_NONCONN\_IND}，主广播信道 37/38/39，如 ch39 / 2480~MHz）};
 
-    \node[band, minimum width=142mm, minimum height=22mm] (legbox) at (7.1, 1.58) {};
+    \node[band, minimum width=144mm, minimum height=22mm] (legbox) at (7.2, 1.58) {};
 
     % Legacy frame segments inside legbox (x: 0.4 .. 13.6)
     \node[seg, fill=figInk!10, minimum width=12mm] (lpre) at (1.0, 1.88) {前导码\\1~B};
@@ -25,10 +25,11 @@
     \node[font=\scriptsize] at (3.6, 0.83) {固定开销 20~B（160\,\usec）};
 
     % === Panel (b): BLE 5.1 Extended Advertising ===
-    \node[font=\footnotesize\bfseries, anchor=west] at (0, 0.19)
+    \begin{scope}[yshift=-3.3mm]
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 0.23)
       {(b) BLE~5.1 扩展广播两段式主/次信道耦合（\texttt{ADV\_EXT\_IND} + \texttt{AUX\_ADV\_IND}）};
 
-    \node[band, minimum width=142mm, minimum height=38mm] (extbox) at (7.1, -1.95) {};
+    \node[band, minimum width=144mm, minimum height=38mm] (extbox) at (7.2, -1.95) {};
 
     % Row 1 inside extbox: Primary ch39 (y = -0.78)
     \node[font=\scriptsize\bfseries, align=left, anchor=west] at (0.30, -0.78)
@@ -56,6 +57,7 @@
 
     \draw[|-|, thin] (sext.west |- 0,-3.24) -- (spay.east |- 0,-3.24)
       node[midway, below, font=\scriptsize] {次信道 PDU 载荷至多 255~B};
+    \end{scope}
   \end{tikzpicture}
   \caption{BLE~5.1 传统广播与扩展广播主/次信道时频耦合及帧结构对比图}
   \label{fig:ch2-ble-adv}

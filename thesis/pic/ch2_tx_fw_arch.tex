@@ -10,7 +10,7 @@
     % =========================================================
     % Panel (a): 3-Layer Board Firmware Control & Polling DMA
     % =========================================================
-    \node[font=\footnotesize\bfseries, anchor=west] at (0, 3.72)
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 3.77)
       {(a) 板端三层软件架构（FreeRTOS 调度 + 有界主动轮询发射）};
     \node[band, minimum width=144mm, minimum height=29mm] at (7.2, 2.04) {};
 
@@ -52,7 +52,8 @@
     % =========================================================
     % Panel (b): Visual Dual-Protocol & BlueBee/GFSK Signal Chain
     % =========================================================
-    \node[font=\footnotesize\bfseries, anchor=west] at (0, 0.42)
+    \begin{scope}[yshift=-4.5mm]
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 0.46)
       {(b) 双协议帧装配、BlueBee 波形映射与 GFSK 基带合成示意（引用第~\ref{sec:ch2-ble}--\ref{sec:ch2-bluebee}~节）};
     \node[band, minimum width=144mm, minimum height=44mm] at (7.2, -2.02) {};
 
@@ -108,6 +109,7 @@
     \draw[arr] (p_c.east) -- (x2.west);
     \draw[arr] (x2.east) -- (gbox.west);
     \draw[arr] (gbox.east) -- (iqbox.west);
+    \end{scope}
   \end{tikzpicture}
   \caption{AntSDR E310 发送端板端软件架构与 JC 共包基带波形合成示意图}
   \label{fig:ch2-tx-fw-arch}

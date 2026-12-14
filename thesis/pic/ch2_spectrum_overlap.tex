@@ -15,7 +15,7 @@
     % Panel (a): Full 2.4 GHz overview (2400 -- 2484 MHz)
     % x(f) = 0.6 + (f - 2400) * 0.162  -> 2400: 0.60, 2484: 14.208
     % =========================================================
-    \node[font=\footnotesize\bfseries, anchor=west] at (0, 4.05)
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 4.08)
       {(a) 2.4~GHz 全频段信道分布总览（2400--2484~MHz）};
     \node[bandbox, minimum width=144mm, minimum height=35mm] at (7.2, 2.05) {};
 
@@ -109,7 +109,8 @@
     % Panel (b): Zoomed view (2400 -- 2428 MHz)
     % x(f) = 1.60 + (f - 2400) * 0.440  -> 2400: 1.60, 2428: 13.92
     % =========================================================
-    \node[font=\footnotesize\bfseries, anchor=west] at (0, -0.05)
+    \begin{scope}[yshift=-2.6mm]
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, -0.02)
       {(b) 2400--2428~MHz 局部放大：偶数 IEEE 信道精确对齐与奇数信道 1~MHz 频偏};
     \node[bandbox, minimum width=144mm, minimum height=41mm] at (7.2, -2.35) {};
 
@@ -175,6 +176,7 @@
     \node[font=\scriptsize, anchor=west] at (7.86, -4.74) {其余对齐次信道};
     \draw[ieuse]  (10.30, -4.85) rectangle (10.65, -4.63);
     \node[font=\scriptsize, anchor=west] at (10.71, -4.74) {本文 IEEE 信道（ch12）};
+    \end{scope}
   \end{tikzpicture}
   \caption{2.4~GHz 频段 BLE~5.1 信道与 IEEE~802.15.4 信道频谱重叠映射图}
   \label{fig:ch2-spectrum-overlap}

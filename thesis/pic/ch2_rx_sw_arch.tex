@@ -8,7 +8,7 @@
     % =========================================================
     % Panel (a): Dual Independent DSP Decoding Pipelines
     % =========================================================
-    \node[font=\footnotesize\bfseries, anchor=west] at (0, 3.65)
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 3.73)
       {(a) 双独立协议软件解调与本侧校验流水线（严禁跨链重构漏收负载）};
     \node[band, minimum width=144mm, minimum height=42mm] at (7.2, 1.35) {};
 
@@ -99,7 +99,8 @@
     % =========================================================
     % Panel (b): Visual Cross-Chain Match, L1 Axis & L2 FSM
     % =========================================================
-    \node[font=\footnotesize\bfseries, anchor=west] at (0, -1.08)
+    \begin{scope}[yshift=-3.1mm]
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, -1.02)
       {(b) 跨链任务匹配、L1 共参考轴投影与 L2 时间状态机审计示意};
     \node[band, minimum width=144mm, minimum height=29mm] at (7.2, -2.75) {};
 
@@ -138,6 +139,7 @@
     \draw[arr] (s3.south) |- (s4.east);
     \draw[arr] (s4.west) -| (s1.south);
     \node[font=\tiny, text=figInk!88] at (12.05, -3.65) {容差门控与截止期 $V$ 区间审计};
+    \end{scope}
   \end{tikzpicture}
   \caption{双 HackRF 共参考采集、独立双协议软件解码与 L1/L2 审计处理框架}
   \label{fig:ch2-rx-sw-arch}

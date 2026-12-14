@@ -11,7 +11,7 @@
     % =========================================================
     % Panel (a): Phase-shift sign equivalence (1 us window)
     % =========================================================
-    \node[font=\footnotesize\bfseries, anchor=west] at (0, 4.18)
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 4.23)
       {(a) 理想相位方向判决（单个 1\,\usec{} BLE 比特对应连续 2 个 0.5\,\usec{} 判决窗口）};
     \node[band, minimum width=144mm, minimum height=39mm] at (7.2, 2.00) {};
 
@@ -91,7 +91,8 @@
     % =========================================================
     % Panel (b): Concrete symbol 0x0 mapping & 4x byte expansion
     % =========================================================
-    \node[font=\footnotesize\bfseries, anchor=west] at (0, -0.18)
+    \begin{scope}[yshift=-4.4mm]
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, -0.09)
       {(b) 符号 \texttt{0x0}（前导码）的 16 比特优化查表映射与 $4\times$ 字节膨胀核算};
     \node[band, minimum width=144mm, minimum height=51mm] at (7.2, -2.92) {};
 
@@ -129,6 +130,7 @@
           align=center, font=\scriptsize] at (7.20, -4.65)
       {\textbf{时间守恒与 $4\times$ 字节膨胀}：1~B IEEE（2 符号 = 32\,\usec）$\longleftrightarrow$ 4~B BLE 映射区（32~bit = 32\,\usec）\\[1pt]
        本文 IEEE 帧 $(34+z)$~B（含 8~B 外层封装）$\;\Longrightarrow\;$ BLE 映射区占 $4(34+z)=136+4z$~B（$z=0$ 时为 136~B / 1\,088\,\usec）};
+    \end{scope}
   \end{tikzpicture}
   \caption{BlueBee 以 BLE GFSK 波形模拟 IEEE~802.15.4 O-QPSK 符号的理想相位方向判决、码表距离与 $4\times$ 字节膨胀示意图}
   \label{fig:ch2-bluebee-mapping}

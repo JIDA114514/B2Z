@@ -333,12 +333,12 @@ def plot_fig4_3_ch3_diag() -> None:
                  ha="center", va="bottom", fontsize=7.1, fontweight="bold")
 
     # Mechanism step brackets on panel (a) — explicit start/end endpoints, clear of legend
-    # Bracket 1: LC (x=0) -> LC_ch3 (x=2), +46.3 百分点（同载频）
+    # Bracket 1: LC (x=0) -> LC_ch3 (x=2), +46.3 百分点（换频配置）
     ax1.plot([0.0, 0.0, 2.0], [65.0, 109.5, 109.5], color=SLATE, lw=0.9)
     ax1.annotate("", xy=(2.0, 101.5), xytext=(2.0, 110.0),
                  arrowprops=dict(arrowstyle="-|>,head_width=0.18,head_length=0.28",
                                  color=SLATE, lw=0.9))
-    ax1.text(1.0, 111.5, "+46.3 百分点（同载频）", fontsize=6.6, color=SLATE,
+    ax1.text(1.0, 111.5, "+46.3 百分点（换频配置）", fontsize=6.6, color=SLATE,
              ha="center", va="bottom", fontweight="bold")
 
     # Bracket 2: LC_ch3-X (x=3) -> JC (x=4), +7.0 百分点
@@ -456,17 +456,22 @@ def plot_fig4_5_m2_throughput() -> None:
     rates = [20.0000, 10.5263, 9.5238, 2.7027, 2.6667]
     bar_colors = [IEEE, BLE_SOFT, BLE, SLATE_SOFT, SLATE]
 
-    # Strictly non-overlapping per-slot time decomposition (ms) matching board firmware timeline:
-    # 1) gen_ms: ARM waveform generation (GFSK ~99%)
-    # 2) aux_ms: primary_start -> secondary_start span (absorbs 0.136 ms primary air + 0.811 ms retune_sec + wait)
-    # 3) tx_post_ms: secondary TX DMA + 0.803 ms retune_pri (pure: IEEE TX DMA), measured up to confirmed slot_end_max
-    # 4) idle_margin_ms: remaining quiet margin up to confirmed slot period
-    gen_ms = np.array([42.681, 57.055, 65.343, 57.055, 65.343])
-    aux_ms = np.array([0.0, 30.012, 30.012, 300.012, 300.012])
-    slot_end_max_ms = np.array([45.049, 88.651, 97.135, 359.365, 368.004])
+    # Budget schematic: typical stages and the latest observed DMA finish.
+    # The residual includes scheduling variation, with LO recovery in the tail.
+    root = REPO / "python/experiments/phase4_m2_hi_sir_20261208"
+    groups = [(3156, 3163, 3169), (3159, 3162, 3170), (3160, 3161, 3167),
+              (3157, 3165, 3166), (3158, 3164, 3168)]
+    timings = [[json.loads((root / f"run_{n}/run_result.json").read_text(
+        encoding="utf-8"))["board_timing"] for n in group] for group in groups]
+    gen_ms = np.array([np.median([r["gen_stage_us"]["median"] for r in group])
+                       for group in timings]) / 1000
+    aux_ms = np.array([np.median([r["auxptr_dma_delta_us"]["median"] for r in group])
+                       if i else 0 for i, group in enumerate(timings)]) / 1000
+    slot_end_max_ms = np.array([max(r["slot_finish_offset_us"]["max"] for r in group)
+                                for group in timings]) / 1000
     period_ms = np.array([50.0, 95.0, 105.0, 370.0, 375.0])
-    tx_post_ms = slot_end_max_ms - gen_ms - aux_ms
-    idle_margin_ms = period_ms - slot_end_max_ms
+    remaining_ms = slot_end_max_ms - gen_ms - aux_ms
+    tail_ms = period_ms - slot_end_max_ms
 
     fig, (ax1, ax2) = plt.subplots(
         1, 2, figsize=(150 / 25.4, 72 / 25.4),
@@ -497,10 +502,10 @@ def plot_fig4_5_m2_throughput() -> None:
     y = np.arange(len(short_labels))[::-1]
     bh = 0.56
     ax2.barh(y, gen_ms, height=bh, color=BLE, edgecolor=INK, lw=0.5, label="板端合成（GFSK 约 99%）")
-    ax2.barh(y, aux_ms, left=gen_ms, height=bh, color=ACCENT_SOFT, edgecolor=INK, lw=0.5, label="主次偏移（含主提示与切频）")
-    ax2.barh(y, tx_post_ms, left=gen_ms + aux_ms, height=bh, color=ALERT, edgecolor=INK, lw=0.4, label="次信道提交与回切（1.6-2.6 ms）")
-    ax2.barh(y, idle_margin_ms, left=slot_end_max_ms, height=bh,
-             color=IEEE_SOFT, edgecolor=INK, lw=0.5, label="槽末静默余量")
+    ax2.barh(y, aux_ms, left=gen_ms, height=bh, color=ACCENT_SOFT, edgecolor=INK, lw=0.5, label="主次提交间隔（含切频）")
+    ax2.barh(y, remaining_ms, left=gen_ms + aux_ms, height=bh, color=ALERT, edgecolor=INK, lw=0.4, label="其余开销与时长波动")
+    ax2.barh(y, tail_ms, left=slot_end_max_ms, height=bh,
+             color=IEEE_SOFT, edgecolor=INK, lw=0.5, label="DMA 完成至槽末（最短）")
 
     for yi, p in zip(y, period_ms):
         ax2.text(p + 5, yi, f"{int(p)} ms", va="center", ha="left", fontsize=7.3, fontweight="bold")
@@ -508,7 +513,7 @@ def plot_fig4_5_m2_throughput() -> None:
     ax2.set_yticks(y, short_labels, fontsize=7.4)
     ax2.set_xlim(0, 445)
     ax2.set_xlabel("确认槽周期内的时间构成（ms）")
-    ax2.set_title("(b) 单槽周期时间开销分解（揭示实测瓶颈）", loc="left", fontweight="bold", pad=5)
+    ax2.set_title("(b) 确认周期内的时间预算示意", loc="left", fontweight="bold", pad=5)
     ax2.grid(axis="x", color=GRID, lw=0.5)
     ax2.legend(loc="upper right", frameon=True, facecolor="white", edgecolor=GRID, fontsize=6.4, handlelength=1.4)
 

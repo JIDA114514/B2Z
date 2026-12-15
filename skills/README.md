@@ -4,7 +4,7 @@
 | --- | --- |
 | 扩写或修订硕士章节 | [b2z-draft-thesis-section](b2z-draft-thesis-section/SKILL.md) |
 | 审稿视角的贡献、证据与一致性审核 | [b2z-audit-paper-claims](b2z-audit-paper-claims/SKILL.md) |
-| 中文矢量图与正文页视觉验收 | [b2z-draw-thesis-figures](b2z-draw-thesis-figures/SKILL.md) |
+| 中文矢量图、LaTeX 表格与正文页视觉验收 | [b2z-draw-thesis-figures](b2z-draw-thesis-figures/SKILL.md) |
 | 参考文献、PDF 外链及工程构建 | [b2z-verify-references-build](b2z-verify-references-build/SKILL.md) |
 
 四个目录中的 `SKILL.md` 是随 Git 同步的工作流程。项目范围以 [AGENTS.md](../AGENTS.md) 为准。不同模型、子 agent 或会话应收到相同的任务范围、稿件路径、证据批次和所需交付物。例如：

@@ -162,19 +162,19 @@ def plot_fig4_2_p4_tradeoff() -> None:
 
     # Order: 4 groups (A-K1, A-6ms, B-K1, B-6ms); B-6ms adds LC-X offline bar
     entries = [
-        ("A", "k1", "JC", "JC"),
-        ("A", "k1", "SC", "SC"),
-        ("A", "k1", "LC", "LC*"),
-        ("A", "q6000", "JC", "JC"),
-        ("A", "q6000", "SC", "SC"),
-        ("A", "q6000", "LC", "LC*"),
-        ("B", "k1", "JC", "JC"),
-        ("B", "k1", "SC", "SC"),
-        ("B", "k1", "LC", "LC*"),
-        ("B", "q6000", "JC", "JC"),
-        ("B", "q6000", "SC", "SC"),
-        ("B", "q6000", "LC", "LC*"),
-        ("B", "q6000", "LC-X", "LC-X*"),
+        ("A", "k1", "JC"),
+        ("A", "k1", "SC"),
+        ("A", "k1", "LC"),
+        ("A", "q6000", "JC"),
+        ("A", "q6000", "SC"),
+        ("A", "q6000", "LC"),
+        ("B", "k1", "JC"),
+        ("B", "k1", "SC"),
+        ("B", "k1", "LC"),
+        ("B", "q6000", "JC"),
+        ("B", "q6000", "SC"),
+        ("B", "q6000", "LC"),
+        ("B", "q6000", "LC-X"),
     ]
     xs = [0.0, 0.85, 1.70,  3.05, 3.90, 4.75,  6.10, 6.95, 7.80,  9.15, 10.00, 10.85, 11.70]
     group_centers = [0.85, 3.90, 6.95, 10.425]
@@ -183,9 +183,10 @@ def plot_fig4_2_p4_tradeoff() -> None:
 
     fig, (ax1, ax2) = plt.subplots(
         2, 1, figsize=(150 / 25.4, 112 / 25.4),
-        height_ratios=[1.15, 1.0], sharex=True, layout="constrained"
+        height_ratios=[1.15, 1.0], layout="constrained"
     )
 
+    ax2.set_ylim(1300, 72000)
     bw = 0.66
     # LC-X B-q6000 exact values from lcx_report.md (140/300 joint: 94/2/44; BLE=145, IEEE=293; unit=12445.7, blocks: 6178.7, 290400.0, 13200.0)
     # Check exact 4-class for LC-X from lcx_summary if available
@@ -194,7 +195,7 @@ def plot_fig4_2_p4_tradeoff() -> None:
     lcx_unit_pooled = 12445.7
     lcx_unit_blocks = [6178.7, 290400.0, 13200.0]
 
-    for x, (pt, st, md, _) in zip(xs, entries):
+    for x, (pt, st, md) in zip(xs, entries):
         if md == "LC-X":
             both, bo, zo, nei = [v / 3.0 for v in lcx_quad]
             blk_pcts = lcx_blocks_pct
@@ -209,33 +210,46 @@ def plot_fig4_2_p4_tradeoff() -> None:
             nei = int(c["sum_neither"]) / 3.0
             blk_pcts = [int(c["b1_plan"]), int(c["b2_plan"]), int(c["b3_plan"])]
             pooled_u = float(c["pooled_unit_cost_us"])
-            blk_us = [float(r["unit_cost_us"]) for r in runs_by_key[(pt, st, md)] if r["unit_cost_us"] not in ("", "N/A", "None")]
+            # Preserve the slot for a block with zero successes.
+            by_block = {int(r["block"]): r["unit_cost_us"] for r in runs_by_key[(pt, st, md)]}
+            blk_us = [float(by_block[i]) if by_block[i] not in ("", "N/A", "None") else None
+                      for i in (1, 2, 3)]
             is_offline = False
 
         hatch = "///" if is_offline else None
-        ax1.bar(x, both, width=bw, color=IEEE, edgecolor=INK, lw=0.5, hatch=hatch)
-        ax1.bar(x, bo, bottom=both, width=bw, color=BLE_SOFT, edgecolor=INK, lw=0.4)
-        ax1.bar(x, zo, bottom=both + bo, width=bw, color=ACCENT_SOFT, edgecolor=INK, lw=0.4)
-        ax1.bar(x, nei, bottom=both + bo + zo, width=bw, color=ALERT_SOFT, edgecolor=INK, lw=0.4)
+        ax1.bar(x, both, width=0.72, color=IEEE, edgecolor=INK, lw=0.5, hatch=hatch)
+        ax1.bar(x, bo, bottom=both, width=0.72, color=BLE_SOFT, edgecolor=INK, lw=0.4)
+        ax1.bar(x, zo, bottom=both + bo, width=0.72, color=ACCENT_SOFT, edgecolor=INK, lw=0.4)
+        ax1.bar(x, nei, bottom=both + bo + zo, width=0.72, color=ALERT_SOFT, edgecolor=INK, lw=0.4)
 
         # Block scatter dots for joint decode %
         offsets = [-0.14, 0.0, 0.14]
         ax1.scatter([x + o for o in offsets], blk_pcts, color=INK, facecolor="white",
                     edgecolors=INK, s=15, lw=0.9, zorder=5)
+        # Prefer the segment centre, shifting only to clear individual block markers.
+        label_y = both / 2
+        if min(abs(label_y - v) for v in blk_pcts) < 8:
+            bounds = [0, *sorted(v for v in blk_pcts if 0 < v < both), both]
+            lo, hi = max(zip(bounds, bounds[1:]), key=lambda pair: pair[1] - pair[0])
+            label_y = (lo + hi) / 2
+        ax1.text(x, label_y, f"{both:.1f}%", ha="center", va="center",
+                 fontsize=6.4, color="white", zorder=4)
 
         # Panel (b) unit cost bars (log scale)
         bar_color = BLE if md == "JC" else (IEEE if md == "SC" else (ACCENT_SOFT if is_offline else ACCENT))
         ax2.bar(x, pooled_u, width=bw, color=bar_color, edgecolor=INK, lw=0.5, hatch=hatch)
-        # Single-block scatter (clip > 45000 with upward arrow note for Run 2743 LC-X=290k)
-        vis_blk = [u for u in blk_us if u <= 45000]
+        vis_blk = []
         for o, u in zip(offsets, blk_us):
-            if u <= 45000:
-                ax2.scatter([x + o], [u], color=INK, facecolor="white", edgecolors=INK, s=14, lw=0.85, zorder=5)
+            # Undefined and off-scale costs are keyed to the caption in panel (b).
+            if u is None or u > ax2.get_ylim()[1]:
+                continue
+            vis_blk.append(u)
+            ax2.scatter(x + o, u, facecolor="white", edgecolors=INK, s=14, lw=0.85, zorder=5)
         # Place numeric label cleanly above bar & nearby dots (avoiding outlier dots far above)
         near_dots = [u for u in vis_blk if u < pooled_u * 1.45]
         anchor_y = max([pooled_u] + near_dots)
-        lbl = f"{pooled_u:,.0f}" if pooled_u >= 10000 else f"{pooled_u:.0f}"
-        ax2.text(x, anchor_y * 1.13, lbl, ha="center", va="bottom", fontsize=6.5, color=INK)
+        lbl = f"{pooled_u:,.0f}".replace(",", " ")
+        ax2.text(x, anchor_y * 1.13, lbl, ha="center", va="bottom", fontsize=6.2, color=INK)
 
     for d in dividers:
         ax1.axvline(d, color=SLATE_SOFT, lw=0.8, ls="--")
@@ -248,7 +262,7 @@ def plot_fig4_2_p4_tradeoff() -> None:
     ax1.set_yticks([0, 25, 50, 75, 100])
     ax1.set_ylabel("计划任务占比（%）")
     ax1.set_title("(a) 计划尝试内四分类占比（300 项合并）与单区组联合解析散点", loc="left", fontweight="bold", pad=4)
-    ax1.grid(axis="y", color=GRID, lw=0.5)
+    ax1.grid(False)
 
     handles1 = [
         Patch(facecolor=IEEE, edgecolor=INK, lw=0.5, label="双侧成功"),
@@ -257,26 +271,32 @@ def plot_fig4_2_p4_tradeoff() -> None:
         Patch(facecolor=ALERT_SOFT, edgecolor=INK, lw=0.5, label="双侧失败"),
         Line2D([0], [0], marker="o", color="none", markerfacecolor="white",
                markeredgecolor=INK, markersize=4.5, label="单区组值"),
+        Patch(facecolor="white", edgecolor=INK, lw=0.5, hatch="///", label="离线 LC-X"),
     ]
     ax1.legend(handles=handles1, loc="upper center", bbox_to_anchor=(0.5, 1.24),
-               ncol=5, frameon=False, fontsize=7.5, columnspacing=1.0)
+               ncol=6, frameon=False, fontsize=7.2, handlelength=1.4, columnspacing=0.8, handletextpad=0.4)
 
     ax2.set_yscale("log")
-    ax2.set_ylim(1300, 58000)
     ax2.set_yticks([2000, 5000, 10000, 20000, 40000])
     ax2.set_yticklabels(["2 000", "5 000", "10 000", "20 000", "40 000"])
     ax2.set_ylabel("单位成功成本（μs/任务，对数）")
-    ax2.set_title("(b) 合并单位成功任务波形成本（含全部重发与残片；B2 LC 0/100 记 N/A）", loc="left", fontweight="bold", pad=4)
-    ax2.grid(axis="y", color=GRID, lw=0.5, which="major")
-    ax2.set_xticks(xs, [e[3] for e in entries])
-    ax2.set_xlim(-0.6, 12.3)
+    ax2.set_xlabel("封装模式", fontsize=8.0, labelpad=4)
+    ax2.set_title("(b) 合并单位成功任务波形成本（对数坐标）", loc="left", fontweight="bold", pad=4)
+    ax2.grid(False)
+    # Keep x positions identical but mark exceptional costs only on the lower axis.
+    labels = [entry[2] for entry in entries]
+    cost_labels = labels.copy()
+    cost_labels[-2:] = [r"LC$^{\dagger}$", r"LC-X$^{\ddagger}$"]
+    for axis, ticks in ((ax1, labels), (ax2, cost_labels)):
+        axis.set_xticks(xs, ticks)
+        axis.set_xlim(-0.6, 12.45)
 
-    # Annotate key cost-flip & LC-X notes cleanly
-    ax2.annotate("JC 比 LC 低 14.8%", xy=(3.05, 7200), xytext=(3.85, 16500),
-                 fontsize=7.0, color=BLE, fontweight="bold", ha="center",
-                 arrowprops=dict(arrowstyle="->", color=BLE, lw=0.8))
-    ax2.text(10.75, 43800, "B2=N/A", ha="center", fontsize=6.5, color=ALERT)
-    ax2.text(11.75, 31500, "B2=290k↑", ha="center", fontsize=6.4, color=SLATE)
+    # Keep all three online schemes visible in the two A-point rankings.
+    for center, strategy in zip(group_centers[:2], ("k1", "q6000")):
+        order = sorted(("JC", "SC", "LC"),
+                       key=lambda mode: float(cells[("A", strategy, mode)]["pooled_unit_cost_us"]))
+        ax2.text(center, 25000, " < ".join(order), ha="center", va="center",
+                 fontsize=7.6, color=INK, fontweight="bold")
 
     fig.savefig(PIC / "ch4_p4_tradeoff.pdf")
     plt.close(fig)
@@ -445,15 +465,10 @@ def plot_fig4_4_jc_sc_gap() -> None:
 def plot_fig4_5_m2_throughput() -> None:
     """Fig 4-5: M2 single-side access cost, confirmed throughput, and per-slot time breakdown."""
     # Exact verified values from phase4_m2_hi_sir_20261208/m2_hi_sir_final_report.md & runs.csv
-    labels = [
-        "独立 BlueBee\n(50 ms)",
-        "BLE 承载\n30 ms 偏移\n(95 ms)",
-        "完整 JC\n30 ms 偏移\n(105 ms)",
-        "BLE 承载\n300 ms 偏移\n(370 ms)",
-        "完整 JC\n300 ms 偏移\n(375 ms)",
+    labels = ["独立发送", "单侧承载", "双侧共包", "单侧承载", "双侧共包"]
+    short_labels = ["独立发送"] + [
+        f"{mode}\n（{offset} ms）" for offset in (30, 300) for mode in labels[1:3]
     ]
-    short_labels = ["独立 BlueBee", "BLE承载 (30ms)", "完整JC (30ms)", "BLE承载 (300ms)", "完整JC (300ms)"]
-    rates = [20.0000, 10.5263, 9.5238, 2.7027, 2.6667]
     bar_colors = [IEEE, BLE_SOFT, BLE, SLATE_SOFT, SLATE]
 
     # Budget schematic: typical stages and the latest observed DMA finish.
@@ -473,26 +488,42 @@ def plot_fig4_5_m2_throughput() -> None:
     remaining_ms = slot_end_max_ms - gen_ms - aux_ms
     tail_ms = period_ms - slot_end_max_ms
 
+    # All 300 tasks per confirmed point decoded successfully on the IEEE side.
+    rates = 1000 / period_ms
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(150 / 25.4, 72 / 25.4),
-        gridspec_kw={"width_ratios": [1.0, 1.15]}, layout="constrained"
+        1, 2, figsize=(150 / 25.4, 77 / 25.4),
+        gridspec_kw={"width_ratios": [1.12, 1.0]}, layout="constrained"
     )
 
-    x = np.arange(len(labels))
-    bars = ax1.bar(x, rates, width=0.58, color=bar_colors, edgecolor=INK, lw=0.6)
-    notes = ["基线", "-47.4%", "-52.4%", "-86.5%", "-86.7%"]
-    for bar, r, note in zip(bars, rates, notes):
-        ax1.text(bar.get_x() + bar.get_width() / 2, r + 0.45, f"{r:.2f}\n({note})",
+    x = np.array([0, 1.16, 2.16, 3.32, 4.32])
+    ax1.bar(x, rates, width=0.66, color=bar_colors, edgecolor=INK, lw=0.6)
+    ax1.text(x[0] + 0.08, rates[0] + 0.45, f"{rates[0]:.2f}\n独立发送基线", ha="center",
+             va="bottom", fontsize=6.9, color=INK)
+    ax1.text(0.98, 0.73, "括号内为相对基线的吞吐率变化",
+             transform=ax1.transAxes, ha="right", va="top", fontsize=6.6, color=SLATE)
+    for i, r in enumerate(rates[1:], start=1):
+        ax1.text(x[i], r + 0.45, f"{r:.2f}\n({r / rates[0] - 1:.1%})",
                  ha="center", va="bottom", fontsize=6.9, color=INK)
 
-    ax1.annotate("JC 相对承载仅降 9.5%", xy=(2.0, 12.9), xytext=(3.15, 16.5),
-                 fontsize=7.0, color=BLE, fontweight="bold", ha="center",
-                 arrowprops=dict(arrowstyle="->", color=BLE, lw=0.8))
-    ax1.text(0.97, 0.94, "仅波形模型上界：\n独立 919 | 承载 694 | JC 607 条/s",
-             transform=ax1.transAxes, ha="right", va="top", fontsize=6.7,
+    for i in (1, 3):
+        y_top = rates[i] + 4.3
+        ax1.plot([x[i], x[i], x[i+1], x[i+1]],
+                 [y_top - 0.6, y_top, y_top, y_top - 0.6], color=SLATE, lw=0.8)
+        ax1.text(x[i] + 0.5, y_top + 0.4, f"吞吐率下降 {1 - rates[i+1]/rates[i]:.1%}",
+                 fontsize=6.6, color=INK, ha="center", va="bottom")
+    ax1.text(0.98, 0.95, "波形模型上界（条/s）\n独立发送 919 | 单侧承载 694 | 双侧共包 607",
+             transform=ax1.transAxes, ha="right", va="top", fontsize=6.3,
              bbox=dict(boxstyle="round,pad=0.28", facecolor="#F7F9FB", edgecolor=GRID, lw=0.7))
 
-    ax1.set_xticks(x, ["独立\nBlueBee", "承载\n30ms", "完整JC\n30ms", "承载\n300ms", "完整JC\n300ms"], fontsize=7.2)
+    ax1.set_xticks(x, labels, fontsize=7.0)
+    ax1.set_xlim(-0.55, 4.87)
+    for start, end, group in [(0, 0, "BlueBee"), (1, 2, "主次偏移 30 ms"),
+                              (3, 4, "主次偏移 300 ms")]:
+        trans = ax1.get_xaxis_transform()
+        ax1.plot([x[start]-0.47, x[end]+0.47], [-0.096]*2, transform=trans,
+                 clip_on=False, lw=0.7, color=SLATE)
+        ax1.text((x[start]+x[end])/2, -0.116, group, transform=trans,
+                 va="top", ha="center", fontsize=7, color=INK)
     ax1.set_ylim(0, 25.5)
     ax1.set_ylabel("三区组确认有效吞吐（条/s）")
     ax1.set_title("(a) 高信干比馈线直连确认稳定吞吐", loc="left", fontweight="bold", pad=5)
@@ -501,18 +532,18 @@ def plot_fig4_5_m2_throughput() -> None:
     # Panel (b): Horizontal stacked slot-time breakdown (strictly non-overlapping)
     y = np.arange(len(short_labels))[::-1]
     bh = 0.56
-    ax2.barh(y, gen_ms, height=bh, color=BLE, edgecolor=INK, lw=0.5, label="板端合成（GFSK 约 99%）")
-    ax2.barh(y, aux_ms, left=gen_ms, height=bh, color=ACCENT_SOFT, edgecolor=INK, lw=0.5, label="主次提交间隔（含切频）")
-    ax2.barh(y, remaining_ms, left=gen_ms + aux_ms, height=bh, color=ALERT, edgecolor=INK, lw=0.4, label="其余开销与时长波动")
+    ax2.barh(y, gen_ms, height=bh, color=BLE, edgecolor=INK, lw=0.5, label="基带波形生成")
+    ax2.barh(y, aux_ms, left=gen_ms, height=bh, color=ACCENT_SOFT, edgecolor=INK, lw=0.5, label="主次信道发送间隔")
+    ax2.barh(y, remaining_ms, left=gen_ms + aux_ms, height=bh, color=ALERT, edgecolor=INK, lw=0.4, label="其他处理开销与波动")
     ax2.barh(y, tail_ms, left=slot_end_max_ms, height=bh,
-             color=IEEE_SOFT, edgecolor=INK, lw=0.5, label="DMA 完成至槽末（最短）")
+             color=IEEE_SOFT, edgecolor=INK, lw=0.5, label="DMA 完成后剩余时间（最小值）")
 
     for yi, p in zip(y, period_ms):
         ax2.text(p + 5, yi, f"{int(p)} ms", va="center", ha="left", fontsize=7.3, fontweight="bold")
 
     ax2.set_yticks(y, short_labels, fontsize=7.4)
     ax2.set_xlim(0, 445)
-    ax2.set_xlabel("确认槽周期内的时间构成（ms）")
+    ax2.set_xlabel("单个发送时隙的时间分配（ms）")
     ax2.set_title("(b) 确认周期内的时间预算示意", loc="left", fontweight="bold", pad=5)
     ax2.grid(axis="x", color=GRID, lw=0.5)
     ax2.legend(loc="upper right", frameon=True, facecolor="white", edgecolor=GRID, fontsize=6.4, handlelength=1.4)

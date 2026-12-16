@@ -26,7 +26,7 @@
 
 \RequirePackage[dvipsnames,svgnames,table]{xcolor}
 \RequirePackage{graphicx}
-\RequirePackage[font={doublespacing, small}, labelsep=space, skip=6pt]{caption}
+\RequirePackage[font={singlespacing, small}, labelsep=space, skip=6pt]{caption}
 
 \RequirePackage{array}
 \RequirePackage{booktabs}
@@ -150,20 +150,26 @@
 %\captionsetup{format=hang}
 %\captionsetup{width=\textwidth - 42pt}
 \captionsetup{width=\textwidth - 84pt}
-\captionsetup[figure]{aboveskip=6pt, belowskip=0pt}
+\captionsetup[figure]{aboveskip=6pt, belowskip=12pt}
 \captionsetup[table]{aboveskip=12pt, belowskip=6pt} % 段前12磅, 段后6磅
 
 \setlength{\intextsep}{9pt}
 
 \AtBeginEnvironment{figure}{%
-  \def\@floatboxreset{\centering}%
+  \def\@floatboxreset{\centering\linespread{1}\small}%
 }
 
 \AtBeginEnvironment{table}{%
-  \def\@floatboxreset{\centering}%
+  \def\@floatboxreset{\centering\linespread{1}\small}%
 }
 
 \AtBeginEnvironment{tabular}{\small}
+\AtBeginEnvironment{tabular*}{\small}
+% Keep notes at the left margin, independent of the float's centering.
+\newcommand{\floatnote}[1]{%
+  \par\addvspace{6pt}%
+  \begin{minipage}{\linewidth}\linespread{1}\small\noindent 注\quad #1\end{minipage}%
+  \par\addvspace{6pt}}
 
 \newcommand{\chinesecolon}{\char"FF1A}
 \newcommand{\chinesespace}{\char"3000}

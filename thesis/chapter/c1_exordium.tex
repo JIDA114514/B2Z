@@ -64,17 +64,17 @@
   \caption{本文与最接近跨技术广播及时间参考代表工作的特性对照}
   \label{tab:prior-work}
   \setlength{\tabcolsep}{3.5pt}
-  \renewcommand{\arraystretch}{1.18}
-  {\footnotesize
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+  \renewcommand{\arraystretch}{1.34}
+  {\small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}m{2.3cm}>{\raggedright\arraybackslash}m{2.5cm}>{\raggedright\arraybackslash}m{2.4cm}>{\raggedright\arraybackslash}m{3.4cm}>{\raggedright\arraybackslash}m{3.4cm}@{}}
     \toprule
     代表工作 & 射频载体 & 跨技术路线 & 双协议承载与策略 & 时间机制与评价口径 \\
     \midrule
-    BlueBee\citing{jiang2017bluebee} & 2~MHz BLE & PHY 码片仿真 & 数据/传统广播单帧仿真与灯控 & 未设控制内嵌时间参考 \\
+    BlueBee\citing{jiang2017bluebee} & 2~MHz BLE & PHY 码片仿真 & 数据/传统广播单帧仿真与灯控 & 未内嵌控制时间参考 \\
     Brunner 等\citing{brunner2021leveraging} & 商用单终端 & 包级能量突发调度 & 无网关多协议广播控制调度 & 面向即时控制交互 \\
-    WiCast\citing{xia2025wicast}（摘要） & 802.11ax 宽带 & OFDMA 并发合成 & 多协议并行传输 & 聚焦宽带并发吞吐 \\
-    X-Sync\citing{hofmann2021xsync} & 商用 BLE/IEEE & 变长突发与 RSS 搜索 & 专用时钟同步交互流程 & 双向跨设备时钟同步 \\
-    \textbf{本文} & \textbf{2~MHz BLE~5.1 次信道} & \textbf{复用 PHY 码片仿真} & \textbf{单包结构化双控、接入代价量化与发送前策略} & \textbf{开环共享时隙与固定信标（共参考实测与回放）} \\
+    WiCast\citing{xia2025wicast}\newline （摘要） & 802.11ax 宽带 & OFDMA 并发合成 & 多协议并行传输 & 聚焦宽带并发吞吐 \\
+    X-Sync\citing{hofmann2021xsync} & 商用 BLE\newline 与 IEEE 设备 & 变长突发与 RSS 搜索 & 专用时钟同步流程 & 双向跨设备时钟同步 \\
+    \textbf{本文} & \textbf{BLE~5.1 次信道\newline （2~MHz）} & \textbf{复用 PHY 码片仿真} & \textbf{单包结构化双控、接入代价量化与发送前策略} & \textbf{开环共享时隙与固定信标（共参考实测与回放）} \\
     \bottomrule
   \end{tabular}}
 \end{table}

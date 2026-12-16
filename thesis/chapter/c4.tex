@@ -41,20 +41,20 @@
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=\linewidth]{pic/ch4_cost_steps.pdf}
-  \caption{三模式单次提交波形成本随 BLE 扩展长度的变化（曲线取 $z=0$，C 点另标）及 5/6~ms 预算下的离散尝试阶跃}
+  \caption[提交波形成本与预算内尝试次数]{提交波形成本与预算内尝试次数。(a) 单次提交波形随 BLE 扩展长度的变化（曲线取 $z=0$，C 点另标）；(b) 5~ms 与 6~ms 预算下的尝试次数}
   \label{fig:ch4-cost-steps}
 \end{figure}
 
-选取 6~ms（6\,000\,\usec）作为正式同预算无线对照上限，主要基于全负载重发可行性：长记录 B 点五分片 LC 的单次提交波形为 2\,904\,\usec，至少需 $2\times 2\,904=5\,808$\,\usec 才能容纳两次完整尝试，故 6~ms 是能让三种模式在 A、B 两点均进入重发区间（$K\ge 2$，使长负载 LC 具备重发与跨尝试恢复检验空间、同时 JC 与 SC 均达 $K=3$）的最小整毫秒预算。在解析模型中进一步并列相邻的 5~ms（5\,000\,\usec）对照点，是因为该预算在 A、B1 短负载下满足 $3\times 1\,656=4\,968\le 5\,000<4\times 1\,456=5\,824$，使三模式仍停留在相同的 $K=3$ 台阶（而 B 点 LC 退回 $K=1$），从而与 6~ms 形成鲜明的整数阶跃对照。
+正式无线对照将单任务提交波形预算上限定为 6~ms（6\,000\,\usec）。在长记录 B 点，LC 需将一条记录拆成五片，单次提交波形为 2\,904\,\usec，两次完整尝试需要 $2\times 2\,904=5\,808$\,\usec。因此，6~ms 是能让三种模式在 A、B 两点均至少尝试两次的最小整毫秒预算。这样，即使在分片开销最大的 B 点，也能检验 LC 的重发与跨尝试恢复效果。
 
-表~\ref{tab:ch4-budget-grid} 汇总了四个代表工作点的单次成本与 5~ms、6~ms 两种预算下的可容纳尝试数。在 A 和 B1 两点，5~ms 预算均可容纳三次尝试，LC 的总提交波形较短；预算增至 6~ms 时，LC 率先跨过第四次尝试阈值（总提交分别为 5\,824 和 5\,856\,\usec），JC 和 SC 仍保持三次（总提交分别为 4\,944 和 4\,968\,\usec）。在长负载 B 点，同一 6~ms 预算允许 JC 和 SC 各尝试三次，LC 仅能尝试两次。
+图~\ref{fig:ch4-cost-steps}(b) 与表~\ref{tab:ch4-budget-grid} 另列出 5~ms 预算下的模型计算结果，用于说明预算如何改变可容纳的完整尝试次数。在 A 和 B1 两点，三种模式均能尝试三次，因为 $3\times 1\,656=4\,968\le 5\,000<4\times 1\,456=5\,824$。此时 LC 的总提交波形较短。预算增至 6~ms 后，LC 可尝试四次，在 A 和 B1 两点的总提交波形分别为 5\,824 和 5\,856\,\usec。JC 和 SC 仍只能尝试三次，两个工作点的总提交波形分别为 4\,944 和 4\,968\,\usec。
 
 \begin{table}[!htb]
   \centering
-  \caption{四种代表工作点的单次提交波形与固定预算尝试阶跃（单位：\usec）}
+  \caption{单次波形成本与预算内尝试次数（时间单位为 \usec）}
   \label{tab:ch4-budget-grid}
-  {\footnotesize
-  \renewcommand{\arraystretch}{1.15}
+  {\small
+  \renewcommand{\arraystretch}{1.34}
   \setlength{\tabcolsep}{3.5pt}
   \begin{tabular}{@{}lc cc *{4}{w{c}{1.68cm}}@{}}
     \toprule
@@ -68,9 +68,11 @@
     B  & $(26,0)$ & 1\,856（2 / 3） & 2\,904（6） & 2 / 1\,288 & 1 / 2\,096 & 3 / 432    & 2 / 192\\
     \bottomrule
   \end{tabular}
-  \par\smallskip
-  注：$K$ 为预算上限 $Q$ 内可容纳的最大完整尝试次数，$U_m = Q - K C_m$ 为单任务未用波形预算（单位：\usec）。}
+  \floatnote{$K$ 为预算上限 $Q$ 内可容纳的最大完整尝试次数，$U_m = Q - K C_m$ 为单任务未用波形预算。}}
 \end{table}
+
+\FloatBarrier
+在长记录 B 点，分片开销使 LC 在 5~ms 预算下只能尝试一次。即使预算增至 6~ms，LC 也只能尝试两次，比 JC 和 SC 各少一次。
 
 \subsection{无线部分丢包条件、对照矩阵与统计口径}
 
@@ -85,42 +87,47 @@
   \centering
   \caption{本章四个实测批次的硬件配置、任务规模与证据层级汇总}
   \label{tab:ch4-exp-setup}
-  {\footnotesize
-  \renewcommand{\arraystretch}{1.15}
+  {\small
+  \renewcommand{\arraystretch}{1.34}
   \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}m{2.9cm}>{\raggedright\arraybackslash}m{3.5cm}>{\raggedright\arraybackslash}m{4.3cm}>{\raggedright\arraybackslash}m{3.4cm}@{}}
     \toprule
-    实验批次 & 射频条件与接收配置 & 覆盖模式、负载与任务规模 & 证据层级与核心用途\\
+    实验批次 & 射频条件与接收配置 & 模式与任务规模 & 证据层级与核心用途\\
     \midrule
     双侧无线确认性对照（36 轮） & 无线 0.10~m，发射衰减 10~dB，独立晶振双收（4~Msps，LNA/VGA 16/16~dB） & A/B 点 $\times$ JC/SC/LC $\times$ ($K=1$, 6~ms)，3 交替区组 $\times$ 100 项 = 3\,600 项 & 独立时钟双收；量化联合解析、四分类与预算成本翻转\\
-    B 点同载频机制诊断（9 轮） & 同上无线布置；仅 $\mathrm{LC}_{\mathrm{ch3}}$ 在 2410~MHz 发 ch39 白化分片 & B 点 6~ms $\times$ JC/LC/$\mathrm{LC}_{\mathrm{ch3}}$（另做 \texttt{-X} 回放），3 平衡区组 = 900 项 & 独立时钟双收 + 离线回放；比较载频配置与重组规则\\
+    B 点同载频机制诊断（9 轮） & 无线 0.10~m，双收 4~Msps，LNA/VGA 16/16~dB。仅 $\mathrm{LC}_{\mathrm{ch3}}$ 在 2410~MHz 发 ch39 白化分片 & B 点 6~ms $\times$ JC/LC/$\mathrm{LC}_{\mathrm{ch3}}$（另做 \texttt{-X} 回放），3 平衡区组 = 900 项 & 独立时钟双收 + 离线回放；比较载频配置与重组规则\\
     A 点同载频起点离散度对照（6 轮） & 无线 2410~MHz，双 HackRF 10~MHz 共参考 + P28 触发（LNA/VGA 32/20~dB） & JC、SC 各 3 个区组，每轮 25 项、每项 2 次尝试，共 150 项、300 次尝试 & L1 共参考实测；量化 JC 相对 SC 的跨协议起点离散度\\
-    单侧 BLE 接入与受控吞吐（30 轮正式） & 馈线直连，发射衰减 16~dB（先导估算 SIR $+17.5$~dB），LNA/VGA 16/16~dB & 26~B IEEE 任务：独立 BlueBee / BLE 承载 / 完整 JC，双轨道 3 轮资格 + 12 轮扫描 + 15 轮确认 & 馈线直连实测；拆解两级接入波形、板端生成与稳定吞吐\\
+    BLE 接入与受控吞吐（30 轮） & 馈线直连，发射衰减 16~dB（先导估算 SIR $+17.5$~dB），LNA/VGA 16/16~dB & 26~B IEEE 任务：独立 BlueBee / BLE 承载 / 完整 JC，双轨道 3 轮资格 + 12 轮扫描 + 15 轮确认 & 馈线直连实测；拆解两级接入波形、板端生成与稳定吞吐\\
     \bottomrule
   \end{tabular}}
 \end{table}
 
-任务解析率以全部计划任务为分母。同次匹配率以计划尝试数为分母，间距分布仅统计同次尝试中双侧均成功解析的样本。双侧任务按式~\eqref{eq:uc1-match} 直接配对输出双侧成功、仅 BLE 成功、仅 IEEE 成功与双侧失败四类，分别报告首次尝试与计划尝试内联合解析率（在线规则下允许两侧在不同尝试互补成功，而分片 LC 的单条 BLE 记录须在同一次尝试内集齐全部分片）。合并单位成功任务波形成本定义为全部提交波形时长（含重发与残片）除以合并联合解析成功任务数（单轮零成功记 \texttt{N/A}，其提交波形计入合并分子）。同区组配对比较报告三个区组的百分点（pp）差值均值及自由度 $\mathrm{df}=2$（$t_{0.975,2}=4.303$）的 95\% 置信区间（Confidence Interval，CI）；受限于 3 区组小样本 $t$ 近似，置信区间较宽且端点可能超出 $\pm 100$~pp，故同时给出逐区组方向与合并单位成本供工程判别。
+任务解析率以全部计划任务为分母，同次匹配率以计划尝试数为分母。间距仅统计同次尝试中双侧均解析成功的样本。双侧任务按式~\eqref{eq:uc1-match} 配对，分为双侧成功、仅 BLE 成功、仅 IEEE 成功和双侧失败四类，分别报告首次尝试与计划尝试内的联合解析率。在线规则允许两侧跨尝试互补成功，但 LC 的单条 BLE 记录须在同一次尝试内集齐全部分片。合并单位成功成本为全部提交波形时长（含重发与残片）除以联合解析成功任务总数。单轮零成功时成本记为 \texttt{N/A}，该轮提交波形仍计入合并分子。
 
-两批独立时钟无线实验以双侧能否恢复同一任务的命令来评价联合解析能力。按原在线规则，36 轮无线对照中有 2\,730/3\,600 项任务实现联合解析，9 轮诊断中有 627/900 项实现联合解析。本批次实验并没有引入参考时钟和主从机共起点触发机制，所以定时任务相关的解析在第五章讨论。
+配对比较报告三个区组的解析率差值均值（单位为百分点，pp）及 95\% 置信区间（Confidence Interval，CI），取自由度 $\mathrm{df}=2$、$t_{0.975,2}=4.303$。
+
+\FloatBarrier
+仅有三个区组时，$t$ 近似区间较宽，端点可能超出 $\pm 100$~pp，故同时报告各区组的差异方向和合并单位成本。
+
+两批无线实验均采用独立接收时钟。按原在线规则，36 轮无线对照和 9 轮诊断分别有 2\,730/3\,600 和 627/900 项任务实现联合解析。两批实验均未使用共参考和共触发，定时任务的时间条件另见第五章。
 
 \section{双侧同任务无线对照与同载频诊断分析}
 \label{sec:eval-wireless}
 
-全部 36 轮双侧无线确认性实验均通过采集完整性、溢出计数、削波比例与板端发送失败计数检查，后三项记录均为零，结果汇总于表~\ref{tab:p4-main} 与图~\ref{fig:ch4-p4-tradeoff}。本节依次从短负载策略反转、长负载免分片与跨尝试恢复、2410~MHz 同载频五模式分解，以及同频 JC 与 SC 的结构及时间离散度对照四个层面展开分析。
+36 轮无线对照的采集记录均完整，溢出、削波及板端发送失败计数均为零。表~\ref{tab:p4-main} 与图~\ref{fig:ch4-p4-tradeoff} 汇总了联合解析率与单位成功成本。本节先比较短、长记录下的成本与恢复效果，再用 2410~MHz 同载频实验分析分片和起点间距的影响。
 
 \begin{table}[!htb]
   \centering
-  \caption{36 轮无线确认性实验的计划尝试内联合解析与合并单位波形成本（3\,600 项计划任务）}
+  \caption{36 轮无线对照的联合解析与单位成功任务波形成本（3\,600 项）}
   \label{tab:p4-main}
-  {\footnotesize
-  \renewcommand{\arraystretch}{1.15}
+  {\small
+  \renewcommand{\arraystretch}{1.34}
   \setlength{\tabcolsep}{2pt}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc*{3}{w{c}{1.9em}}ccr@{}}
     \toprule
     \multirow{2}{*}{工作点} & \multirow{2}{*}{策略} & \multirow{2}{*}{模式} & \multirow{2}{*}{$K$} & 首次 & \multicolumn{3}{c}{区组（各 100 项）} & 合并 & 均值 $\pm$ SD & \multicolumn{1}{c@{}}{单位成本}\\
     \cmidrule(lr){6-8}
-    & & & & （/300） & 1 & 2 & 3 & （/300） & （\%） & \multicolumn{1}{c@{}}{（\usec/任务）}\\
+    & & & & 成功 & 1 & 2 & 3 & 成功 & /\% & \multicolumn{1}{c@{}}{/(\usec/任务)}\\
     \midrule
     \multirow{6}{*}{A $(0,0)$} & \multirow{3}{*}{单次} & JC & 1 & 205/300 & 63 & 78 & 64 & 205/300 & $68.3\pm \phantom{0}8.4$ & 2\,411.7\\
      &  & SC & 1 & 212/300 & 66 & 81 & 65 & 212/300 & $70.7\pm \phantom{0}9.0$ & 2\,332.1\\
@@ -137,29 +144,35 @@
      & \multirow{4}{*}{6~ms} & JC & 3 & 195/300 & 99 & 100 & 92 & 291/300 & $97.0\pm \phantom{0}4.4$ & 5\,740.2\\
      &  & SC & 3 & 224/300 & 99 & 99 & 99 & 297/300 & $99.0\pm \phantom{0}0.0$ & 5\,624.2\\
      &  & LC$^*$ & 2 & \phantom{0}56/300 & 76 & 0 & 17 & \phantom{0}93/300 & $31.0\pm 39.9$ & 18\,735.5\\
-     &  & LC-X$^*$ & 2 & --- & 94 & 2 & 44 & 140/300 & $46.7\pm 46.1$ & 12\,445.7\\
+     &  & LC-X$^*$ & 2 & & 94 & 2 & 44 & 140/300 & $46.7\pm 46.1$ & 12\,445.7\\
     \bottomrule
   \end{tabular*}
-  \par\smallskip
-  注：标注 $^*$ 的传统广播基线使用 BLE 信道 39（2480~MHz），JC 与 SC 使用次信道 3（2410~MHz）；LC-X 为对归档 B 点 6\,000\,\usec{} LC 轨迹的只读离线跨尝试恢复结果。}
+  \floatnote{标注 $^*$ 的传统广播基线使用 BLE 信道 39（2480~MHz），JC 与 SC 使用次信道 3（2410~MHz）；LC-X 为对归档 B 点 6\,000\,\usec{} LC 轨迹的只读离线跨尝试恢复结果。}}
 \end{table}
+
+\subsection{短记录 A 点的策略相关性与成本排序翻转}
+
+在无需分片的短记录工作点 A $(0,0)$，LC 采用单帧直传（$F=1$），与 JC、SC 适用完全对称的跨尝试匹配规则（在 6\,000\,\usec 上限下，SC 与 LC 各有 3 项任务通过异槽互补恢复）。两种重发策略下的单位成功成本排序如下。
+
+\FloatBarrier
+\begin{enumerate}
+  \item \textbf{单次尝试（$K=1$）下，LC 凭借最短单次波形取得最低单位成本}：三种模式的单次联合解析率点估计接近（JC 68.3\%、SC 70.7\%、LC 68.0\%；$\mathrm{JC}-\mathrm{LC}$ 均值为 $+0.33$~pp，95\% CI $[-29.51,+30.18]$~pp）。由于 LC 省去了主提示与扩展头，单次提交波形仅 1\,456\,\usec（比 JC/SC 少 192\,\usec，即低 11.7\%），其合并单位成功成本低至 2\,141.2\,\usec/任务，分别较 JC（2\,411.7\,\usec/任务）与 SC（2\,332.1\,\usec/任务）降低 \textbf{11.2\%} 和 \textbf{8.2\%}。
+  \item \textbf{6\,000\,\usec 开环预算上限下，离散尝试阶跃导致单位成本排序翻转}：如图~\ref{fig:ch4-p4-tradeoff}(a) 所示，三模式的合并联合解析率均升至 98\% 以上趋近饱和（JC 294/300、SC 299/300、LC 295/300），但 LC 因单次波形略短而按式~\eqref{eq:budget-step} 多排入了第 4 次开环尝试（总提交 1\,747\,200\,\usec，未用预算 52\,800\,\usec），而 JC 与 SC 均执行 3 次尝试（总提交 1\,483\,200\,\usec，未用预算 316\,800\,\usec）。LC 的合并单位成功成本因此升至 5\,922.7\,\usec/任务，JC 与 SC 分别为 5\,044.9 和 4\,960.5\,\usec/任务，较 LC 低 \textbf{14.8\%} 和 \textbf{16.2\%}。
+\end{enumerate}
 
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=\linewidth]{pic/ch4_p4_tradeoff.pdf}
-  \caption{不同封装与重发策略下的联合解析结果及单位成功任务波形成本}
+  \captionsetup{belowskip=0pt}
+  \caption[不同封装与重发策略下的联合解析和波形成本]{不同封装与重发策略下的联合解析和波形成本。(a) 各配置 300 项任务的四类占比与单区组联合解析率；(b) 单位成功任务成本（对数坐标）}
   \label{fig:ch4-p4-tradeoff}
+  \floatnote{B 点 6~ms 预算下，第二区组 LC$^{\dagger}$ 解析 0/100，单位成本无定义。LC-X$^{\ddagger}$ 解析 2/100，成本为 290\,400\,\usec/任务，超出纵轴范围。两点均未绘出。}
 \end{figure}
 
-\subsection{短记录 A 点的策略相关性与成本排序翻转}
+\FloatBarrier
+为解释图~\ref{fig:ch4-p4-tradeoff}(b) 中 A 点的成本排序翻转，本文事后截断 LC 在 6~ms 预算下的实收轨迹，以两侧首次成功尝试编号的较大值判定首次联合解析的次序。保留前 1、2、3、4 次尝试时，累计成功任务数分别为 201、277、290 和 295。第 4 次尝试新增 5 项成功任务（三区组分别新增 1、1、3 项），按全部 300 项计划任务计算，联合解析率提高了 1.67~pp。以前三次尝试为基准，成功任务数相对增加了 1.72\%（$5/290$），提交波形总量却增加了 33.33\%，比同预算的 JC 和 SC 多 17.8\%。
 
-在无需分片的短记录工作点 A $(0,0)$，LC 采用单帧直传（$F=1$），与 JC、SC 适用完全对称的跨尝试匹配规则（在 6\,000\,\usec 上限下，SC 与 LC 各有 3 项任务通过异槽互补恢复）。实验揭示了清晰的\textbf{策略相关成本翻转现象}：
-\begin{enumerate}
-  \item \textbf{单次尝试（$K=1$）下，LC 凭借最短单次波形取得最低单位成本}：三种模式的单次联合解析率点估计接近（JC 68.3\%、SC 70.7\%、LC 68.0\%；$\mathrm{JC}-\mathrm{LC}$ 均值为 $+0.33$~pp，95\% CI $[-29.51,+30.18]$~pp）。由于 LC 省去了主提示与扩展头，单次提交波形仅 1\,456\,\usec（比 JC/SC 少 192\,\usec，即低 11.7\%），其合并单位成功成本低至 2\,141.2\,\usec/任务，分别较 JC（2\,411.7\,\usec/任务）与 SC（2\,332.1\,\usec/任务）降低 \textbf{11.2\%} 和 \textbf{8.2\%}。
-  \item \textbf{6\,000\,\usec 开环预算上限下，离散尝试阶跃导致单位成本排序翻转}：该预算使三模式的合并联合解析率均跃升至 98\% 以上趋近饱和（JC 294/300、SC 299/300、LC 295/300），但 LC 因单次波形略短而按式~\eqref{eq:budget-step} 多排入了第 4 次开环尝试（总提交 1\,747\,200\,\usec，未用预算 52\,800\,\usec），而 JC 与 SC 均执行 3 次尝试（总提交 1\,483\,200\,\usec，未用预算 316\,800\,\usec）。对 LC 原四次尝试轨迹做事后截断，按两侧首次成功尝试编号的较大值统计，按前 1、2、3、4 次尝试截断时，累计联合解析分别为 201、277、290 和 295 项（共 300 项）。第 4 次尝试仅新增 5 项成功任务（三区组分别新增 1、1、3 项，合并提高 1.67~pp），却使 LC 总提交波形较前三次增加 33.3\%，比同预算的 JC 和 SC 多 17.8\%。LC 的合并单位成功成本因此升至 5\,922.7\,\usec/任务，JC 与 SC 分别为 5\,044.9 和 4\,960.5\,\usec/任务，较 LC 低 \textbf{14.8\%} 和 \textbf{16.2\%}。
-\end{enumerate}
-
-A 点的实测结果表明，短记录的单位成功任务波形成本由单次封装开销与重发策略共同决定。单次尝试时，LC 的单位成功成本最低。在 6~ms 开环预算下，LC 较短的单次波形允许多安排一次尝试，但前三次尝试已使联合解析率接近饱和，第四次尝试新增的成功任务不足以抵消额外的波形开销。因此，在固定预算下选择封装方式时，还需比较各方案可容纳的完整尝试次数及额外尝试带来的边际解析收益。
+LC 前三次尝试的联合解析率已接近饱和，第四次尝试的收益不足以抵消波形开销。固定预算下选型时，应同时比较完整尝试次数和重发的边际收益。
 
 \subsection{长记录 B 点的扩展广播免分片承载与离线跨尝试恢复}
 
@@ -171,7 +184,7 @@ A 点的实测结果表明，短记录的单位成功任务波形成本由单次
 \begin{itemize}
   \item \textbf{仅原样借用不变段（第 2、3 片）}：在不做时隙换算、要求第 0/1/4 片同槽的前提下，联合解析由 93/300 升至 116/300（+23 项）；
   \item \textbf{完整时隙重投影（LC-X）}：全批共 145/300 项任务集齐 0--4 全部片号，重投影后 145 条 BLE 记录全部通过实收末片 CRC-16 核验，与有效 IEEE 记录匹配后联合解析进一步升至 \textbf{140/300}（三区组 94/2/44，均值增益 $+15.67$~pp，95\% CI $[-15.79,+47.12]$~pp），合并单位成本由 18\,735.5 降至 \textbf{12\,445.7\,\usec/任务}（降幅 33.6\%）；
-  \item \textbf{剩余差距与分片接收情况}：即便放宽至 LC-X，ch3 JC 在全部三个区组仍高出 $+5/{+}98/{+}48$~pp（均值 $+50.33$~pp，95\% CI $[-65.29,+165.95]$~pp），合并单位成本仍低 53.9\%。特别是第二区组中，IEEE 侧已恢复 98/100 项任务，但 BLE 侧仅收到 1\,000 个计划分片中的 210 片，跨尝试重组也只能恢复少数任务。图~\ref{fig:ch4-p4-tradeoff}(b) 中，LC$^{\dagger}$ 在该区组的联合解析结果为 0/100，单位成功成本无法计算；LC-X$^{\ddagger}$ 恢复了 2/100 项任务，单位成功成本为 290\,400\,\usec/任务，超出纵轴范围。因此图中未绘出这两个区组散点。由于标准 JC（ch3）与 LC（ch39）工作在不同 BLE 载频，上述对比属于配置级结论，下面通过同载频诊断批次进一步比较载频配置。
+  \item \textbf{剩余差距与分片接收情况}：即便放宽至 LC-X，ch3 JC 在全部三个区组仍高出 $+5/{+}98/{+}48$~pp（均值 $+50.33$~pp，95\% CI $[-65.29,+165.95]$~pp），合并单位成本仍低 53.9\%。特别是第二区组中，IEEE 侧已恢复 98/100 项任务，但 BLE 侧仅收到 1\,000 个计划分片中的 210 片，跨尝试重组也只能恢复少数任务。该区组的 LC-X 仅恢复了 2/100 项任务，图~\ref{fig:ch4-p4-tradeoff}(b) 的附注说明了对应的成本。由于标准 JC（ch3）与 LC（ch39）工作在不同 BLE 载频，上述对比属于配置级结论，下面通过同载频诊断批次进一步比较载频配置。
 \end{itemize}
 
 \subsection{B 点九轮 2410~MHz 同载频机制诊断五模式分解}
@@ -180,34 +193,33 @@ A 点的实测结果表明，短记录的单位成功任务波形成本由单次
 
 \begin{table}[!htb]
   \centering
-  \caption{B 点 6\,000\,\usec 上限下独立九轮 2410~MHz 同载频诊断与离线恢复结果（900 项计划任务）}
+  \caption{B 点 6~ms 预算下的九轮载频诊断与离线恢复（900 项）}
   \label{tab:ch3-diag}
-  {\footnotesize
-  \renewcommand{\arraystretch}{1.15}
-  \setlength{\tabcolsep}{1.6pt}
+  {\small
+  \renewcommand{\arraystretch}{1.34}
+  \setlength{\tabcolsep}{1.3pt}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc*{3}{w{c}{1.9em}}crcc@{}}
     \toprule
-    \multirow{2}{*}{模式} & \multirow{2}{*}{信道与规则} & \multirow{2}{*}{$K$} & 首次 & \multicolumn{3}{c}{区组（各 100 项）} & 合并 & \multicolumn{1}{c}{单位成本} & \multicolumn{2}{c@{}}{配对差 $\mathrm{JC}-\text{模式}$（pp）}\\
+    \multirow{2}{*}{模式} & \multirow{2}{*}{信道与规则} & \multirow{2}{*}{$K$} & 首次 & \multicolumn{3}{c}{区组（各 100 项）} & 合并 & \multicolumn{1}{c}{单位成本} & \multicolumn{2}{c@{}}{配对差/pp}\\
     \cmidrule(lr){5-7}\cmidrule(l){10-11}
-    & & & （/300） & 1 & 2 & 3 & （/300） & \multicolumn{1}{c}{（\usec/任务）} & 均值 & 95\% CI\\
+    & & & 成功 & 1 & 2 & 3 & 成功 & \multicolumn{1}{c}{/(\usec/任务)} & 均值 & 95\% CI\\
     \midrule
     LC & ch39 在线 & 2 & \phantom{0}59/300 & 20 & 51 & 26 & \phantom{0}97/300 & 17\,962.9 & $+65.67$ & $[+16.34,+115.00]$\\
-    LC-X & ch39 离线 & 2 & --- & 49 & 77 & 56 & 182/300 & 9\,573.6 & $+37.33$ & $[-7.27,+81.93]$\\
+    LC-X & ch39 离线 & 2 & & 49 & 77 & 56 & 182/300 & 9\,573.6 & $+37.33$ & $[-7.27,+81.93]$\\
     \cmidrule(lr){1-11}
-    $\mathrm{LC}_{\mathrm{ch3}}$ & ch3 诊断在线 & 2 & 164/300 & 90 & 76 & 70 & 236/300 & 7\,383.1 & $+19.33$ & $[-5.67,+44.34]$\\
-    $\mathrm{LC}_{\mathrm{ch3}}$-X & ch3 诊断离线 & 2 & --- & 95 & 89 & 89 & 273/300 & 6\,382.4 & $\phantom{0}+7.00$ & $[-1.61,+15.61]$\\
+    $\mathrm{LC}_{\mathrm{ch3}}$ & ch3 在线 & 2 & 164/300 & 90 & 76 & 70 & 236/300 & 7\,383.1 & $+19.33$ & $[-5.67,+44.34]$\\
+    $\mathrm{LC}_{\mathrm{ch3}}$-X & ch3 离线 & 2 & & 95 & 89 & 89 & 273/300 & 6\,382.4 & $\phantom{0}+7.00$ & $[-1.61,+15.61]$\\
     \cmidrule(lr){1-11}
-    JC & ch3 共包 & 3 & 239/300 & 100 & 94 & 100 & 294/300 & 5\,681.6 & --- & ---\\
+    JC & ch3 共包 & 3 & 239/300 & 100 & 94 & 100 & 294/300 & 5\,681.6 & &\\
     \bottomrule
   \end{tabular*}
-  \par\smallskip
-  注：ch39 对应 2480~MHz，ch3 对应 2410~MHz；单任务未用波形预算为 JC 432\,\usec、两种传统配置各 192\,\usec；三配置 IEEE 侧均解析 300/300。}
+  \floatnote{配对差为 JC 减去对应模式，JC 自身不作比较。两种离线模式不单列首次结果。ch39 对应 2480~MHz，ch3 对应 2410~MHz；单任务未用波形预算为 JC 432\,\usec、两种传统配置各 192\,\usec；三配置 IEEE 侧均解析 300/300。}}
 \end{table}
 
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=\linewidth]{pic/ch4_ch3_diag.pdf}
-  \caption{B 点 6\,000\,\usec 预算下九轮 2410~MHz 同载频诊断的五模式解析率与单位成本分解}
+  \caption[B 点 6~ms 预算下的载频诊断与离线恢复]{B 点 6~ms 预算下的载频诊断与离线恢复。(a) 计划尝试内与首次联合解析率；(b) 单位成功任务成本（每种模式 300 项，斜线柱为离线回放）}
   \label{fig:ch4-ch3-diag}
 \end{figure}
 
@@ -238,10 +250,10 @@ A 点的实测结果表明，短记录的单位成功任务波形成本由单次
 
 \begin{table}[!htb]
   \centering
-  \caption{2410~MHz 同载频 A 点 JC 与 SC 的 L1 跨协议起点间距与离散度三区组对照（单位：\usec）}
+  \caption{A 点 2410~MHz 同载频的 L1 起点间距与离散度（时间单位为 \usec）}
   \label{tab:ch4-jc-sc-gap}
-  {\footnotesize
-  \renewcommand{\arraystretch}{1.15}
+  {\small
+  \renewcommand{\arraystretch}{1.34}
   \setlength{\tabcolsep}{2.5pt}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccrrrr@{}}
     \toprule
@@ -256,14 +268,13 @@ A 点的实测结果表明，短记录的单位成功任务波形成本由单次
      & 3 & 36/50 & 25/25 &  & 2\,175.693 & 209.761 & 327.375 & 2\,041.603--2\,992.353\\
     \bottomrule
   \end{tabular*}
-  \par\smallskip
-  注：两次尝试内任务级联合解析两模式合计均为 74/75；同次匹配尝试合计 JC-A 为 111/150、SC-A 为 118/150。}
+  \floatnote{两次尝试内任务级联合解析两模式合计均为 74/75；同次匹配尝试合计 JC-A 为 111/150、SC-A 为 118/150。}}
 \end{table}
 
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=\linewidth]{pic/ch4_jc_sc_gap.pdf}
-  \caption{2410~MHz 同载频 A 点 SC-A 与 JC-A 的 L1 跨协议起点残差全尺度对比及 JC-A 局部放大}
+  \caption[A 点 2410~MHz 同载频起点间距残差]{A 点 2410~MHz 同载频起点间距残差。(a) SC-A 与 JC-A 的全尺度对照；(b) JC-A 的局部放大（短横线为均值，SD 为标准差）}
   \label{fig:ch4-jc-sc-gap}
 \end{figure}
 
@@ -283,22 +294,21 @@ A 点的实测结果表明，短记录的单位成功任务波形成本由单次
   \centering
   \caption{同 26~B IEEE 任务三组递进的波形、板端生成耗时与速率上界}
   \label{tab:integration-model}
-  {\footnotesize
-  \renewcommand{\arraystretch}{1.15}
+  {\small
+  \renewcommand{\arraystretch}{1.34}
   \setlength{\tabcolsep}{1.5pt}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccccc@{}}
     \toprule
     \multirow{2}{*}{方式} & \multirow{2}{*}{突发数} & 提交波形 & \multicolumn{4}{c}{板端生成耗时中位数} & 模型上界\\
     \cmidrule(lr){4-7}
-    & & （\usec） & 组帧（\usec） & 映射/白化（\usec） & GFSK（\usec） & 总计（ms） & （条/s）\\
+    & & /\usec & 组帧/\usec & 映射与白化/\usec & GFSK/\usec & 总计/ms & /(条/s)\\
     \midrule
     独立 BlueBee & 1 & 1\,088 & 40.0 & \phantom{0}68.0 & 42\,568 & 42.681 & 919.12\\
     BLE 承载 & 2 & 1\,440 & 40.0 & 553.0 & 56\,456 & 57.055 & 694.44\\
     完整 JC & 2 & 1\,648 & 67.0 & 629.0 & 64\,644 & 65.343 & 606.80\\
     \bottomrule
   \end{tabular*}
-  \par\smallskip
-  注：两种扩展广播模式每次任务另含主/次信道本振切换与恢复耗时中位数 811 / 803\,\usec（合计 1.614~ms），独立 BlueBee 无切频开销。}
+  \floatnote{两种扩展广播模式每次任务另含主/次信道本振切换与恢复耗时中位数 811 / 803\,\usec（合计 1.614~ms），独立 BlueBee 无切频开销。}}
 \end{table}
 
 逐层剥离结果清晰量化了两级接入代价：
@@ -314,17 +324,17 @@ A 点的实测结果表明，短记录的单位成功任务波形成本由单次
 
 \begin{table}[!htb]
   \centering
-  \caption{高信干比馈线直连下三组发送方式的最高确认稳定吞吐与相邻失稳边界（每行 300 项确认任务）}
+  \caption{高信干比下的最高确认稳定吞吐与相邻失稳周期（每行 300 项）}
   \label{tab:integration-measured}
-  {\footnotesize
-  \renewcommand{\arraystretch}{1.15}
+  {\small
+  \renewcommand{\arraystretch}{1.34}
   \setlength{\tabcolsep}{2.6pt}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccrrc@{}}
     \toprule
     方式 & 主次偏移 & 确认周期 & 失稳周期 & 确认解析 & \multicolumn{1}{c}{有效吞吐} & \multicolumn{1}{c}{记录速率} & 相对独立\\
-     & （ms） & （ms） & （ms） & （IEEE） & \multicolumn{1}{c}{（条/s）} & \multicolumn{1}{c}{（B/s）} & 降幅\\
+     & /ms & /ms & /ms & （IEEE） & \multicolumn{1}{c}{/(条/s)} & \multicolumn{1}{c}{/(B/s)} & 降幅\\
     \midrule
-    独立 BlueBee & --- & 50 & 45 & 300/300 & 20.00 & 520.00 & 基线\\
+    独立 BlueBee & & 50 & 45 & 300/300 & 20.00 & 520.00 & 基线\\
     \cmidrule(lr){1-8}
     BLE 承载 & \multirow{2}{*}{30} & 95 & 90 & 300/300 & 10.53 & 273.68 & $-47.37\%$\\
     完整 JC &  & 105 & 100 & 300/300 & 9.52 & 247.62 & $-52.38\%$\\
@@ -333,14 +343,13 @@ A 点的实测结果表明，短记录的单位成功任务波形成本由单次
     完整 JC &  & 375 & 370 & 300/300 & 2.67 & 69.33 & $-86.67\%$\\
     \bottomrule
   \end{tabular*}
-  \par\smallskip
-  注：全部 15 轮确认轮次实现 1\,500/1\,500 IEEE 满解码，6 轮 JC 确认轮次实现 600/600 双侧联合解析；本批固定 $z=0$，表中 B/s 计入 26~B 完整 IEEE 记录，应用扩展净荷速率为 0~bit/s。}
+  \floatnote{全部 15 轮确认轮次实现 1\,500/1\,500 IEEE 满解码，6 轮 JC 确认轮次实现 600/600 双侧联合解析；本批固定 $z=0$，表中 B/s 计入 26~B 完整 IEEE 记录，应用扩展净荷速率为 0~bit/s。}}
 \end{table}
 
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=\linewidth]{pic/ch4_m2_throughput.pdf}
-  \caption{高信干比条件下的有效吞吐与发送时隙时间分配}
+  \caption[高信干比下的吞吐与时隙分配]{高信干比下的吞吐与时隙分配。(a) 最高确认稳定吞吐率；(b) 发送时隙内的时间分配示意}
   \label{fig:ch4-m2-throughput}
 \end{figure}
 
@@ -360,7 +369,7 @@ A 点的实测结果表明，短记录的单位成功任务波形成本由单次
 \section{负载分片阈值与预算阶跃的工程选型边界}
 \label{sec:eval-boundary}
 
-综合式~\eqref{eq:cost-jc}--\eqref{eq:budget-step} 的解析模型、\ref{chap:protocol}有线 B1 边界验证以及本章双侧无线与单侧递进实测，可以将单发送机异构广播的封装选型收束为三条清晰可计算的工程判据（表~\ref{tab:ch4-selection-rules}），选型时先检查槽内调度与预算可行性，再筛选命令解析率和所需时间条件达标的方案，最后比较单位成功成本。以下判据作为\ref{chap:policy}固定发送前查表策略的定量依据：
+综合式~\eqref{eq:cost-jc}--\eqref{eq:budget-step} 的解析模型、\ref{chap:protocol}有线 B1 边界验证以及本章双侧无线与单侧递进实测，可以将单发送机异构广播的封装选型收束为三条可计算的工程判据，选型时先检查槽内调度与预算可行性，再筛选命令解析率和所需时间条件达标的方案，最后比较单位成功成本。以下判据作为\ref{chap:policy}固定发送前查表策略的定量依据：
 
 \begin{enumerate}
   \item \textbf{27~B / 28~B 负载分片临界线（$b\le 1$ vs. $b\ge 2$）}：有线 B1 点 $(1,0)$ 已实测验证 27~B 传统广播直传入口的边界正确性（10/10）。只要 $b\le 1$，LC 单次波形始终比 JC/SC 省 192\,\usec；一旦 BLE 扩展字节达到 2~B（如 C 点 28~B 拆 3 片、B 点 52~B 拆 5 片），LC 的单次波形成本与突发数立即跃升至远高于扩展广播，且 B 点无线实测表明同槽集齐五片的要求进一步限制了 LC 的任务恢复。因此，\textbf{在本文 UC1 工作域内，凡 $b\ge 2$ 的长记录业务均应优先选用免分片的扩展广播封装（JC 或 SC），以规避传统广播分片悬崖}。
@@ -368,19 +377,21 @@ A 点的实测结果表明，短记录的单位成功任务波形成本由单次
   \item \textbf{同频 JC 与 SC 的时效功能分界}：在同为 2410~MHz 扩展广播的选型中，若业务为\textbf{无跨协议时间对齐要求的即时控制}，SC 可提供与 JC 相同的免分片容量并在 A、B 两点的 6~ms 预算下呈现略低的合并单位成本；若业务为\textbf{需要亚微秒级包内对齐离散度的定时控制}（或需要单次连续次信道波形以压缩突发数），则在本文比较的三种方案中应优先选择 JC。A 点实测间距轮内标准差由 209.8--341.4\,\usec 收窄至 0.153--0.174\,\usec。
 \end{enumerate}
 
+表~\ref{tab:ch4-selection-rules} 按负载与时效要求汇总各模式的适用条件。
+
 \begin{table}[!htb]
   \centering
-  \caption{面向单发送机双协议协同控制的封装模式工程选型边界总表}
+  \caption{单发送机双协议协同控制的封装选型边界}
   \label{tab:ch4-selection-rules}
-  {\footnotesize
-  \renewcommand{\arraystretch}{1.15}
+  {\small
+  \renewcommand{\arraystretch}{1.34}
   \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}m{3.0cm}>{\raggedright\arraybackslash}m{2.9cm}>{\raggedright\arraybackslash}m{2.3cm}>{\raggedright\arraybackslash}m{6.0cm}@{}}
     \toprule
-    业务负载与预算特征 & 时效与参考需求 & 推荐模式 & 定量判据与实证支撑\\
+    负载与预算 & 时效与参考需求 & 推荐模式 & 定量判据与实证支撑\\
     \midrule
     短记录（$b\le 1$），单次尝试或等 $K$ 预算（如 $z=0$ 下 5~ms，或 $2\le z\le 6$ 下 6~ms） & 即时控制（无跨协议时间对齐） & LC（直传） & 单帧直传无需分片，单次波形恒少 192\,\usec；$K=1$ 时 A 点无线实测合并单位成本最低（2\,141.2\,\usec/任务）\\
-    短记录（$b\le 1$），开环预算触发 LC 多发 1 次且 3 次已近饱和（如 $z\le 1$ 下 6~ms） & 即时控制（无跨协议时间对齐） & SC（或 JC） & A 点 LC 第四次尝试使 300 项任务中新增 5 项成功；SC/JC 单位成本较 LC 低 16.2\% / 14.8\%\\
+    短记录（$b\le 1$），LC 可多发 1 次且 3 次已近饱和（如 $z\le 1$ 下 6~ms） & 即时控制（无跨协议时间对齐） & SC（或 JC） & A 点 LC 第四次尝试使 300 项任务中新增 5 项成功；SC/JC 单位成本较 LC 低 16.2\% / 14.8\%\\
     长记录（$b\ge 2$），预算可容纳完整尝试 & 即时控制（无跨协议时间对齐） & SC（或 JC） & C、B 点免分片承载（1\,856 对 2\,344--2\,904\,\usec），规避 3--5 片重组脆弱性；B 点同载频下 JC 单位成本仍较诊断五片低 23.0\%\\
     任意负载（$b+4z\le 26$），支持 2410~MHz 共包 & 定时控制（需低起点间距离散度） & \textbf{JC（共包）} & 包内名义间距为 $(400+8b)$\,\usec，A 点 L1 实测间距标准差收窄超三个量级（0.153--0.174 对 209.8--341.4\,\usec）；A 点相对 BLE 承载的确认速率降幅为 1.3\%--9.5\% \\
     \bottomrule
@@ -392,7 +403,7 @@ A 点的实测结果表明，短记录的单位成功任务波形成本由单次
 
 本章通过解析建模、36 轮无线确认性对照、9 轮同载频机制诊断、6 轮 L1 共参考起点间距对照及 30 轮高信干比单侧递进实验，系统分析了单发送机双协议共包的集成代价、通信性能与工程选型边界，主要结论如下。
 \begin{enumerate}
-  \item \textbf{负载长度与重发策略共同决定封装方案的成本优势。}在短记录 A 点，传统广播 LC 的单次提交波形最短，单次尝试时的单位成功成本最低。对 6~ms 预算下 LC 的实收轨迹进行截断分析发现，相较于前三次尝试，加入第四次尝试后，联合解析成功任务数仅增加 1.72\%，提交波形总量却增加了 33.33\%。在该预算下，JC 与 SC 的单位成功成本分别比 LC 低 14.8\% 和 16.2\%。在长记录 B 点，即使将传统广播分片移至与 JC 相同的载频并允许离线跨尝试恢复，JC 的单位成功成本仍低 11.0\%。因此，选择封装方式时需同时考虑分片开销、预算可容纳的完整尝试次数及额外尝试的边际收益。
+  \item \textbf{负载长度与重发策略共同决定封装方案的成本优势。}在短记录 A 点，传统广播 LC 的单次提交波形最短，单次尝试时的单位成功成本最低。对 6~ms 预算下 LC 的实收轨迹进行截断分析发现，以前三次尝试为基准，加入第四次尝试后，联合解析成功任务数仅增加了 1.72\%，提交波形总量却增加了 33.33\%。在该预算下，JC 与 SC 的单位成功成本分别比 LC 低 14.8\% 和 16.2\%。在长记录 B 点，即使将传统广播分片移至与 JC 相同的载频并允许离线跨尝试恢复，JC 的单位成功成本仍低 11.0\%。因此，选择封装方式时需同时考虑分片开销、预算可容纳的完整尝试次数及额外尝试的边际收益。
 
   \item \textbf{共包的主要收益体现在跨协议起点间距的稳定性。}在相同载频与单次提交波形成本下，JC 将 SC 的三次突发合并为两次。单次尝试时，A、B 两点均观察到 BLE 侧解析率下降、IEEE 侧解析率上升，联合解析率未呈现稳定的提升趋势。JC 将两个协议的起点固定在同一连续波形中。A 点 L1 共参考实测表明，起点间距的轮内标准差由 SC 的 209.761--341.363\,\usec 收窄至 JC 的 0.153--0.174\,\usec，降低超过三个数量级。
 

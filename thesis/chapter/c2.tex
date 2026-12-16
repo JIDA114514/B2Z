@@ -71,9 +71,9 @@ BLE 在 2400--2483.5~MHz 频段内以 2~MHz 为间隔划分出 40 个射频信�
   \caption{BLE~5.1 传统无连接广播与扩展广播核心参数对照（LE~1M PHY）}
   \label{tab:ch2-ble-compare}
   \setlength{\tabcolsep}{4pt}
-  \renewcommand{\arraystretch}{1.15}
-  {\footnotesize
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+  \renewcommand{\arraystretch}{1.34}
+  {\small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}m{3.0cm}>{\raggedright\arraybackslash}m{5.2cm}>{\raggedright\arraybackslash}m{5.8cm}@{}}
     \toprule
     对比维度 & 传统无连接广播（\texttt{ADV\_NONCONN\_IND}） & 扩展广播（\texttt{ADV\_EXT\_IND} + \texttt{AUX\_ADV\_IND}） \\
     \midrule
@@ -81,7 +81,7 @@ BLE 在 2400--2483.5~MHz 频段内以 2~MHz 为间隔划分出 40 个射频信�
     单 PDU 载荷上限 & 37~B（含 6~B \texttt{AdvA} 与至多 31~B \texttt{AdvData}） & 次信道高达 255~B（含长度与模式、扩展头及 \texttt{AdvData}） \\
     外层固定开销（本文配置） & 单帧 20~B（160\,\usec），单帧记录上限 27~B & 主信道 17~B（136\,\usec）；次信道外层 10~B 与载荷内前 10~B \\
     长记录承载方式 & 超过 27~B 需拆分为多帧分片，重复付出外层开销 & 单次信道帧即可直接承载 52~B BLE 记录及跨技术映射区 \\
-    能否在 2410~MHz 合规发射 & 2410~MHz 不属于三个主广播频点 & 次信道 3 为 2410~MHz，与 IEEE~802.15.4 信道 12 中心频率相同 \\
+    2410~MHz 发射条件 & 2410~MHz 不属于三个主广播频点 & 次信道 3 为 2410~MHz，与 IEEE~802.15.4 信道 12 中心频率相同 \\
     \bottomrule
   \end{tabular}}
 \end{table}
@@ -163,9 +163,9 @@ IEEE~802.15.4 是低功耗无线个人区域网络（如 Zigbee、Thread 等协�
   \caption{IEEE~802.15.4 2.4~GHz 物理层与 BLE~LE~1M 物理层核心参数对照}
   \label{tab:ch2-ieee-params}
   \setlength{\tabcolsep}{4pt}
-  \renewcommand{\arraystretch}{1.15}
-  {\footnotesize
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+  \renewcommand{\arraystretch}{1.34}
+  {\small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}m{3.5cm}>{\raggedright\arraybackslash}m{5.3cm}>{\raggedright\arraybackslash}m{5.2cm}@{}}
     \toprule
     参数维度 & IEEE~802.15.4（2.4~GHz O-QPSK PHY） & BLE~5.1（LE~1M PHY） \\
     \midrule
@@ -268,9 +268,11 @@ BlueBee 在符号一级选择映射码\citing{jiang2017bluebee}。为核算固�
 
 按时钟与触发方式，本论文涉及的实机录制明确区分为两类配置：早期历史批次采用两台 HackRF 各自独立晶振自由运行录制；本文新增的时间参考与共参考对照批次（对应下文 L1 证据层级）则在两台 HackRF 之间建立硬件同步通路（见图~\ref{fig:platform-setup}(b)）：由 IEEE 接收机作为\textbf{主机}经 SMA 同轴线通过 \texttt{CLKOUT} 向 BLE 接收机（\textbf{从机}）的 \texttt{CLKIN} 端口提供 10~MHz 共享参考时钟（并实现双机共地），同时拆机通过杜邦线将主机 \texttt{P28 Pin 15}（触发输出）连至从机 \texttt{P28 Pin 16}（触发输入）。每轮双收前，主机预检程序自动开启主机 10~MHz 输出并检查从机 Si5351C 时钟芯片状态寄存器，确认外部时钟已检测且锁相环 B（\texttt{PLL B}）成功锁定后，先以 \texttt{-H} 硬件触发模式挂起从机，再启动主机采集以同步触发双端录盘。由于当前 HackRF 工具链未向用户空间暴露独立的 USB 丢样计数器，采集完整性通过核对实录文件字节数与计划采样总数是否一致、进程退出码以及 8 位量化幅值端点（削波）计数来审计，并在后续章节如实披露这一监测边界。
 
+采集落盘的原始双路 IQ 流进入主机软件处理框架，如图~\ref{fig:ch2-rx-sw-arch} 所示。
+
 \input{pic/ch2_rx_sw_arch}
 
-采集落盘的原始双路 IQ 流进入主机软件处理框架，如图~\ref{fig:ch2-rx-sw-arch} 所示。整个接收流水线严格遵守\textbf{“先本侧独立解码校验，再跨链匹配与时间投影”}原则——两条解码链在物理层与链路层完全隔离，确定性测试载荷仅作事后核验，绝不用于跨链修补或重构另一侧漏收的数据包：
+整个接收流水线严格遵守\textbf{“先本侧独立解码校验，再跨链匹配与时间投影”}原则——两条解码链在物理层与链路层完全隔离，确定性测试载荷仅作事后核验，绝不用于跨链修补或重构另一侧漏收的数据包：
 \begin{itemize}
   \item \textbf{IEEE~802.15.4 标准软件接收链}。连续读入 4~Msps 基带样本后，先经 1~kHz 一阶高通滤波器消除 HackRF 直流与本振泄漏，再经 1.3~MHz 通道低通滤波抑噪；随后按第~\ref{sec:ch2-bluebee}~节式~\eqref{eq:bluebee-phasediff} 对复基带采样做共轭差分鉴相，以 2~Mchip/s 节拍提取相位方向判决；接着搜索 4 字节全零前导码与 \texttt{0xA7} 帧起始定界符完成帧同步，将每组 32 个判决与对应解调方式的符号模板比较，选出匹配度最高的符号；最后按 \texttt{PHR} 截取 \texttt{PSDU} 并校验 2 字节 CRC-16 \texttt{FCS}，仅对通过物理层校验的帧进一步解析 \texttt{UC1} 记录并核验应用 CRC-16。
   \item \textbf{BLE~5.1 软件接收链}。同样先经 1~kHz 去直流与 850~kHz 信道低通滤波，抽取至 2~Msps（每 BLE 比特 2 样点）；通过前导码与广播接入地址（\texttt{0x8E89BED6}）相关搜索捕获候选帧起点，并对单帧估计与补偿载波频偏；经 GFSK 差分鉴频与符号定时判决得到链路层比特流后，按逻辑信道号去白化并重新校验 3 字节 BLE \texttt{CRC-24}；校验通过后解析 \texttt{AUX\_ADV\_IND} 或传统广播 PDU 及 AD 结构（长记录传统基线另经 C3 槽隔离重组器还原完整记录），最后核验 \texttt{UC1} 应用 CRC-16。
@@ -293,17 +295,17 @@ BlueBee 在符号一级选择映射码\citing{jiang2017bluebee}。为核算固�
 
 \begin{table}[!htb]
   \centering
-  \caption{双 HackRF One 共参考（10~MHz + P28 触发）台架校准条件与留出残差汇总（4~Msps）}
+  \caption{双 HackRF One 台架校准与留出检验（4~Msps）}
   \label{tab:ch2-l1-calib}
   \setlength{\tabcolsep}{3.5pt}
-  \renewcommand{\arraystretch}{1.15}
-  {\footnotesize
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+  \renewcommand{\arraystretch}{1.34}
+  {\small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}m{2.9cm}>{\raggedright\arraybackslash}m{3.1cm}>{\raggedright\arraybackslash}m{3.9cm}>{\raggedright\arraybackslash}m{4.3cm}@{}}
     \toprule
-    标定阶段与配置 & 频点与接收模式 & 拟合偏置 / 重复性指标 & 独立留出检验 / 样本范围 \\
+    标定阶段与配置 & 频点与接收模式 & 偏置与重复性 & 检验结果与样本范围 \\
     \midrule
     底层初校：宽带双脉冲回环（5 轮） & 2410~MHz，主发从收（0.75~s 间隔） & 首脉冲轮间标准差 0.0665\,\usec，峰峰值 0.1591\,\usec & 0.75~s 最大表观漂移 0.021\,\usec（0.0285~ppm），5/5 轮满样 \\
-    底层初校：同源环境突发双收（5 轮） & 2480~MHz，双收并行（LNA/VGA 32/32） & 5 轮中位偏置均值 $-0.009$\,\usec，轮间标准差 0.0822\,\usec & 共匹配 55 个突发，单次估计范围 $-0.285$ 至 $+0.108$\,\usec \\
+    同源环境突发双收初校（5 轮） & 2480~MHz，双收并行（LNA/VGA 32/32） & 5 轮中位偏置均值 $-0.009$\,\usec，轮间标准差 0.0822\,\usec & 共匹配 55 个突发，单次估计范围 $-0.285$ 至 $+0.108$\,\usec \\
     时间间距批次正式两步校准（无线 R1） & 2410~MHz，双收并行（LNA/VGA 32/20） & 拟合 $\Delta t_{\mathrm{HW}}=-0.103$\,\usec，$\Delta t_{\mathrm{DEC}}=0$\,\usec & 留出轮硬件（38 观测）与解码（39 观测）绝对残差 P95 为 0.127 / 0.250\,\usec \\
     稀疏信标批次正式两步重校（重校无线条件） & 2410~MHz，双收并行（LNA/VGA 32/20） & 拟合 $\Delta t_{\mathrm{HW}}=-0.001$\,\usec，$\Delta t_{\mathrm{DEC}}=0$\,\usec & 留出轮硬件（47 观测）与解码（49 观测）绝对残差 P95 为 0.069 / 0.250\,\usec \\
     \bottomrule

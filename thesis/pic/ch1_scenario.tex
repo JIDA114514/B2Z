@@ -1,48 +1,26 @@
 \begin{figure}[htbp]
   \centering
-  \begin{tikzpicture}[thesis diagram,
-    box/.style={draw=figInk!80, rounded corners=2pt, align=center, inner sep=4pt, font=\footnotesize},
-    seg/.style={draw=figInk!80, minimum height=7.8mm, align=center, inner sep=1.5pt, font=\scriptsize},
-    arr/.style={-{Stealth[length=1.8mm]}, semithick, figInk!85}
-  ]
-    % Left: Single SDR / BLE 5 controller (x: -1.35 .. 1.35)
-    \node[box, draw=figInk, fill=figInk, text=white, minimum width=27mm, minimum height=23mm] (ctrl) at (0,0)
-      {\textbf{单射频控制器}\\(SDR 发送平台)\\[2pt]2~MHz BLE 射频\\开环周期时隙调度};
-
-    % Center: Single AUX_ADV_IND co-packed frame (x: 2.85 .. 9.05, y: -1.35 .. 1.35)
-    \node[draw=figInk!65, dashed, rounded corners=3pt, fill=figInk!2,
-          minimum width=62mm, minimum height=30mm] (pktbox) at (5.95,-0.15) {};
-    \node[font=\scriptsize\bfseries, anchor=north] at (5.95,1.25)
-      {单个次信道 \texttt{AUX\_ADV\_IND}（2410~MHz）};
-
-    % Three flush segments inside pktbox: [3.05..4.05], [4.05..5.85], [5.85..8.85]
-    \node[seg, fill=figInk!10, minimum width=10mm] (hdr) at (3.55,0.12) {BLE\\头};
-    \node[seg, fill=figBLE!18, minimum width=18mm] (bleRec) at (4.95,0.12) {BLE 命令\\+ 时间参考};
-    \node[seg, fill=figIEEE!21, minimum width=30mm] (ieeeRec) at (7.35,0.12) {跨技术映射区\\(IEEE 命令 + 时间参考)};
-
-    % Show the two reference points of the modeled marker interval.
-    \coordinate (offsetLevel) at (0,-0.76);
-    \draw[thin] (hdr.south west) -- (hdr.west |- offsetLevel);
-    \draw[thin] (ieeeRec.south west) -- (ieeeRec.west |- offsetLevel);
-    \draw[<->, thin] (hdr.west |- offsetLevel) --
-      node[above, font=\scriptsize] {$(400+8b)\,\usec$}
-      (ieeeRec.west |- offsetLevel);
-    \node[font=\scriptsize, align=left, anchor=north west]
-      at (hdr.west |- offsetLevel) {BLE 次信道\\前导码起点};
-    \node[font=\scriptsize, align=left, anchor=north west]
-      at (ieeeRec.west |- offsetLevel) {IEEE 映射区\\参考标记};
-
-    % Right top & bottom: dual-protocol node groups (x: 9.75 .. 13.15)
-    \node[box, draw=figBLE, fill=figBLE!16, minimum width=34mm, minimum height=11.5mm] (bleNode) at (11.45,0.92)
-      {\textbf{BLE 应用侧}\\智能灯具 / 电子价签};
-    \node[box, draw=figIEEE, fill=figIEEE!18, minimum width=34mm, minimum height=11.5mm] (ieeeNode) at (11.45,-0.92)
-      {\textbf{IEEE 802.15.4 应用侧}\\传感模块 / 继电器开关};
-
-    % Connections
-    \draw[arr] (ctrl.east) -- node[above=1pt, font=\scriptsize] {单次} node[below=1pt, font=\scriptsize] {次信道} (pktbox.west);
-    \draw[arr] (pktbox.east) -- ++(0.35,0) |- (bleNode.west);
-    \draw[arr] (pktbox.east) -- ++(0.35,0) |- (ieeeNode.west);
+  \begin{tikzpicture}[thesis diagram]
+    \node[diagram box=figInk,fill=figInk,text=white,minimum width=28mm,minimum height=22mm]
+      (tx) at (1.4,0) {\textbf{单射频控制器}\\SDR 发送平台\\开环周期调度};
+    \draw[dashed,rounded corners=2pt] (3.5,-1.95) rectangle (10.2,1.95);
+    \node at (6.85,1.51) {单个 AUX\_ADV\_IND（2410~MHz）};
+    \node[packet=figSlate,minimum width=10mm] at (3.75,.52) {BLE\\包头};
+    \node[packet=figBLE,minimum width=23mm] at (4.75,.52) {BLE 命令\\与时间参考};
+    \node[packet=figIEEE,minimum width=29mm] at (7.05,.52) {IEEE 命令\\与时间参考};
+    \draw[|<->|] (3.75,-.76) -- node[above] {$(400+8b)$\,\usec} (7.05,-.76);
+    \foreach \x/\name in {3.75/BLE,7.05/IEEE}{
+      \draw (\x,-.03) -- (\x,-.76);
+      \node[anchor=north west,align=left] at (\x,-.8) {\name\\前导码起点};
+    }
+    \node[diagram box=figBLE,minimum width=36mm, minimum height=14mm] (ble)
+      at (12.8,1) {\textbf{BLE 应用侧}\\灯具、电子价签};
+    \node[diagram box=figIEEE,minimum width=36mm,minimum height=14mm] (ieee)
+      at (12.8,-1) {\textbf{IEEE 802.15.4 应用侧}\\传感器、继电器};
+    \draw[link] (tx) -- (3.5,0);
+    \draw[link] (10.2,0) -- (10.6,0) |- (ble.west);
+    \draw[link] (10.6,0) |- (ieee.west);
   \end{tikzpicture}
-  \caption{共址智能空间应用场景与双协议共包结构示意图}
+  \caption{共址智能空间中的双协议共包控制}
   \label{fig:ch1-scenario}
 \end{figure}

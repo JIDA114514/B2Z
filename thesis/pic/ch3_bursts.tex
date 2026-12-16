@@ -1,11 +1,11 @@
 \begin{figure}[htbp]
   \centering
-  \begin{tikzpicture}[thesis diagram,font=\scriptsize,
-    burst/.style={draw=#1,fill=#1!18,rounded corners=1pt,minimum height=5.2mm,inner sep=1pt,anchor=west}]
+  \begin{tikzpicture}[thesis diagram,font=\small,
+    burst/.style={draw=#1,fill=#1!18,rounded corners=1pt,minimum height=5.5mm,inner sep=1pt,anchor=west}]
     \draw[-{Stealth},semithick] (1.5,0) -- (14.15,0) node[above left] {发送次序};
     \foreach \point/\y/\count in {A/-.52/1,B1/-2.62/1,C/-4.72/3,B/-6.82/5}{
       \begin{scope}[shift={(0,\y)}]
-        \node[font=\footnotesize\bfseries] at (.32,-.64) {\point};
+        \node[font=\small\bfseries] at (.32,-.64) {\point};
         \foreach \mode/\v in {JC/0,SC/-.64,LC/-1.28}{
           \node at (1.12,\v) {\mode};
         }
@@ -14,7 +14,7 @@
         }
         \node[burst=figBLE,minimum width=79mm] at (3.53,0) {共包次信道（BLE 记录与 IEEE 映射区）};
         \node[burst=figBLE,minimum width=37mm] at (3.53,-.64) {BLE 次信道};
-        \node[burst=figIEEE,minimum width=39mm] at (7.53,-.64) {独立 IEEE 波形};
+        \node[burst=figIEEE,minimum width=39mm] at (7.53,-.64) {独立 IEEE 帧};
         \ifnum\count=1
           \node[burst=figBLE,minimum width=37mm] at (1.7,-1.28) {传统广播直传};
           \def\startIEEE{5.7}
@@ -24,7 +24,7 @@
           }
           \pgfmathsetmacro{\startIEEE}{1.7+1.5*\count}
         \fi
-        \node[burst=figIEEE,minimum width=30mm] at (\startIEEE,-1.28) {独立 IEEE 波形};
+        \node[burst=figIEEE,minimum width=30mm] at (\startIEEE,-1.28) {独立 IEEE 帧};
         \node at (13.43,0) {2 突发};
         \node at (13.43,-.64) {3 突发};
         \node at (13.43,-1.28) {\the\numexpr\count+1\relax{} 突发};
@@ -32,6 +32,6 @@
     }
     \foreach \y in {-2.21,-4.31,-6.41} \draw[figInk!27] (0,\y) -- (14.35,\y);
   \end{tikzpicture}
-  \caption{四种负载下各模式的突发次序（非时间比例，B1 的 JC/SC 为推算）}
+  \caption[四种负载下各模式的突发次序]{四种负载下各模式的突发次序（非时间比例，B1 的 JC/SC 为推算）}
   \label{fig:uc1-bursts}
 \end{figure}

@@ -6,7 +6,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
+from thesis_plot_style import use_thesis_fonts
 
 thesis = Path(__file__).resolve().parents[1]
 source = (thesis.parent / "python/experiments/phase4_m4_20261208"
@@ -14,21 +14,19 @@ source = (thesis.parent / "python/experiments/phase4_m4_20261208"
 with source.open(encoding="utf-8", newline="") as stream:
     rows = list(csv.DictReader(stream))
 tasks = [int(row["command_id"]) for row in rows]
-font = thesis / "fzhei.ttf"
-font_manager.fontManager.addfont(str(font))
+use_thesis_fonts()
 ink = "#243B53"
 plt.rcParams.update({
-    "font.family": font_manager.FontProperties(fname=font).get_name(),
-    "font.size": 9, "pdf.fonttype": 42, "axes.unicode_minus": False,
     "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": ink,
     "text.color": ink, "axes.labelcolor": ink, "xtick.color": ink, "ytick.color": ink,
 })
-fig, axes = plt.subplots(3, 1, sharex=True, figsize=(150 / 25.4, 100 / 25.4),
+fig, axes = plt.subplots(3, 1, sharex=True, figsize=(150 / 25.4, 125 / 25.4),
                          height_ratios=[2, 3, 1.4], layout="constrained")
 age, error, outcome = axes
 masked = [int(row["command_id"]) for row in rows
           if set(json.loads(row["scoped_phase"]).values()) == {"masked"}]
-for ax in axes:
+for ax, panel in zip(axes, "abc"):
+    ax.set_title(f"({panel})", loc="left")
     ax.set_xlim(.5, len(tasks) + .5)
     ax.set_xticks(tasks)
     ax.grid(axis="y", color="#D6DEE7", linewidth=.5)
@@ -47,11 +45,11 @@ for side, name, color, marker, line in [
 cross = [float(row["cross_difference_us"]) if row["cross_difference_us"] else None
          for row in rows]
 error.plot(tasks, cross, "s:", color=ink, markersize=3, label="IEEE 减 BLE")
-age.set_ylabel("更新年龄（s）")
+age.set_ylabel("更新年龄/s")
 age.set_ylim(0, 54)
 age.set_yticks([0, 20, 40])
 age.text(6.5, 43, "遮蔽", ha="center")
-error.set_ylabel("误差或差值（μs）")
+error.set_ylabel("误差或差值/μs")
 error.set_ylim(-610, 810)
 error.set_yticks([-500, 0, 500])
 for idx, bound in enumerate([-500, 500]):
@@ -59,7 +57,7 @@ for idx, bound in enumerate([-500, 500]):
                   label="±500 μs 容差" if idx == 0 else None)
 handles, labels = error.get_legend_handles_labels()
 fig.legend(handles, labels, loc="outside upper center", ncol=4,
-           frameon=False, fontsize=8.2, columnspacing=1.3, handlelength=2.1)
+           frameon=False, columnspacing=1.3, handlelength=2.1)
 statuses = [("rejected", "拒绝", "#CC554E", "x"), ("unknown_truth", "放行待核", "#A3550D", "D"),
             ("usable", "确认可用", "#169B88", "o")]
 for level, (status, label, color, marker) in enumerate(statuses):

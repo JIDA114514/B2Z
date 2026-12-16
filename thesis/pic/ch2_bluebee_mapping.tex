@@ -15,6 +15,23 @@
           \draw[link,\tone] (0,0)--(\angle:.96);
         \draw[link,\tone,thick] (0:.62) arc (0:\first:.62);
         \draw[link,\tone,thick] (\first:.83) arc (\first:\last:.83);
+        % The three instants delimit two chip periods. A reversal returns to the initial phase.
+        \begin{scope}[text=\tone Text,every node/.style={inner sep=0pt}]
+          \ifnum\last=0
+            \node at (1.44,-.36) {$T_1,T_3$};
+          \else
+            \node at (1.18,-.27) {$T_1$};
+          \fi
+          \ifnum\first=45
+            \node at (1.02,.82) {$T_2$};
+            \node at (.42,1.09) {$T_3$};
+          \else
+            \node at (.42,1.09) {$T_2$};
+            \ifnum\last=180
+              \node at (-1.18,-.27) {$T_3$};
+            \fi
+          \fi
+        \end{scope}
         \node at (0,-1.53) {方向判决 \result};
       \end{scope}
     }
@@ -34,6 +51,6 @@
     \node at (7.2,-8.42) {16 对中有 8 对完全一致，另 8 对各相差 1 个码片};
     \node at (7.2,-9.03) {每 4 比特映射为 16 比特，映射区长度为原始帧的 4 倍};
   \end{tikzpicture}
-  \caption[BlueBee 的相位方向判决与查表映射]{BlueBee 的相位方向判决与查表映射。(a) 两个半比特窗口内的理想相移；(b) 符号 0x0 的码片对和 BLE 比特}
+  \caption[BlueBee 的相位方向判决与查表映射]{BlueBee 的相位方向判决与查表映射。(a) 一个 BLE 比特内的理想相移（两个 0.5\,\usec{} 码片周期）；(b) 符号 0x0 的码片对和 BLE 比特}
   \label{fig:ch2-bluebee-mapping}
 \end{figure}

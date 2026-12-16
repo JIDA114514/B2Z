@@ -1,0 +1,100 @@
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[thesis diagram, font=\small,
+    stepbox/.style={draw=#1, fill=#1!16, rounded corners=2pt, align=center,
+      minimum height=11mm, inner sep=2pt},
+    flow/.style={-{Stealth[length=1.7mm]}, semithick, figInk!88},
+    slotbar/.style={draw=#1!88!black, fill=#1!24, rounded corners=0.8pt}]
+
+    % Panel (a): Pre-TX fixed table lookup & open-loop execution
+    \diagrampanel{a}{0}{-5.55}
+    \node[stepbox=figSlate, minimum width=27mm] (in) at (1.76,-1.48)
+      {业务特征输入\\$(b,z,Q,\mathcal{T})$};
+    \node[stepbox=figBLE, minimum width=29mm] (s1) at (5.24,-1.48)
+      {一级：传达筛选\\预算与解析率};
+    \node[stepbox=figIEEE, minimum width=30mm] (s2) at (8.94,-1.48)
+      {二级：定时筛选\\可用率与超差};
+    \node[stepbox=figAccent, minimum width=28mm] (s3) at (12.60,-1.48)
+      {三级：成本择优\\选定 $(M,K,B)$};
+    \draw[flow] (in) -- (s1);
+    \draw[flow] (s1) -- (s2);
+    \draw[flow] (s2) -- (s3);
+    \draw[flow,figBLEText] (s1.north) -- (5.24,-.43)
+       -- node[fill=figInk!3,inner sep=1.5pt] {即时业务跳过定时筛选} (12.60,-.43) -- (s3.north);
+
+    \node[stepbox=figAlert, minimum height=7mm] (fail) at (7.09,-2.98)
+      {无合格网格时按预案回退或暂停};
+    \draw[flow,dashed,figAlertText] (s1.south) -- (5.24,-2.63);
+    \draw[flow,dashed,figAlertText] (s2.south) -- (8.94,-2.63);
+    \node[stepbox=figAccent, minimum width=36mm] (tx) at (12.15,-4.57)
+      {按批次开环发送\\命令槽优先};
+    \node[stepbox=figIEEE, minimum width=37mm] (rx) at (7.32,-4.57)
+      {双接收链独立解码\\提取命令与时间参考};
+    \node[stepbox=figBLE, minimum width=38mm] (gate) at (2.41,-4.57)
+      {即时业务直接处理\\定时业务本地门控};
+    \draw[flow] (s3.south) -- node[fill=figInk!3,inner sep=2pt] {冻结参数} (12.60,-4.02);
+    \draw[flow] (tx) -- (rx);
+    \draw[flow] (rx) -- (gate);
+
+    % Panel (b): B4 (0,4) fixed-interval pure-time beacon grid & target slot E
+    \begin{scope}[yshift=-1.70cm]
+    \diagrampanel{b}{-4.71}{-9.10}
+
+    % Legend strip inside panel (b)
+    \filldraw[slotbar=figIEEE] (0.55,-5.28) rectangle (0.95,-5.02);
+    \node[anchor=west] at (1.03,-5.15) {\texttt{0x10} 纯时间信标};
+
+    \filldraw[slotbar=figBLE] (4.85,-5.28) rectangle (5.25,-5.02);
+    \node[anchor=west] at (5.33,-5.15) {双协议命令（$K=2$）};
+
+    \filldraw[slotbar=figAccent] (9.35,-5.28) rectangle (9.75,-5.02);
+    \node[anchor=west] at (9.83,-5.15) {目标槽信标（留出核验）};
+
+    % Upper interval arrows (separated cleanly from E1/E2 labels)
+    \draw[|<->|, semithick, figIEEEText] (1.15,-6.05) --
+      node[above=1.5pt, inner sep=1pt] {4 槽（2.0~s）} (2.45,-6.05);
+    \draw[|<->|, semithick, figSlate] (4.55,-5.76) --
+      node[fill=figInk!3, inner sep=1.8pt] {任务间隔 24 槽（12.0~s）} (10.70,-5.76);
+
+    % Timeline axis with break
+    \draw[semithick, figInk!85] (0.65,-7.24) -- (7.85,-7.24);
+    \draw[semithick, figInk!85] (7.77,-7.39) -- (7.95,-7.09);
+    \draw[semithick, figInk!85] (7.93,-7.39) -- (8.11,-7.09);
+    \draw[-{Stealth[length=1.7mm]}, semithick, figInk!85] (8.03,-7.24) -- (14.00,-7.24);
+
+    % Left segment: slots 0, 4, 8, 10, 11, 12, 16
+    \foreach \x/\lbl in {1.00/0, 2.30/4, 3.60/8, 5.85/12}{
+      \filldraw[slotbar=figIEEE] (\x,-7.24) rectangle ({\x+0.30},-6.52);
+      \node at ({\x+0.15},-7.56) {\lbl};
+    }
+    \foreach \x/\lbl in {4.40/10, 4.95/11}{
+      \filldraw[slotbar=figBLE] (\x,-7.24) rectangle ({\x+0.30},-6.40);
+      \node at ({\x+0.15},-7.56) {\lbl};
+    }
+    \filldraw[slotbar=figAccent] (7.00,-7.24) rectangle (7.30,-6.40);
+    \node at (7.15,-7.56) {16};
+    \node[figAccentText] at (7.15,-6.14) {$E_1$};
+
+    % Right segment: slots 28, 32, 34, 35, 36, 40
+    \foreach \x/\lbl in {8.55/28, 9.75/32, 12.00/36}{
+      \filldraw[slotbar=figIEEE] (\x,-7.24) rectangle ({\x+0.30},-6.52);
+      \node at ({\x+0.15},-7.56) {\lbl};
+    }
+    \foreach \x/\lbl in {10.55/34, 11.10/35}{
+      \filldraw[slotbar=figBLE] (\x,-7.24) rectangle ({\x+0.30},-6.40);
+      \node at ({\x+0.15},-7.56) {\lbl};
+    }
+    \filldraw[slotbar=figAccent] (13.15,-7.24) rectangle (13.45,-6.40);
+    \node at (13.30,-7.56) {40};
+    \node[figAccentText] at (13.30,-6.14) {$E_2$};
+
+    % Lower annotations with clear gap below vertical ticks
+    \draw[|<->|, semithick, figBLEText] (4.55,-8.04) --
+      node[below=2.5pt, inner sep=1pt] {执行偏移 6 槽（3.0~s）} (7.15,-8.04);
+    \draw[|<->|, semithick, figBLEText] (10.70,-8.04) --
+      node[below=2.5pt, inner sep=1pt] {静默后首项任务至 $E_2$} (13.30,-8.04);
+    \end{scope}
+  \end{tikzpicture}
+  \caption[发送前固定查表流程与稀疏时间信标时隙复用机制]{发送前固定查表流程与稀疏时间信标时隙复用机制。(a) 面向任务需求的三级固定查表与开环发送决策；(b) 命令槽优先的 B4 固定间隔纯时间信标网格与目标槽留出探测示意（0.5~s/槽，示意图未按比例绘制）}
+  \label{fig:ch5-policy-flow}
+\end{figure}

@@ -21,9 +21,11 @@
 
 \section{固定时间信标与受控扰动回放的归档}
 
-M4 三区组留出对照对应 Run 3057--3062，受控扰动回放的实录来自 Run 3058、3059、3062，另以 M1 的 Run 3004、3008、3012 作零扰动对照。实验条件、信标成本与准入结果汇总于 \path{doc/thesis/phase4_m4_l2_results_20261208.md}。
+稀疏时间信标实验现场的两步共参考校准采用 Run 3174 拟合偏置，采用 Run 3052 独立留出检验，先导四轮候选信标选型为 Run 3053--3056，M4 三区组留出对照对应 Run 3057--3062；受控扰动回放的实录来自 Run 3058、3059、3062，另以 M1 的 Run 3004、3008、3012 作零扰动对照。实验条件、信标成本与准入结果汇总于 \path{doc/thesis/phase4_m4_l2_results_20261208.md}。
 
 \ref{chap:protocol}和\ref{chap:policy}的相关数据归档在 \path{python/experiments/phase4_m4_20261208/}。固定信标对照见 \path{m4_confirmatory_summary.csv}，回放分段误差、准入数量和更新年龄见 \path{l2_phase_summary.csv}，状态转换时刻和训练槽见 \path{l2_state_transitions.csv}。逐任务评分及回放配置分别见 \path{analysis_m4/}、\path{analysis_l2/}、\path{m4_specs/} 和 \path{l2_specs/}。
+
+留出实录的容差敏感性分析见 \path{doc/thesis/m4_tolerance_sensitivity_20261210.md} 及同名 \texttt{.tsv} 文件。表~\ref{tab:ch5-l2-masking} 中单侧遮蔽时 BLE 的分段结果由三轮 \texttt{L2-2} 逐任务记录按 IEEE 侧阶段分组，剔除本侧缺预测或缺参考的误差空值后计算。
 
 \section{复用约定}
 

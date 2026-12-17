@@ -1,6 +1,6 @@
 # 硕士论文 LaTeX 工程
 
-《基于单一硬件底座的异构无线通信技术研究》的编辑入口为 [main_multifile.tex](main_multifile.tex)。正文按章存放在 `chapter/`，双语摘要和实验溯源附录放在 `misc/`，参考文献维护在 `reference.bib`。章节安排及新增实验见[硕士论文大纲](../doc/thesis/master_thesis_outline_20261130.md)，既有 UC1/C3 实测结果见 [P5 冻结报告](../doc/results/uc1_p5_frozen_results_20261124.md)，新增 M1 时间间距与 M2 接入代价/受控吞吐定稿结果见[阶段④ M1 与 M2 统一实验报告](../doc/thesis/phase4_m1_m2_results_20261208.md)，M4 固定时间信标与 L2 受控扰动回放定稿结果见[阶段④/⑤ M4 与 L2 结果报告](../doc/thesis/phase4_m4_l2_results_20261208.md)。
+《基于单一硬件底座的异构无线通信技术研究》的编辑入口为 [main_multifile.tex](main_multifile.tex)。正文按章存放在 `chapter/`，双语摘要和缩略词表放在 `misc/`，参考文献维护在 `reference.bib`。按正文表格查找 Run 编号和数据文件，请参阅[实验记录与结果溯源](../doc/thesis/experiment_evidence_index.md)。章节安排及新增实验见[硕士论文大纲](../doc/thesis/master_thesis_outline_20261130.md)，既有 UC1/C3 实测结果见 [P5 冻结报告](../doc/results/uc1_p5_frozen_results_20261124.md)，新增 M1 时间间距与 M2 接入代价/受控吞吐定稿结果见[阶段④ M1 与 M2 统一实验报告](../doc/thesis/phase4_m1_m2_results_20261208.md)，M4 固定时间信标与 L2 受控扰动回放定稿结果见[阶段④/⑤ M4 与 L2 结果报告](../doc/thesis/phase4_m4_l2_results_20261208.md)。
 
 第 5.4.3 节在正式结果后引用[信标更新与超时规则消融](../doc/thesis/m4_beacon_ablation_20261217.md)。同一批信标实录上的更新消融解释了建链等待与任务覆盖的关系，真实无信标记录仅用于核对建链和放行。
 

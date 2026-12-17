@@ -4,6 +4,7 @@
 
 ## 硕士研究
 
+- [实验记录与结果溯源](thesis/experiment_evidence_index.md)按正文表格列出采集轮次、汇总文件与复用规则，供答辩和结果复核使用。
 - **论文大纲与总路线**：[硕士论文大纲](thesis/master_thesis_outline_20261130.md)（章节结构与研究范围） · [硕士实验执行计划](thesis/master_thesis_experiment_execution_plan_20261204.md)（阶段①–④顺序与验收标准）。
 - **阶段①–③开发与冻结**：[阶段①联合开发计划书](thesis/phase1_joint_development_plan_20261204.md)（配置/波形/双机触发与 L1/L2/M2/M4 接口） · [阶段②实机冒烟与跨启动偏置复测报告](thesis/phase2_hardware_smoke_report_20261204.md)（`3013–3017`、`3071–3081`） · [阶段③收发基线冻结清单](thesis/phase3_transceiver_freeze_20261204.md)（固件/主机 SHA-256 与干净会话 `3082–3083` 复跑）。
 - **阶段④ M1 与 M2 方案及定稿结果**：[M1 与 M2 执行方案](thesis/phase4_m1_m2_execution_plan_20261207.md) · [**阶段④ M1 与 M2 统一实验报告**](thesis/phase4_m1_m2_results_20261208.md)（汇总论文可引用的 L1 时间间距、BLE 接入代价、16 dB 受控吞吐及阶段④ M1/M2 全部实际采集轮次的 Run 索引）。

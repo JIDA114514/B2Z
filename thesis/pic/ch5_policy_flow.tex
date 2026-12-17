@@ -23,7 +23,7 @@
        -- node[fill=figInk!3,inner sep=1.5pt] {即时业务跳过定时筛选} (12.60,-.43) -- (s3.north);
 
     \node[stepbox=figAlert, minimum height=7mm] (fail) at (7.09,-2.98)
-      {无合格网格时按预案回退或暂停};
+      {无合格配置时回退或暂停};
     \draw[flow,dashed,figAlertText] (s1.south) -- (5.24,-2.63);
     \draw[flow,dashed,figAlertText] (s2.south) -- (8.94,-2.63);
     \node[stepbox=figAccent, minimum width=36mm] (tx) at (12.15,-4.57)
@@ -95,6 +95,6 @@
       node[below=2.5pt, inner sep=1pt] {静默后首项任务至 $E_2$} (13.30,-8.04);
     \end{scope}
   \end{tikzpicture}
-  \caption[发送前固定查表流程与稀疏时间信标时隙复用机制]{发送前固定查表流程与稀疏时间信标时隙复用机制。(a) 面向任务需求的三级固定查表与开环发送决策；(b) 命令槽优先的 B4 固定间隔纯时间信标网格与目标槽留出探测示意（0.5~s/槽，示意图未按比例绘制）}
+  \caption[发送前固定查表流程与稀疏时间信标时隙复用机制]{发送前固定查表流程与稀疏时间信标时隙复用机制。(a) 面向任务需求的三级固定查表与开环发送决策；(b) $s_0=0$、$\Delta s=4$ 配置下的周期性信标调度与目标槽留出探测示意（命令槽优先，0.5~s/槽，未按比例绘制）}
   \label{fig:ch5-policy-flow}
 \end{figure}

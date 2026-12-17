@@ -3,13 +3,13 @@
 
 \section{研究背景与意义}
 
-物联网（Internet of Things，IoT）通过将海量异构感知终端、执行设备与通信网络深度融合，已成为继计算机和互联网之后推动数字经济发展与社会基础设施智能化的核心技术引擎\citing{alfuqaha2015iot}。过去十年间，物联网应用从早期单点遥测迅速拓展至智能建筑、工业制造、智慧物流、环境监测与智慧家居等众多领域，终端连接规模呈现出持续高速增长态势\citing{alfuqaha2015iot,ericsson2024mobility}。据爱立信移动市场报告的物联网连接展望分析，全球物联网连接可分为广域连接与短距连接，其中依托 Wi-Fi、蓝牙和 ZigBee 等短距无线技术的终端占据了总连接规模的最大份额，并将伴随室内数字化和局部自动化需求持续向数百亿量级演进\citing{ericsson2024mobility}。与此同时，我国高度重视物联网新型基础设施建设与产业升级：工业和信息化部办公厅于 2024 年印发的《关于推进移动物联网“万物智联”发展的通知》明确提出推动物联网由“万物互联”向“万物智联”跨越，力争到 2027 年实现移动物联网终端连接数突破 36 亿，并加快推进智慧家居、智慧零售、工业制造等重点领域的深度融合应用\citing{miit2024iot}。
+物联网（Internet of Things，IoT）通过将海量异构感知终端、执行设备与通信网络深度融合，已成为继计算机和互联网之后推动数字经济发展与社会基础设施智能化的核心技术引擎\citing{atzori2010iot,alfuqaha2015iot}。过去十年间，物联网应用从早期单点遥测迅速拓展至智慧城市、智能建筑、工业制造、智慧物流、环境监测与智慧家居等众多领域，终端连接规模呈现出持续高速增长态势\citing{zanella2014smartcities,alfuqaha2015iot,ericsson2024mobility}。据爱立信移动市场报告的物联网连接展望分析，全球物联网连接可分为广域连接与短距连接，其中依托 Wi-Fi、蓝牙和 ZigBee 等短距无线技术的终端占据了总连接规模的最大份额，并将伴随室内数字化和局部自动化需求持续向数百亿量级演进\citing{ericsson2024mobility}。与此同时，我国高度重视物联网新型基础设施建设与产业升级：工业和信息化部办公厅于 2024 年印发的《关于推进移动物联网“万物智联”发展的通知》明确提出推动物联网由“万物互联”向“万物智联”跨越，力争到 2027 年实现移动物联网终端连接数突破 36 亿，并加快推进智慧家居、智慧零售、工业制造等重点领域的深度融合应用\citing{miit2024iot}。
 
-伴随物联网连接密度不断攀升与应用场景日益多元，不同业务在功耗、速率、覆盖距离与生态兼容性上的差异决定了没有任何单一无线协议能够覆盖全部终端。大量异构无线通信技术长期共存、协同演化已成为物联网发展的必然趋势\citing{he2022ctc}。在这一宏观背景下，如何以更低的硬件成本与更简洁的射频架构实现多协议终端的高效互联与协同控制，正成为制约局部智能空间规模化部署的关键问题之一。
+伴随物联网连接密度不断攀升与应用场景日益多元，不同业务在功耗、速率、覆盖距离与生态兼容性上的差异决定了没有任何单一无线协议能够覆盖全部终端。大量异构无线通信技术长期共存、协同演化已成为物联网发展的必然趋势\citing{chen2019ctcsurvey,he2022ctc}。在这一宏观背景下，如何以更低的硬件成本与更简洁的射频架构实现多协议终端的高效互联与协同控制，正成为制约局部智能空间规模化部署的关键问题之一。
 
 \subsection{2.4~GHz 智能空间中的异构无线共址部署现状}
 
-随着上述多协议物联网生态在智能建筑照明、环境监测、仓储物流和电子价签等室内场景的规模化落地，工作于 2.4~GHz 免授权工业、科学与医疗（ISM）频段的多种低功耗无线协议在同一物理空间内共址部署已成为常态\citing{he2022ctc}。其中，低功耗蓝牙（Bluetooth Low Energy，BLE）凭借成熟的移动终端生态与灵活的无连接广播机制，可用于智能灯具、可配置面板与电子价签等设备。采用 IEEE~802.15.4 无线链路的设备（如 Zigbee 传感器和继电器模块）可在同一空间承担环境采集与回路控制等任务\citing{brunner2021leveraging,ieee802154_2020}。
+随着上述多协议物联网生态在智能建筑照明、环境监测、仓储物流和电子价签等室内场景的规模化落地，工作于 2.4~GHz 免授权工业、科学与医疗（ISM）频段的多种低功耗无线协议在同一物理空间内共址部署已成为常态，协议间的同频干扰与共存协调问题亦随之凸显\citing{liang2010surviving,he2022ctc}。其中，低功耗蓝牙（Bluetooth Low Energy，BLE）凭借成熟的移动终端生态、低功耗特性与灵活的无连接广播及网状组网机制，广泛用于智能灯具、可配置面板、信标感知与电子价签等设备\citing{gomez2012ble,chang2014ble,darroudi2017blemesh,jeon2018blebeacons,darroudi2020sixblemesh,hosseinkhani2025blemesh}。采用 IEEE~802.15.4 无线链路的设备（如 Zigbee 传感器和继电器模块）则凭借直接序列扩频与成熟的低速率媒质访问机制，在同一空间承担环境采集与回路控制等任务\citing{baronti2007wsn,petrova2006ieee802154,pollin2008ieee802154,brunner2021leveraging,ieee802154_2020}。
 
 在典型的共址智能空间协同控制场景中，同一控制器往往需要面向两类异构节点下发逻辑关联的控制任务。例如，当建筑空间切换照明与节能模式时，控制器既要向 BLE~5 智能灯具下发包含多字节亮度或色温参数的预设指令，又要向 IEEE~802.15.4 继电器与传感模块下发回路切换或采样周期更新指令。按处理时效，此类双协议任务可分为即时任务（接收端校验通过后即可处理，不依赖目标时刻时间参考）与定时任务。两类任务都要求接收端在给定重发预算内正确解析各自的命令。定时任务还要求接收端在目标处理时刻具备满足业务容差的本地时间参考。当业务到达稀疏时，仅靠命令携带的时间更新可能难以维持这一参考。
 
@@ -27,7 +27,7 @@
 
 \subsection{BLE 5.1 扩展广播与跨技术共包的契机与研究意义}
 
-无连接扩展广播机制自 Bluetooth Core 5.0 起引入。按本文采用的 5.1 规范，主广播信道上的 \texttt{ADV\_EXT\_IND} 可经 \texttt{AuxPtr} 指向次信道上的 \texttt{AUX\_ADV\_IND}，将单个次信道协议数据单元（Protocol Data Unit，PDU）的载荷上限扩展至 255 字节（包含扩展头等字段）\citing{bluetooth_core51}。与此同时，BLE 数据信道与 IEEE~802.15.4 信道在 2.4~GHz 频段内存在多个频谱重叠信道（具体频点映射将在\ref{chap:background}展开）。借助物理层跨技术波形仿真思路，次信道大幅扩容后的单包载荷空间为在单个 2~MHz 窄带射频上同时承载双协议控制命令与共享时间参考提供了技术契机。
+无连接扩展广播机制自 Bluetooth Core 5.0 起引入，在物理层速率模式、室内覆盖与广播发现效率上相较传统 BLE 带来了显著扩展\citing{collotta2018ble5,badihi2020ble5,shan2022ble5adv}。按本文采用的 5.1 规范，主广播信道上的 \texttt{ADV\_EXT\_IND} 可经 \texttt{AuxPtr} 指向次信道上的 \texttt{AUX\_ADV\_IND}，将单个次信道协议数据单元（Protocol Data Unit，PDU）的载荷上限扩展至 255 字节（包含扩展头等字段）\citing{bluetooth_core51}。与此同时，BLE 数据信道与 IEEE~802.15.4 信道在 2.4~GHz 频段内存在多个频谱重叠信道（具体频点映射将在\ref{chap:background}展开）。借助物理层跨技术波形仿真思路，次信道大幅扩容后的单包载荷空间为在单个 2~MHz 窄带射频上同时承载双协议控制命令与共享时间参考提供了技术契机。
 
 如图~\ref{fig:ch1-scenario}所示，以其中一处典型重叠次信道（2410~MHz）为例，单台射频控制器有望在一次连续的次信道 \texttt{AUX\_ADV\_IND} 波形中并置 BLE 控制记录、面向 IEEE~802.15.4 的跨技术映射记录以及共享计划时隙参考，使两类共址节点各自独立解调与校验本侧指令，并在固定布局下形成确定的包内相对位置关系。
 
@@ -39,17 +39,17 @@
 
 \subsection{跨技术通信与异构广播调度研究现状}
 
-跨技术通信按信息编码层级可分为包级和物理层方法\citing{he2022ctc}。以下依次讨论包级调制、物理层波形仿真和面向多协议的宽带并发实现。
+跨技术通信按信息编码层级可分为包级和物理层方法\citing{chen2019ctcsurvey,he2022ctc}。以下依次讨论包级调制、物理层波形仿真和面向多协议的扩展实现。
 
-早期的包级跨技术通信利用不同无线协议均可感知的信道能量、包长或发送间隔等粗粒度特征构造隐蔽边信道。Kim 与 He 提出的 FreeBee 通过偏移周期信标的发送时刻，在 Wi-Fi、Zigbee 和 Bluetooth 异构设备间传递信息\citing{kim2015freebee}。面向资源受限的 BLE 与 IEEE~802.15.4 节点，Hofmann 等提出 X-Burst，利用受控长度的能量突发在多类商用物联网芯片间建立跨技术链路\citing{hofmann2019xburst}。在此基础上，Brunner 等进一步结合包级跨技术广播与原生协议栈并存调度机制，展示了通过智能手机等单台发射终端在无网关条件下同时控制 BLE 门锁与 ZigBee 灯泡等异构智能家居设备的系统方案\citing{brunner2021leveraging}。包级方法对多平台兼容性较好，但其单突发携带的有效比特数受限于能量包络调制速率，承载多字段结构化控制记录与时间元数据时的空口占用相对较高。
+早期的包级跨技术通信利用不同无线协议均可感知的信道能量、包长、帧间隙或发送间隔等粗粒度特征构造隐蔽边信道。例如，Chebrolu 与 Dhekne 在 Esense 中通过调制无线突发长度传递跨技术字母表\citing{chebrolu2013esense}；Zhang 与 Shin 在 Gap Sense 中利用脉冲间隙序列实现异构设备间的轻量级协调\citing{zhang2013gapsense}；Kim 与 He 提出的 FreeBee 则通过偏移周期信标的发送时刻，在 Wi-Fi、Zigbee 和 Bluetooth 异构设备间传递信息\citing{kim2015freebee}。围绕降低对正常数据流的影响并提升抗干扰与并发能力，研究者进一步提出了透明摩斯编码 C-Morse\citing{yin2017cmorse}、基于数据流量的 DCTC\citing{jiang2017dctc}、面向噪声信道的能量通信 WiZig\citing{guo2017wizig}、抗干扰编码 StripComm\citing{zheng2018stripcomm}，以及支持多流并行与双向复用的 EMF、B2W2 与 PMC 等方案\citing{chi2017emf,chi2019b2w2,chi2021pmc}。面向资源受限的 BLE 与 IEEE~802.15.4 节点，Hofmann 等提出 X-Burst，利用受控长度的能量突发在多类商用物联网芯片间建立跨技术链路\citing{hofmann2019xburst}。在此基础上，Brunner 等进一步结合包级跨技术广播与原生协议栈并存调度机制，展示了通过智能手机等单台发射终端在无网关条件下同时控制 BLE 门锁与 ZigBee 灯泡等异构智能家居设备的系统方案\citing{brunner2021leveraging}。包级方法对多平台兼容性较好，但其单突发携带的有效比特数受限于能量包络调制速率，承载多字段结构化控制记录与时间元数据时的空口占用相对较高。
 
-为突破包级跨技术通信的吞吐瓶颈，物理层波形仿真路线通过精心构造发送端标准帧的净荷比特，使射频发射波形在时域或频域上直接逼近目标协议的合法物理层符号，从而由标准接收机直接解码。Li 与 He 提出的 WEBee 利用 Wi-Fi 20~MHz 信道内的正交频分复用子载波仿真 2~MHz ZigBee 波形，将跨技术传输速率大幅提升\citing{li2017webee}；Chen 等在 TwinBee 中引入符号级编码机制，针对物理层仿真中固有的码片误差提升了接收可靠性\citing{chen2018twinbee}。针对窄带 BLE 到 IEEE~802.15.4 的直接通信，Jiang 等提出 BlueBee，利用 1~Mbps BLE 高斯频移键控（Gaussian Frequency-Shift Keying，GFSK）比特序列控制瞬时相移以模拟 IEEE~802.15.4 偏移正交相移键控（Offset Quadrature Phase-Shift Keying，O-QPSK）的 32 码片扩频序列，实现了单帧同时兼容 BLE 与 ZigBee 接收解调，并在商用芯片与通用软件无线电平台上验证了通道协调与智能灯具控制\citing{jiang2017bluebee}；2019 年扩展工作据公开摘要进一步讨论了商用物联网设备上的跨技术比特率提升\citing{jiang2019boosting}。2017 年原文验证了数据信道和传统广播上的跨技术传输。本文复用其映射，在单个无连接 BLE 扩展广播 \texttt{AUX\_ADV\_IND} 内设计双侧控制记录与共享计划时隙参考的固定布局，并量化单侧接入代价和同预算下的联合解析权衡。
+为突破包级跨技术通信的吞吐瓶颈，物理层波形仿真路线通过精心构造发送端标准帧的净荷比特，使射频发射波形在时域或频域上直接逼近目标协议的合法物理层符号，从而由标准接收机直接解码。Li 与 He 提出的 WEBee 利用 Wi-Fi 20~MHz 信道内的正交频分复用子载波仿真 2~MHz ZigBee 波形，将跨技术传输速率大幅提升\citing{li2017webee}；随后，LongBee 拓展了跨技术传输距离\citing{li2018longbee}，TwinBee 引入符号级编码机制以缓解物理层仿真中固有的码片误差\citing{chen2018twinbee}，WIDE 采用数字仿真路径改善波形逼近精度\citing{he2021wide}，而基于物理层确认和无率编码的机制进一步增强了跨技术传输可靠性\citing{he2020phyack,yu2020rctc}。在反向及双向物理层跨技术通信方面，研究者也探索了利用信道状态信息的 ZigFi\citing{guo2018zigfi}、发送端透明的交叉解映射 LEGO-Fi\citing{guo2019legofi}、面向接收侧跨解码的 ZigBee 到 BLE 方案 XBee\citing{jiang2018xbee}、BLE 到 Wi-Fi 方案 BlueFi\citing{chen2020bluefi}，以及双向跨技术网络支持机制 SymBee 与 WiBWi\citing{wang2021symbee,shu2021wibwi}。针对窄带 BLE 到 IEEE~802.15.4 的直接通信，Jiang 等提出 BlueBee，利用 1~Mbps BLE 高斯频移键控（Gaussian Frequency-Shift Keying，GFSK）比特序列控制瞬时相移以模拟 IEEE~802.15.4 偏移正交相移键控（Offset Quadrature Phase-Shift Keying，O-QPSK）的 32 码片扩频序列，实现了单帧同时兼容 BLE 与 ZigBee 接收解调，并在商用芯片与通用软件无线电平台上验证了通道协调与智能灯具控制\citing{jiang2017bluebee}；2019 年扩展工作据公开摘要进一步讨论了商用物联网设备上的跨技术比特率提升\citing{jiang2019boosting}。2017 年原文验证了数据信道和传统广播上的跨技术传输。本文复用其映射，在单个无连接 BLE 扩展广播 \texttt{AUX\_ADV\_IND} 内设计双侧控制记录与共享计划时隙参考的固定布局，并量化单侧接入代价和同预算下的联合解析权衡。
 
-近年来，另一类工作借助更宽带宽的射频前端实现多协议并行发射。例如，Xia 等提出的 WiCast 利用 IEEE~802.11ax（Wi-Fi~6）正交频分多址（Orthogonal Frequency-Division Multiple Access，OFDMA）的单个资源单元合成复合信号，实现面向 BLE、ZigBee 与 LoRa 接收端的并发跨技术传输，从而减少多协议串行发射开销\citing{xia2025wicast}。此类方案在宽带接入点场景下具备并发优势，但依赖于宽带 OFDMA 发射硬件，与本文所关注的 2~MHz 单窄带 BLE 射频底座约束不同。
+近年来，跨技术通信还逐步向更广泛的协议族与宽带并发架构延伸，涵盖非授权 LTE 与 Wi-Fi 互通\citing{gawlowicz2018lteu}、面向 LoRa 与 ZigBee 间的载荷编码及符号级通信 LigBee\citing{shi2021lorazigbee,wang2023ligbee}，以及基于 IEEE~802.11ax（Wi-Fi~6）的 Wi-Fi 到 LoRa 传输\citing{zheng2024wifilora}。例如，Xia 等提出的 WiCast 利用 IEEE~802.11ax 正交频分多址（Orthogonal Frequency-Division Multiple Access，OFDMA）的单个资源单元合成复合信号，实现面向 BLE、ZigBee 与 LoRa 接收端的并发跨技术传输，从而减少多协议串行发射开销\citing{xia2025wicast}。此类方案在宽带接入点或亚 GHz 异构场景下各具优势，但与本文所关注的 2~MHz 单窄带 BLE 射频底座约束不同。
 
 \subsection{异构无线与广播时间参考机制研究现状}
 
-在无线传感与低功耗控制网络中，时间同步与本地时间参考是支撑定时调度、有效期校验与多节点有序响应的基础能力。在同构低功耗无线传感网中，Mar{\'o}ti 等提出的泛洪时间同步协议（Flooding Time Synchronization Protocol，FTSP）利用介质访问控制层时间戳与线性回归补偿晶振频偏，在 Mica2 平台上验证了微秒级多跳同步\citing{maroti2004ftsp}。在 BLE 广播体系下，Sridhar 等提出 CheepSync，利用资源受限 BLE 广播器的广播事件建立轻量级时间同步服务\citing{sridhar2016cheepsync}。
+在无线传感与低功耗控制网络中，时间同步与本地时间参考是支撑定时调度、有效期校验与多节点有序响应的基础能力\citing{wu2011clocksync}。在同构低功耗无线传感网中，经典协议包括利用参考广播消除发送端不确定性的 RBS\citing{elson2002rbs}、基于成对双向报文交换的 TPSN\citing{ganeriwal2003tpsn}、利用介质访问控制层时间戳与线性回归补偿晶振频偏的泛洪时间同步协议（Flooding Time Synchronization Protocol，FTSP）\citing{maroti2004ftsp}，以及面向大规模多跳网络降低累积误差的对称时钟同步与 PulseSync 等方法\citing{sommer2008symclock,lenzen2015pulsesync}。在 BLE 体系下，Sridhar 等提出 CheepSync，利用资源受限 BLE 广播器的广播事件建立轻量级时间同步服务\citing{sridhar2016cheepsync}；后续研究进一步围绕 BLE 精密同步时间戳生成\citing{rheinlander2016blesync}、低能耗频偏补偿同步 BlueSync\citing{asgarian2022bluesync} 以及面向实时控制的 BLE 多连接调度 RT-BLE\citing{li2023rtble} 展开探索。
 
 随着异构节点共址普及，研究者进一步探索了不依赖多模网关的直接跨技术时钟同步机制。Yu 等在 Crocs 中面向 Wi-Fi 与 ZigBee 网络提出解耦同步信号与时间戳传输的跨技术时钟同步方法\citing{yu2018crocs}；Gao 等在 TimeBee 中研究了面向共存物联网网络的跨技术时间同步框架\citing{gao2023timebee}。针对 BLE 与 IEEE~802.15.4 协议对，Hofmann 等提出 X-Sync，通过变长能量突发与重复接收信号强度二分搜索定位跨协议帧起点，在商用芯片上实现了双向微秒级跨技术时钟同步\citing{hofmann2021xsync}。
 

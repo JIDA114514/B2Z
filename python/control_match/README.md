@@ -154,3 +154,4 @@ N5 任务规则消融入口 `n5_task_ablate.py` 对两侧保存的逐包轨迹�
 - `thesis_l1.py` / `phase4_m1_check.py`：L1 两步偏置校准（共同 RF 标记 + 同 IQ 双解码）、跨启动偏置粗检及同任务同载频 `JC`/`SC` 起点间距评分。
 - `thesis_l2.py`：基于实录时间戳的预登记 L2 受控时钟扰动、遮蔽回放与 M4 策略表/稀疏信标评分。
 - `thesis_analysis.py`：统一 CLI 入口（`l1-calibrate`、`l1-score`、`l2`、`m2`、`m4`），M2 吞吐汇总读取归档配置、采集元数据、板端日志和解码结果即可复算。M1 的 `l1-calibrate` 读取原始 `.ci8`，`l1-score`、`m4` 与 `l2` 也会核查输入轮的双侧完整 IQ 文件及长度（已压缩轮次复算前需在原相对路径临时解压）。M1/M2 定稿产出见[阶段④ M1/M2 统一实验报告](../../doc/thesis/phase4_m1_m2_results_20261208.md)，M4 与 L2 定稿产出见[阶段④/⑤ M4 与 L2 结果报告](../../doc/thesis/phase4_m4_l2_results_20261208.md)。
+- [`m4_beacon_ablation.py`](m4_beacon_ablation.py) 单独读取已保存的解码事件，复用原 L2 逐侧决策，按两项超时阈值重放。无需解压 IQ。从仓库根目录运行 `python -m python.control_match.m4_beacon_ablation --output-dir build/m4_beacon_check`，选择未占用目录。见[信标更新与超时规则消融](../../doc/thesis/m4_beacon_ablation_20261217.md)。

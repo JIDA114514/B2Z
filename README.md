@@ -25,6 +25,8 @@
 
 **硕士新增实验。** 新增采集从 Run 3001 起，独立归档于 `python/experiments/thesis_*` 与 `python/experiments/phase4_*`（详见[实验归档说明](python/experiments/README.md#硕士实验批次run-3001)）。M1 与 M2 定稿结果见[阶段④ M1/M2 统一实验报告](doc/thesis/phase4_m1_m2_results_20261208.md)；M4 固定时间信标与 L2 回放定稿结果见[阶段④/⑤ M4 与 L2 结果报告](doc/thesis/phase4_m4_l2_results_20261208.md)；M3（按需）默认跳过。
 
+第五章补充分析见[信标更新与超时规则消融](doc/thesis/m4_beacon_ablation_20261217.md)。复用六轮归档记录，区分初始建链、保持与目标时刻核验。
+
 ## 接收结果与实验归档
 
 实验统一存放在 [`python/experiments/`](python/experiments)。历史 `YYYYMMDD_run*` 实验见[实验索引](python/experiments/index.md)；Run 3001+ 硕士阶段独立批次见[实验归档说明](python/experiments/README.md#硕士实验批次run-3001)。

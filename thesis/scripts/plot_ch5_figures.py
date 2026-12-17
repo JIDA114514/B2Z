@@ -251,18 +251,17 @@ def plot_fig5_3_l2_modes() -> None:
                 rows[r["scenario"]] = r
 
     fig, (ax1, ax2) = plt.subplots(
-        2, 1, figsize=(150 / 25.4, 134 / 25.4),
-        gridspec_kw={"height_ratios": [1.0, 1.08]},
+        2, 1, figsize=(150 / 25.4, 125 / 25.4),
+        gridspec_kw={"height_ratios": [0.8, 1.08]},
         layout="constrained",
     )
 
-    # ---- Panel (a): 5 scenarios out of 48 tasks ----
+    # ---- Panel (a): 4 scenarios, 48 tasks each ----
     scen_order = [
         ("L2-0", "L2-0 零扰动（本地）"),
         ("L2-2", "L2-2 单侧遮蔽（本地）"),
         ("L2-1", "L2-1 双侧遮蔽（本地）"),
         ("L2-4", "L2-4 双侧遮蔽（立即）"),
-        ("L2-5", "L2-5 双侧遮蔽（严格）"),
     ]
     series = [
         ("usable", "确认可用", IEEE, "", "white"),

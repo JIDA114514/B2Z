@@ -5,7 +5,7 @@
 
 \section{原型和无线对照的归档}
 
-原型初验对应 Run 2701--2718。其中 Run 2704、2707、2718 用于同 IQ 位置核验，Run 2714 与 Run 2715 用于 C3 及时间状态机离线故障注入回放，Run 2715--2717 用于本地参考分析。无线条件先导为 Run 2719--2730，主确认性实验的三个区组为 Run 2731--2766。B 点 6000 微秒上限下的 2410~MHz 同载频诊断批次对应 Run 2801--2809（Run 2800 与 Run 2810 为正式采集前后的 10 任务连通性检查，不计入 900 项计划任务分母）。
+原型初验对应 Run 2701--2718。其中 Run 2704、2707、2718 用于同 IQ 位置核验，表~\ref{tab:c3-faults} 采用 Run 2714 的 7 项分片流检查和 Run 2715 的 3 项时间处理流故障注入检查，Run 2715--2717 用于本地参考分析。无线条件先导为 Run 2719--2730，主确认性实验的三个区组为 Run 2731--2766。B 点 6000 微秒上限下的 2410~MHz 同载频诊断批次对应 Run 2801--2809（Run 2800 与 Run 2810 为正式采集前后的 10 任务连通性检查，不计入 900 项计划任务分母）。
 
 逐轮配置、两侧解析与板端统计保存在仓库的 \path{python/experiments/}。主确认性实验的原始归档提交为 \texttt{82d56a5}，表~\ref{tab:p4-main} 的条件合并与逐轮明细来自 \path{python/experiments/p5_freeze_20261124/} 下的 \path{p5_p4_cells.csv}、\path{p5_p4_runs.csv} 和 \path{p5_p4_paired_blocks.csv}，跨尝试离线恢复（LC-X）核验结果保存在 \path{python/experiments/itca_revision_20261201_lcx/}。表~\ref{tab:ch3-diag} 的九轮同载频诊断与五模式分解结果保存在 \path{python/experiments/itca_revision_20261201_ch3_diag/}。
 
@@ -21,11 +21,11 @@
 
 \section{固定时间信标与受控扰动回放的归档}
 
-稀疏时间信标实验现场的两步共参考校准采用 Run 3174 拟合偏置，采用 Run 3052 独立留出检验，先导四轮候选信标选型为 Run 3053--3056，M4 三区组留出对照对应 Run 3057--3062；受控扰动回放的实录来自 Run 3058、3059、3062，另以 M1 的 Run 3004、3008、3012 作零扰动对照。实验条件、信标成本与准入结果汇总于 \path{doc/thesis/phase4_m4_l2_results_20261208.md}。
+稀疏时间信标实验现场的两步共参考校准采用 Run 3174 拟合偏置，采用 Run 3052 独立留出检验，先导四轮候选信标选型为 Run 3053--3056，M4 三区组留出对照对应 Run 3057--3062；表~\ref{tab:ch5-l2-matrix} 从归档的 30 份回放中选取 27 份。Run 3058、3059、3062 各取 8 种配置（L2-0 至 L2-4，其中 L2-3 含四档容差），另取 M1 的 Run 3004、3008、3012 各一份作零扰动对照。实验条件、信标成本与准入结果汇总于 \path{doc/thesis/phase4_m4_l2_results_20261208.md}。
 
 \ref{chap:protocol}和\ref{chap:policy}的相关数据归档在 \path{python/experiments/phase4_m4_20261208/}。固定信标对照见 \path{m4_confirmatory_summary.csv}，回放分段误差、准入数量和更新年龄见 \path{l2_phase_summary.csv}，状态转换时刻和训练槽见 \path{l2_state_transitions.csv}。逐任务评分及回放配置分别见 \path{analysis_m4/}、\path{analysis_l2/}、\path{m4_specs/} 和 \path{l2_specs/}。
 
-留出实录的容差敏感性分析见 \path{doc/thesis/m4_tolerance_sensitivity_20261210.md} 及同名 \texttt{.tsv} 文件。表~\ref{tab:ch5-m4-ablation} 对应的信标更新与接收端超时规则事后消融汇总于 \path{doc/thesis/m4_beacon_ablation_20261217.md}，分组汇总、逐任务评分、轨迹与时序诊断归档于 \path{python/experiments/m4_beacon_ablation_20261217/}（独立回放脚本为 \path{python/control_match/m4_beacon_ablation.py}）；该消融复用 Run 3057--3062 的已归档解码事件，另列于原 30 份预登记回放之外，不增加新的独立采集区组。表~\ref{tab:ch5-l2-masking} 中单侧遮蔽时 BLE 的分段结果由三轮 \texttt{L2-2} 逐任务记录按 IEEE 侧阶段分组，剔除本侧缺预测或缺参考的误差空值后计算。
+留出实录的容差敏感性分析见 \path{doc/thesis/m4_tolerance_sensitivity_20261210.md} 及同名 \texttt{.tsv} 文件。表~\ref{tab:ch5-m4-ablation} 对应的信标更新与接收端超时规则事后消融汇总于 \path{doc/thesis/m4_beacon_ablation_20261217.md}，分组汇总、逐任务评分、轨迹与时序诊断归档于 \path{python/experiments/m4_beacon_ablation_20261217/}（独立回放脚本为 \path{python/control_match/m4_beacon_ablation.py}）；该消融复用 Run 3057--3062 的已归档解码事件，与表~\ref{tab:ch5-l2-matrix} 的回放分开统计，不增加新的独立采集区组。表~\ref{tab:ch5-l2-masking} 中单侧遮蔽时 BLE 的分段结果由三轮 \texttt{L2-2} 逐任务记录按 IEEE 侧阶段分组，剔除本侧缺预测或缺参考的误差空值后计算。
 
 \section{复用约定}
 

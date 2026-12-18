@@ -4,6 +4,7 @@
 
 - [英文返修 PDF](build/main.pdf) · [中文审阅 PDF](build/zh/main_zh.pdf)
 - [英文返修 LaTeX 源码包](ITCA-LaTeX-source.zip)
+- [ITCA 2026 线上展示海报](poster/README.md) · [详细版预览](poster/detailed/poster.pdf) · [原版预览](poster/original/poster.pdf)
 - [返修方案](../doc/paper/itca_revision_plan_20261201.md) · [P5 冻结结果](../doc/results/uc1_p5_frozen_results_20261124.md) · [原批次分片回放](../python/experiments/itca_revision_20261201_lcx/lcx_report.md) · [补充诊断批次](../python/experiments/itca_revision_20261201_ch3_diag/ch3_diag_report.md)
 
 ## 双语项目组织原则（单点维护、互不污染）
@@ -11,6 +12,7 @@
 ```text
 paper/
 ├── figures/                      # [共享] 矢量图 PDF（中英双版共用，不重复存两份）
+├── poster/                       # 线上展示海报，含原版和详细版的源文件、预览及导出图片
 ├── scripts/                      # [共享] 可复现绘图脚本（直接读取冻结 CSV）
 ├── refs.bib                      # [共享] 唯一已核验参考文献库（单点维护）
 ├── main.tex                      # [英文投稿主版] pdflatex + IEEEtran

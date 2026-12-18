@@ -1,0 +1,401 @@
+% ============================================================
+%  ITCA 2026 A1 Portrait Conference Poster (594 mm x 841 mm)
+%  Paper ID: NIZJRQOSBC | Order ID: 226113016482978845
+%  Build: cd paper/poster/original && latexmk -pdf poster.tex
+%         pdftoppm -png -r 250 -singlefile poster.pdf "226113016482978845+线上参会+Zhixue Ji"
+% ============================================================
+\RequirePackage{fix-cm}
+\documentclass[12pt]{article}
+
+\usepackage[paperwidth=594mm,paperheight=841mm,margin=0mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{lato}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{calc}
+
+\usetikzlibrary{calc,positioning,shapes.geometric,shadings}
+
+\sisetup{
+  detect-all,
+  group-separator={,},
+  group-minimum-digits=4,
+  per-mode=symbol
+}
+
+% Color Palette — Modern Academic Navy + Teal + Slate
+\definecolor{navyDark}{HTML}{0E2442}
+\definecolor{navyMid}{HTML}{1A3F6F}
+\definecolor{navyLight}{HTML}{275A9B}
+\definecolor{tealAccent}{HTML}{0E8A9B}
+\definecolor{amberAccent}{HTML}{C86D1F}
+\definecolor{canvasBg}{HTML}{EDF2F7}
+\definecolor{cardBorder}{HTML}{C5D4E3}
+\definecolor{softTint}{HTML}{F4F8FC}
+\definecolor{softAmber}{HTML}{FDF5EC}
+\definecolor{softTeal}{HTML}{EBF7F8}
+\definecolor{textDark}{HTML}{1A232E}
+\definecolor{textMuted}{HTML}{4A596A}
+
+\pagestyle{empty}
+\pagecolor{canvasBg}
+\color{textDark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Typography helpers (explicit font sizes for A1 wall viewing)
+\newcommand{\bodyfont}{\fontsize{15.8}{21.4}\selectfont}
+\newcommand{\smallfont}{\fontsize{14.8}{20.2}\selectfont}
+\newcommand{\tinyfont}{\fontsize{12.6}{17.0}\selectfont}
+\newcommand{\tablefont}{\fontsize{13.4}{17.6}\selectfont}
+\newcommand{\eqfont}{\fontsize{15.4}{20.8}\selectfont}
+
+% Protocol macros
+\newcommand{\ble}{BLE}
+\newcommand{\stdfour}{IEEE~802.15.4}
+\newcommand{\modejc}{\mathrm{JC}}
+\newcommand{\modesc}{\mathrm{SC}}
+\newcommand{\modelc}{\mathrm{LC}}
+\newcommand{\modelcd}{\mathrm{LC}_{\mathrm{ch3}}}
+
+% Flush Edge-to-Edge Modular Poster Card Style
+\newtcolorbox{postercard}[2][]{%
+  enhanced,
+  colback=white,
+  colframe=cardBorder,
+  colbacktitle=navyMid,
+  coltitle=white,
+  boxrule=1.2pt,
+  arc=4.2mm,
+  outer arc=4.2mm,
+  fonttitle=\fontsize{20}{24}\selectfont\bfseries,
+  title={#2},
+  toptitle=3.6mm,
+  bottomtitle=3.6mm,
+  lefttitle=6mm,
+  righttitle=6mm,
+  titlerule=1.8pt,
+  titlerule style={tealAccent},
+  left=6mm,right=6mm,top=4.8mm,bottom=4.8mm,
+  before skip=0mm,after skip=0mm,
+  #1
+}
+
+% Highlight Callout Box inside cards
+\newtcolorbox{calloutbox}[2][softTint]{%
+  enhanced,
+  colback=#1,
+  colframe=#2,
+  boxrule=0pt,
+  borderline west={3.2pt}{0pt}{#2},
+  arc=2mm,
+  left=4.5mm,right=4mm,top=3mm,bottom=3mm,
+  before skip=3.2mm,after skip=0mm
+}
+
+% KPI Banner Tile
+\newcommand{\kpitile}[4]{%
+  \begin{tcolorbox}[
+    enhanced,
+    width=135mm,
+    height=37mm,
+    valign=center,
+    colback=white,
+    colframe=cardBorder,
+    boxrule=1pt,
+    borderline north={3.8pt}{0pt}{#1},
+    arc=3.5mm,
+    left=4.8mm,right=4.5mm,top=2.5mm,bottom=2.5mm,
+    nobeforeafter,
+    box align=top
+  ]
+    {\fontsize{13}{15}\selectfont\bfseries\color{#1}\MakeUppercase{#2}}\par
+    \vspace{1.2mm}
+    {\fontsize{26.5}{30}\selectfont\bfseries\color{navyDark}#3}\par
+    \vspace{1.2mm}
+    {\fontsize{13.0}{16.6}\selectfont\color{textMuted}#4}
+  \end{tcolorbox}%
+}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  % ==================== TOP HEADER BANNER (88mm tall) ====================
+  \path[left color=navyDark, right color=navyLight]
+    (current page.north west) rectangle ($(current page.north east)+(0,-88mm)$);
+
+  % Subtle geometric wireless arcs in header right
+  \begin{scope}
+    \clip (current page.north west) rectangle ($(current page.north east)+(0,-88mm)$);
+    \foreach \r in {24,42,60,78,96}{
+      \draw[white,opacity=0.065,line width=1.8pt]
+        ($(current page.north east)+(-26mm,-44mm)$) circle (\r mm);
+    }
+    \fill[tealAccent,opacity=0.14]
+      ($(current page.north west)+(0,-88mm)$) --
+      ($(current page.north west)+(165mm,-88mm)$) --
+      ($(current page.north west)+(120mm,-72mm)$) --
+      ($(current page.north west)+(0,-72mm)$) -- cycle;
+  \end{scope}
+
+  % Bottom cyan accent line under header
+  \fill[tealAccent]
+    ($(current page.north west)+(0,-88mm)$) rectangle ($(current page.north east)+(0,-91.2mm)$);
+
+  % Header Content Node
+  \node[anchor=north west, inner sep=0pt] at ($(current page.north west)+(18mm,-9.5mm)$) {%
+    \begin{minipage}{558mm}
+      % Top metadata pill strip
+      \begin{tikzpicture}
+        \node[fill=tealAccent, rounded corners=2.2mm, inner xsep=4.5mm, inner ysep=1.7mm,
+              text=white, font=\fontsize{14}{16}\selectfont\bfseries] (b1)
+              {ITCA 2026 \;\textbar\; Online Poster Presentation};
+        \node[right=4mm of b1, draw=white!55, line width=1pt, rounded corners=2.2mm,
+              inner xsep=4mm, inner ysep=1.5mm,
+              text=white!92, font=\fontsize{13.5}{15.5}\selectfont]
+              {Paper ID: NIZJRQOSBC \quad\textbullet\quad Order ID: 226113016482978845};
+      \end{tikzpicture}
+
+      \vspace{4.5mm}
+      {\fontsize{34.5}{41.5}\selectfont\bfseries\color{white}%
+        Cost and Joint Resolution Trade-Offs of Co-Packaged Dual-Protocol Control\\
+        in Bluetooth Low Energy Extended Advertising}\par
+
+      \vspace{4.5mm}
+      {\fontsize{20.5}{24}\selectfont\bfseries\color{white!95}Zhixue Ji}%
+      \hspace{5mm}%
+      {\fontsize{16.2}{20}\selectfont\color{white!84}%
+        School of Computer Science and Engineering, University of Electronic Science and Technology of China, Chengdu 611730, China%
+        \quad\textbullet\quad \texttt{202421080910@std.uestc.edu.cn}}
+    \end{minipage}%
+  };
+
+  % ==================== KPI HIGHLIGHTS STRIP ====================
+  \node[anchor=north west, inner sep=0pt] at ($(current page.north west)+(18mm,-98.5mm)$) {%
+    \kpitile{navyMid}{Burst Reduction (JC vs.\ SC)}{3 $\rightarrow$ 2 Bursts}{Per attempt at equal submitted duration; fixed $400{+}8b\,\si{\micro\second}$ offset}%
+    \hspace{6mm}%
+    \kpitile{tealAccent}{Short-Load Budget Reversal}{$-14.8\%$ Unit Cost}{Point A ($Q{=}\SI{6}{ms}$): JC ($K{=}3$) vs.\ LC ($K{=}4$); SC $-16.2\%$}%
+    \hspace{6mm}%
+    \kpitile{navyLight}{Long-Load Packaging}{52\,B in 1 PDU}{Both JC \& SC avoid five-fragment legacy frames at Point B}%
+    \hspace{6mm}%
+    \kpitile{amberAccent}{Diagnostic Attribution}{97 $\rightarrow$ 236 $\rightarrow$ 273 / 300}{Carrier match (ch3) + CRC-verified replay (-X) vs.\ 294/300 JC}%
+  };
+
+  % ==================== MAIN TWO-COLUMN BODY ====================
+  % Left column x = 18mm, width = 273mm; Gap = 12mm; Right column x = 303mm, width = 273mm
+  % Top y = -142.5mm; Footer top y = -811mm (available height = 668.5mm)
+
+  % -------------------- LEFT COLUMN --------------------
+  \node[anchor=north west, inner sep=0pt] at ($(current page.north west)+(18mm,-142.5mm)$) {%
+    \begin{minipage}[t]{273mm}
+
+      % === CARD 1: MOTIVATION & SCOPE ===
+      \begin{postercard}{1.\; Motivation, Problem \& Evaluation Scope}
+        \bodyfont
+        Indoor sensing and smart-home networks often co-locate \ble{} and \stdfour{} nodes in the \SI{2.4}{GHz} band. In sequential single-radio baselines, legacy \ble{} advertising carries at most \SI{31}{B} of advertising data (up to \SI{27}{B} of command record in our single-frame baseline), forcing longer records into multi-frame fragmentation.
+
+        \vspace{2.5mm}
+        BLE~5 extended advertising permits up to \SI{255}{B} in one secondary \texttt{AUX\_ADV\_IND} PDU. Combined with $4\times$ BlueBee physical-layer chip emulation, one secondary burst can carry independent \ble{} and \stdfour{} command records plus a shared planned-slot reference.
+
+        \begin{calloutbox}[softTeal]{tealAccent}
+          \smallfont
+          \textbf{Core Research Questions:} Under matched task semantics and a fixed per-task waveform budget on one \SI{2}{MHz} \ble{} radio (without claiming a clock-synchronization algorithm), how do payload length and retry budget affect burst count, submitted waveform cost, and joint command validation across co-packaging (\textbf{JC}), separate extended advertising (\textbf{SC}), and legacy advertising (\textbf{LC})? For long records requiring legacy fragmentation, how does the observed gap change when the data carrier is matched and when fragments are recovered across attempts?
+        \end{calloutbox}
+      \end{postercard}
+
+      \vspace{11mm}
+
+      % === CARD 2: PROTOCOL LAYOUT & COST MODEL ===
+      \begin{postercard}{2.\; UC1 Co-Packaged Layout, Cost Model \& Wired Verification}
+        \centering
+        \includegraphics[width=0.87\linewidth]{../../figures/fig-uc1-layout-bursts-4p.pdf}\par
+        \vspace{2mm}
+        \raggedright
+        {\tinyfont\color{textMuted}\textbf{Fig.\ 1.} UC1 secondary \texttt{AUX\_ADV\_IND} layout, $4\times$ BlueBee mapping, deterministic $(400{+}8b)\,\si{\micro\second}$ marker offset, and Point~B ($52/26$\,B) per-attempt burst structures: JC (2 bursts), SC (3 bursts), and LC C3 (6 bursts).}
+
+        \vspace{3.2mm}
+        \bodyfont
+        Each side independently validates a $(26{+}n)$-byte record ($n{=}b$ on \ble{}, $n{=}z$ on \stdfour{}, \texttt{CRC-16/CCITT-FALSE}). The JC secondary payload is $L_{\text{sec}}(b,z) = 179 + b + 4z$\,B ($\le \SI{255}{B}$ ceiling; working domain $0\le b\le 26$, $0\le z\le 6$, $b{+}4z\le 26$). Single-attempt submitted waveform proxies (\si{\micro\second}, LE~1M, excluding silence/tuning):
+
+        \vspace{2mm}
+        \begin{tcolorbox}[enhanced,colback=softTint,colframe=cardBorder,boxrule=0.8pt,arc=2.5mm,
+                          left=4mm,right=4mm,top=2mm,bottom=2mm,before skip=0mm,after skip=3.2mm]
+          \eqfont
+          \vspace{-3.2mm}
+          \begin{align*}
+            C_{\modejc}(b,z) &= C_{\modesc}(b,z) = 1648 + 8b + 32z, \\
+            C_{\modelc}(b,z) &=
+            \begin{cases}
+              8(182 + b + 4z), & b \le 1\;(F{=}1),\\
+              8(35F + 162 + b + 4z), & b \ge 2,\; F{=}\lceil(26{+}b)/12\rceil.
+            \end{cases}
+          \end{align*}
+          \vspace{-5.5mm}
+        \end{tcolorbox}
+
+        \centering
+        {\tablefont
+        \setlength{\tabcolsep}{4.8pt}
+        \begin{tabular}{@{}lccccccc@{}}
+          \toprule
+          \textbf{Point} & \textbf{Rec.} & \textbf{Map} & \textbf{JC Sec.} & \multicolumn{3}{c}{\textbf{Bursts / Proxy (\si{\micro\second})}} & \textbf{IQ Offset} \\
+          \cmidrule(lr){5-7}
+          $(b,z)$ & B/Z (B) & (B) & (B) & JC & SC & LC ($F$) & Median (\si{\micro\second}) \\
+          \midrule
+          A $(0,0)$  & 26/26 & 136 & 179 & 2/\num{1648} & 3/\num{1648} & 2/\num{1456} (1) & 400.25 \\
+          B1 $(1,0)$ & 27/26 & 136 & 180$^{\text{a}}$ & 2/\num{1656}$^{\text{a}}$ & 3/\num{1656}$^{\text{a}}$ & 2/\num{1464} (1) & --- \\
+          C $(2,6)$  & 28/32 & 160 & 205 & 2/\num{1856} & 3/\num{1856} & 4/\num{2344} (3) & 416.25 \\
+          B $(26,0)$ & 52/26 & 136 & 205 & 2/\num{1856} & 3/\num{1856} & 6/\num{2904} (5) & 608.00 \\
+          \bottomrule
+        \end{tabular}}
+        \par\vspace{2mm}
+        \raggedright
+        {\tinyfont\color{textMuted}\textbf{Table 1.} All 10 wired branches achieved $10/10$ dual-chain recovery; shared-IQ medians ($n{=}10$) stay within one \SI{0.25}{\micro\second} sample (\SI{4}{Msps}) of $400{+}8b\,\si{\micro\second}$ (intra-packet geometry, not cross-device clock error). $^{\text{a}}$Formula values (at B1 only direct \SI{27}{B} LC was captured).}
+      \end{postercard}
+
+      \vspace{11mm}
+
+      % === CARD 3: TESTBED & METHODOLOGY ===
+      \begin{postercard}[top=5.8mm,bottom=6.2mm]{3.\; SDR Testbed, Diagnostic Carrier \& Offline Recovery (-X)}
+        \smallfont
+        \begin{itemize}[leftmargin=1.25em,itemsep=3.6mm,topsep=0pt,parsep=0pt]
+          \item \textbf{Single-TX / Dual-RX Testbed:} Zynq-7020/AD9363 TX (\SI{0}{dBm} nominal, \SI{10}{dB} on-board att., DMA completion proxy) and two independent HackRF One receivers at \SI{4}{Msps} (LNA \SI{16}{dB}, VGA \SI{10}{dB} wired / \SI{16}{dB} wireless) running independent software \ble{} (ch3/ch39) and standard O-QPSK \stdfour{} (ch12) decoders. Records match solely by $(\texttt{run\_id}, \texttt{command\_id})$; deterministic bytes verify integrity only.
+          \item \textbf{Wireless Matrices (\SI{0.10}{m} partial-loss geometry, 0 overflows/clipping):}
+            \textbf{(i) Confirmatory:} 36 counterbalanced runs ($3\text{ blocks} \times 12\text{ conditions} \times 100\text{ tasks} = \num{3600}$ tasks) across Points~A \& B, $K{=}1$ vs.\ $Q{=}\SI{6}{ms}$ ($K_m{=}\lfloor Q/C_m\rfloor$).
+            \textbf{(ii) Same-carrier diagnostic:} 9 counterbalanced runs at Point~B, $Q{=}\SI{6}{ms}$ (\num{900} tasks; 2 preliminary 10-task checks excluded) comparing JC (ch3), LC (ch39), and nonstandard SDR diagnostic $\modelcd{}$ (ch39-whitened C3 fragments at \SI{2410}{MHz}).
+          \item \textbf{CRC-Verified Cross-Attempt Recovery (-X):} In a \SI{52}{B} UC1 record, retries update \texttt{slot\_index} (frag.\ 0), relative offsets (frag.\ 1), and CRC-16 (frag.\ 4) while keeping $V{<}E$ and frags.\ 2--3 fixed. Rule -X checks duplicate/cross-slot consistency, converts slot/offsets to the received terminal fragment's slot, validates against its received CRC-16, and matches the \stdfour{} chain (\textbf{0 conflicts, 0 plan/fill mismatches}).
+        \end{itemize}
+      \end{postercard}
+
+    \end{minipage}%
+  };
+
+  % -------------------- RIGHT COLUMN --------------------
+  \node[anchor=north west, inner sep=0pt] at ($(current page.north west)+(303mm,-142.5mm)$) {%
+    \begin{minipage}[t]{273mm}
+
+      % === CARD 4: MAIN WIRELESS RESULTS ===
+      \begin{postercard}{4.\; Main Wireless Trade-Offs (36 Runs, 3,600 Planned Tasks)}
+        \centering
+        \includegraphics[width=0.98\linewidth]{../../figures/fig-p4-tradeoff-4p.pdf}\par
+        \vspace{2mm}
+        \raggedright
+        {\tinyfont\color{textMuted}\textbf{Fig.\ 2.} Four-way task outcomes and log-scale unit submitted waveform cost across 36 confirmatory runs ($K{=}3/3/4$ at A and $3/3/2$ at B under $Q{=}\SI{6}{ms}$). Markers show 100-task blocks; LC block 2 at B-$Q$ resolved $0/100$ (unit cost \texttt{N/A}).}
+
+        \vspace{3.2mm}
+        \centering
+        {\tablefont
+        \setlength{\tabcolsep}{4.0pt}
+        \begin{tabular}{@{}llccccc@{}}
+          \toprule
+          \textbf{Cond.} & \textbf{Mode} & $K$ & \textbf{Blocks} & \textbf{Pooled} & \textbf{Cost (\si{\micro\second}/task)} & \textbf{Paired $\modejc - \text{Mode}$ (pp)} \\
+          \midrule
+          \multirow{3}{*}{A, $K{=}1$}
+            & JC & 1 & 63/78/64 & 205/300 & \num{2411.7} & --- \\
+            & SC & 1 & 66/81/65 & 212/300 & \num{2332.1} & $-2.33$ ($[-5.20,+0.54]$) \\
+            & LC$^{\text{a}}$ & 1 & 51/90/63 & 204/300 & \textbf{\num{2141.2}} & $+0.33$ ($[-29.51,+30.18]$) \\
+          \midrule
+          \multirow{3}{*}{A, $Q{=}6\text{ ms}$}
+            & JC & 3 & 95/100/99  & 294/300 & \num{5044.9} & --- \\
+            & SC & 3 & 99/100/100 & 299/300 & \textbf{\num{4960.5}} & $-1.67$ ($[-6.84,+3.50]$) \\
+            & LC$^{\text{a}}$ & 4 & 99/100/96  & 295/300 & \num{5922.7} & $-0.33$ ($[-9.06,+8.39]$) \\
+          \midrule
+          \multirow{3}{*}{B, $K{=}1$}
+            & JC & 1 & 72/86/80 & 238/300 & \textbf{\num{2339.5}} & --- \\
+            & SC & 1 & 75/78/63 & 216/300 & \num{2577.8} & $+7.33$ ($[-17.55,+32.22]$) \\
+            & LC$^{\text{a}}$ & 1 & 43/36/7  & 86/300  & \num{10130.2} & $+50.67$ ($[-4.00,+105.34]$) \\
+          \midrule
+          \multirow{4}{*}{B, $Q{=}6\text{ ms}$}
+            & JC & 3 & 99/100/92 & 291/300 & \num{5740.2} & --- \\
+            & SC & 3 & 99/99/99  & 297/300 & \textbf{\num{5624.2}} & $-2.00$ ($[-12.83,+8.83]$) \\
+            & LC$^{\text{a}}$ & 2 & 76/0/17   & 93/300  & \num{18735.5} & $+66.00$ ($[-31.58,+163.58]$) \\
+            & LC-X$^{\text{a,b}}$ & 2 & 94/2/44   & 140/300 & \num{12445.7} & $+50.33$ ($[-65.29,+165.95]$) \\
+          \bottomrule
+        \end{tabular}}
+        \par\vspace{1.8mm}
+        \raggedright
+        {\tinyfont\color{textMuted}\textbf{Table 2.} $^{\text{a}}$LC uses ch39 (\SI{2480}{MHz}) vs.\ ch3 (\SI{2410}{MHz}) for JC/SC. $^{\text{b}}$Offline replay on archived B-$Q$ LC captures: $145/300$ had all 5 indices, $145/145$ passed terminal CRC, $140$ matched valid \stdfour{} (paired $\modelc\text{-X}-\modelc = +15.67$\,pp, CI $[-15.79,+47.12]$).}
+
+        \vspace{2.8mm}
+        \smallfont
+        \begin{itemize}[leftmargin=1.25em,itemsep=1.8mm,topsep=0pt,parsep=0pt]
+          \item \textbf{Short-load budget reversal:} LC costs least at $K{=}1$ (\SI{2141.2}{\micro\second}/task), but under $Q{=}\SI{6}{ms}$ ($K{=}3$ vs.\ $4$), JC costs \textbf{14.8\% less} and SC \textbf{16.2\% less} than LC.
+          \item \textbf{Co-channel JC vs.\ SC:} No consistent joint-resolution advantage (all 4 CIs cross zero); SC achieved slightly lower pooled unit cost under $Q{=}\SI{6}{ms}$ at both loads. JC saves 1 burst/attempt and fixes the $400{+}8b\,\si{\micro\second}$ offset without extra LO retuning gain.
+          \item \textbf{Archived long-load failure block:} In B-$Q$ block 2, \stdfour{} resolved $98/100$ tasks, but \ble{} received only $210/\num{1000}$ fragments, so LC-X rose only from $0/100$ to $2/100$.
+        \end{itemize}
+      \end{postercard}
+
+      \vspace{6.5mm}
+
+      % === CARD 5: SAME-CARRIER DIAGNOSTIC ===
+      \begin{postercard}{5.\; Same-Carrier Diagnostic \& Replay (9 Runs, 900 Tasks)}
+        \centering
+        \includegraphics[width=0.98\linewidth]{../../figures/fig-ch3-diag-decomposition.pdf}\par
+        \vspace{2mm}
+        \raggedright
+        {\tinyfont\color{textMuted}\textbf{Fig.\ 3.} Point~B ($Q{=}\SI{6}{ms}$) nine-run diagnostic batch (100 tasks/block/mode; submitted/unused proxies: \num{1670400}/\num{129600}\,\si{\micro\second} for JC, \num{1742400}/\num{57600}\,\si{\micro\second} for LC \& $\modelcd{}$; \stdfour{} resolved $300/300$ per mode). Label \texttt{ch3*} denotes ch39-whitened C3 fragments sent at \SI{2410}{MHz}; diamonds show mean 1st-attempt resolution.}
+
+        \vspace{3.0mm}
+        \smallfont
+        \begin{itemize}[leftmargin=1.25em,itemsep=2.0mm,topsep=0pt,parsep=0pt]
+          \item \textbf{Carrier \& tuning shift ($\modelcd{} - \modelc{}$):} Shifting legacy fragments from \SI{2480}{MHz} to \SI{2410}{MHz} raised joint resolution from \textbf{97/300} to \textbf{236/300} ($+46.33$\,pp, CI $[-9.78,+102.45]$\,pp) and cut unit cost from \num{17962.9} to \num{7383.1}\,\si{\micro\second}/task.
+          \item \textbf{Offline cross-attempt replay (-X):} With $0$ conflicts and $0$ plan/fill mismatches across all 600 legacy tasks, recovery raised ch39 LC to \textbf{182/300} ($+28.33$\,pp, CI $[+23.16,+33.50]$\,pp; \num{9573.6}\,\si{\micro\second}/task) and $\modelcd{}$ to \textbf{273/300} ($+12.33$\,pp, CI $[-5.11,+29.78]$\,pp; \num{6382.4}\,\si{\micro\second}/task).
+          \item \textbf{Matched \SI{2410}{MHz} residual gap:} JC ($K{=}3$, \textbf{294/300}, \num{5681.6}\,\si{\micro\second}/task) led $\modelcd{}$ by $+19.33$\,pp (CI $[-5.67,+44.34]$) and $\modelcd{}$-X by \textbf{$+7.00$\,pp} ($+5/{+}5/{+}11$, CI $[-1.61,+15.61]$\,pp). First-attempt counts: $239/300$ (JC), $164/300$ ($\modelcd{}$), $59/300$ (LC); same-carrier 1st-attempt gap $+25.00$\,pp (CI $[-21.01,+71.01]$).
+        \end{itemize}
+      \end{postercard}
+
+      \vspace{6.5mm}
+
+      % === CARD 6: CONCLUSIONS & LIMITATIONS ===
+      \begin{postercard}{6.\; Conclusions \& Scope Boundaries}
+        \smallfont
+        \begin{itemize}[leftmargin=1.25em,itemsep=2.0mm,topsep=0pt,parsep=0pt]
+          \item \textbf{Co-packaging trade-off:} At equal submitted duration, JC merges co-channel SC's two data bursts into one secondary burst (3$\rightarrow$2 bursts, no inter-burst gap, fixed $400{+}8b\,\si{\micro\second}$ offset), whereas SC had lower pooled unit cost under the \SI{6}{ms} cap at both loads. Both extended modes carry the tested \SI{52}{B} record in one PDU vs.\ 5 legacy fragments.
+          \item \textbf{Diagnostic \& channel context:} Matching the carrier and applying CRC-verified cross-attempt recovery narrowed the observed long-load gap (remaining paired CI crossed zero); the same-carrier contrast still retains whitening, burst-structure, and attempt-count differences. With respective decoders, other advertisers accounted for \num{1632}--\num{3065} CRC-valid frames per ch39 run (3 runs) vs.\ none on ch3 (6 runs); without occupancy/collision data, \textbf{secondary-channel offloading remains a hypothesis to test under pointer following and broader interference}.
+          \item \textbf{Timing \& proxy boundaries:} Wired local-clock runs achieved $24/24$ probes ($0.223/0.318$\,ms \ble{}, $0.129/0.295$\,ms \stdfour{} median/P95) and recovered unilateral disconnects ($19/24$ on the disrupted side), with $0/6$ timed tasks per run. With independent sample clocks, pre-shared $b$, and no calibrated external reference, deadline status is \texttt{unknown} for \num{2730}/\num{3600} ($870$ unresolved) and $627/900$ ($273$ unresolved). Submitted waveform cost excludes silence, tuning, RF energy, and latency; cross-device timing requires a calibrated common reference and observable execution events.
+        \end{itemize}
+      \end{postercard}
+
+    \end{minipage}%
+  };
+
+  % ==================== BOTTOM FOOTER STRIP ====================
+  \fill[navyDark]
+    ($(current page.south west)+(0,0)$) rectangle ($(current page.south east)+(0,26mm)$);
+  \fill[tealAccent]
+    ($(current page.south west)+(0,26mm)$) rectangle ($(current page.south east)+(0,28.2mm)$);
+
+  \node[anchor=west, inner sep=0pt] at ($(current page.south west)+(18mm,13mm)$) {%
+    \begin{minipage}{452mm}
+      {\fontsize{11.5}{15.5}\selectfont\color{white!88}%
+        \textbf{Selected References:}\;
+        [1] Bluetooth SIG, \emph{Core Spec.\ v5.1}, 2019.\;
+        [2] IEEE, \emph{Std.\ 802.15.4-2020}, 2020.\;
+        [3] W.\ Jiang et al., \emph{BlueBee}, ACM SenSys 2017.\;
+        [4] W.\ Jiang et al., \emph{IEEE/ACM ToN} 2019.\;
+        [5] H.\ Brunner et al., \emph{IEEE DCOSS} 2021.\;
+        [6] D.\ Xia et al., \emph{WiCast}, \emph{IEEE TMC} 2025.\;
+        [7] R.\ Hofmann et al., \emph{X-Sync}, \emph{IEEE LCN} 2021.\;
+        [8] Z.\ Yu et al., \emph{Crocs}, \emph{EWSN} 2018.\;
+        [9] D.\ Gao et al., \emph{TimeBee}, \emph{IEEE IoT-J} 2023.}
+    \end{minipage}%
+  };
+
+  \node[anchor=east, inner sep=0pt] at ($(current page.south east)+(-18mm,13mm)$) {%
+    \begin{minipage}{90mm}
+      \raggedleft
+      {\fontsize{13.5}{17}\selectfont\bfseries\color{white}UESTC \;\textbar\; ITCA 2026}\par
+      {\fontsize{11.5}{15}\selectfont\color{white!78}Paper ID: NIZJRQOSBC}
+    \end{minipage}%
+  };
+\end{tikzpicture}
+\end{document}
